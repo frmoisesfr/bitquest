@@ -1,0 +1,944 @@
+/* Eight worlds in two arcs, four rows on phones. */
+.route,
+.chooseGroup {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+.route strong {
+  font-size: clamp(11px, 0.94vw, 15px);
+}
+.galaxy .starNode {
+  width: 24%;
+}
+.galaxy .node0 {
+  left: 12.5%;
+  top: 27%;
+}
+.galaxy .node1 {
+  left: 37.5%;
+  top: 20%;
+}
+.galaxy .node2 {
+  left: 62.5%;
+  top: 27%;
+}
+.galaxy .node3 {
+  left: 87.5%;
+  top: 20%;
+}
+.galaxy .node4 {
+  left: 87.5%;
+  top: 70%;
+}
+.galaxy .node5 {
+  left: 62.5%;
+  top: 76%;
+}
+.galaxy .node6 {
+  left: 37.5%;
+  top: 70%;
+}
+.galaxy .node7 {
+  left: 12.5%;
+  top: 76%;
+}
+.galaxy {
+  --orb: clamp(88px, 8.5vw, 142px);
+}
+.collection {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-height: 880px) {
+  aside nav {
+    gap: 4px;
+    margin-top: 0;
+  }
+  aside .brand {
+    height: 79px;
+  }
+  aside .sideFoot {
+    padding-top: 16px;
+  }
+  aside .navItem {
+    padding-block: 11px;
+  }
+}
+@media (max-height: 710px) {
+  aside .brand {
+    height: 62px;
+  }
+  aside .navItem {
+    padding-block: 8px;
+  }
+  aside nav {
+    gap: 2px;
+  }
+}
+.all .game:last-child {
+  grid-column: auto;
+}
+.challenges {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.challenges.miniQuests {
+  margin-bottom: 0;
+}
+.challenge,
+.weekly {
+  padding: 18px 20px;
+  text-align: left;
+}
+.challenge,
+.weekly strong,
+.coin,
+.switchRow,
+.keypad,
+.codeRow,
+.cipher,
+.hearts,
+.heatKey,
+.shop small {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.challenge {
+  background: linear-gradient(125deg, #5265ff24, transparent), var(--panel);
+}
+.challenge:nth-child(2) {
+  background: linear-gradient(125deg, #ff558e1f, transparent), var(--panel);
+}
+.questIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  color: var(--link);
+  background: var(--soft);
+}
+.challenge:nth-child(2) .questIcon {
+  color: #ff7495;
+  background: #fa497721;
+}
+.challenge small,
+.gateGuide small,
+.bitShow small {
+  display: block;
+  margin-top: 5px;
+}
+.challenge > svg {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--sub);
+}
+.weekly .track {
+  height: 5px;
+  margin: 6px 0;
+}
+.weekly .link,
+.missionPay.link {
+  min-height: 26px;
+  font-size: 13px;
+}
+.weekly .headingRow {
+  gap: 5px;
+}
+.weekly strong svg {
+  color: var(--good);
+}
+.missionPay {
+  grid-column: 1/-1;
+  margin: 4px auto;
+}
+.missionPay:disabled,
+.weekly .link:disabled {
+  color: var(--sub);
+  text-decoration: none;
+}
+.all .game {
+  min-height: 122px;
+}
+.all .game img {
+  object-fit: contain;
+}
+.advancedQ {
+  font-size: clamp(19px, 2.4vw, 32px);
+}
+/* Arcade */
+.cards6,
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.cards6 button {
+  font:
+    800 24px ui-monospace,
+    monospace;
+  min-height: 85px;
+  border: 2px solid #8385ff;
+  border-radius: 12px;
+  background: repeating-linear-gradient(45deg, #4c38ac 0 10px, #4531a3 10px 20px);
+  color: #ffdd73;
+  box-shadow: inset 0 0 0 5px #271c70;
+}
+.cards6 button[aria-pressed='true'] {
+  border-color: #ffda4b;
+  box-shadow: inset 0 0 0 5px #b34a10;
+}
+.cards6 button.paired {
+  background: var(--overlay);
+  color: var(--good);
+  box-shadow: none;
+  border-color: var(--good);
+}
+.keypad {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.keypad button {
+  padding: 7px;
+  min-height: 42px;
+}
+.cipher,
+.codeRow,
+.switchRow,
+.hearts {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.cipher b,
+.codeRow button,
+.sums button,
+.sums b {
+  border-radius: 8px;
+  background: var(--overlay);
+  font:
+    700 20px ui-monospace,
+    monospace;
+  color: var(--link);
+  padding: 10px 3px;
+  text-align: center;
+}
+.cipher b,
+.codeRow button {
+  min-width: 36px;
+  border: 1px solid var(--track);
+}
+.debugPanel p {
+  text-align: center;
+  margin-bottom: 14px;
+}
+.codeRow button.edited,
+.sums button[aria-pressed='true'] {
+  color: white;
+  background: #4654d6;
+}
+.hearts {
+  gap: 4px;
+  color: #ff5573;
+}
+.shower {
+  position: relative;
+  overflow: hidden;
+  height: 160px;
+  background:
+    linear-gradient(#121837e3, #2520645e),
+    url(/galaxy.webp) center/cover;
+  border-radius: 16px;
+  margin-top: 14px;
+  border-bottom: 3px dashed #ff9478;
+}
+.shower .question {
+  animation: fall linear forwards;
+  color: #8efaff;
+  position: absolute;
+  inset: 0 12% auto;
+  margin: 0;
+  text-shadow: 0 0 16px #2fbdff;
+}
+.shower span,
+.shower small {
+  position: absolute;
+  font-size: 12px;
+  left: 12px;
+  color: #adccff;
+  top: 10px;
+}
+.shower small {
+  top: auto;
+  bottom: 5px;
+  color: #ffcba9;
+}
+@keyframes fall {
+  to {
+    transform: translateY(100px);
+  }
+}
+.still .shower .question {
+  top: 35%;
+}
+/* Lab */
+.toolBar {
+  max-width: 980px;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+.toolBar button {
+  padding-inline: 3px;
+  gap: 5px;
+  font-size: 13px;
+}
+.workshop .stack,
+.logicLab,
+.logicLab > * {
+  min-width: 0;
+}
+.schematic,
+.sumStory,
+.gateGuide,
+.readouts > div {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  background: var(--overlay);
+}
+.schematic {
+  background:
+    radial-gradient(var(--track) 0.9px, transparent 1px) 0 0/14px 14px,
+    var(--bg);
+}
+.schematic svg {
+  max-width: 560px;
+  margin: auto;
+  width: 100%;
+  display: block;
+}
+.schematic path,
+.schematic rect,
+.schematic circle {
+  stroke: var(--sub);
+  stroke-width: 3;
+  fill: var(--panel);
+}
+.schematic path {
+  fill: none;
+}
+.schematic .powered rect,
+.schematic path.powered,
+.schematic circle.lit {
+  stroke: var(--good);
+  filter: drop-shadow(0 0 6px #38d99f50);
+}
+.schematic circle.lit {
+  fill: #35cb9255;
+}
+.schematic text {
+  fill: var(--ink);
+  font:
+    700 19px ui-monospace,
+    monospace;
+  text-anchor: middle;
+}
+.formula,
+.sumStory {
+  text-align: center;
+  font-family: ui-monospace, monospace;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--link);
+  overflow-wrap: anywhere;
+}
+.wiring,
+.readouts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: center;
+}
+.wiring label {
+  min-width: 0;
+}
+.wiring select,
+.wiring input {
+  padding: 6px;
+  width: 100%;
+  min-width: 0;
+}
+.logicLab table,
+.logicLab th,
+.logicLab td {
+  text-align: center;
+  padding: 5px;
+}
+.logicLab .tableBox {
+  max-height: none;
+  margin: 0;
+}
+.logicLab .chosenRow {
+  background: var(--soft);
+  color: var(--link);
+  font-weight: bold;
+}
+.gateGuide {
+  display: grid;
+  gap: 12px;
+}
+.gateGuide small {
+  font-family: ui-monospace, monospace;
+}
+.sums {
+  display: grid;
+  gap: 6px;
+  align-items: center;
+  text-align: center;
+}
+.sums button {
+  padding: 10px 0;
+  min-height: 42px;
+}
+.sums b {
+  background: transparent;
+}
+.sums button small {
+  display: block;
+  color: inherit;
+  font-size: 12px;
+}
+.sums .hot {
+  background: var(--soft);
+  color: var(--good);
+}
+.readouts {
+  grid-template-columns: 1fr 1fr;
+}
+.readouts strong {
+  display: block;
+  margin: 8px 0;
+}
+.swatch {
+  height: 150px;
+  border-radius: 15px;
+  border: 1px solid var(--line);
+}
+.workshop input[type='range'] {
+  accent-color: var(--accent);
+  padding: 0;
+  display: block;
+  width: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.channel:nth-last-of-type(3) input {
+  accent-color: #e85070;
+}
+.channel:nth-last-of-type(2) input {
+  accent-color: #1aaa80;
+}
+.heat {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+.heat button,
+.heatKey i {
+  background: var(--overlay);
+  border-radius: 8px;
+  font-size: 13px;
+  min-height: 37px;
+}
+.heat [aria-pressed='true'] {
+  outline: 2px solid var(--link);
+  outline-offset: 1px;
+}
+.heatKey {
+  gap: 4px;
+}
+.heatKey i {
+  width: 12px;
+  min-height: 12px;
+  border-radius: 3px;
+}
+[data-heat='1'] {
+  --tone: 22%;
+}
+[data-heat='2'] {
+  --tone: 40%;
+}
+[data-heat='3'] {
+  --tone: 65%;
+}
+[data-heat='4'] {
+  --tone: 95%;
+}
+.heat button:not([data-heat='0']),
+.heatKey i:not([data-heat='0']) {
+  background: color-mix(in srgb, var(--good) var(--tone), var(--panel));
+  color: var(--ink);
+}
+.heat button:is([data-heat='3'], [data-heat='4']) {
+  color: var(--bg);
+}
+/* Bit */
+.closet {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: var(--gap);
+  align-items: start;
+}
+.bitShow {
+  padding: 26px;
+  background:
+    radial-gradient(ellipse at 50% 42%, #485bec52, transparent 55%),
+    url(/galaxy.webp) center/cover;
+  display: grid;
+  justify-items: center;
+  border: 1px solid #5456aa7a;
+  border-radius: 20px;
+  text-align: center;
+  gap: 18px;
+  color: white;
+}
+.bitShow .headingRow {
+  width: 100%;
+}
+.coin {
+  color: #ffe28d;
+}
+.showcase {
+  position: relative;
+  width: min(100%, 276px);
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.04;
+}
+.showcase:before,
+.showcase:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 85%;
+  height: 13%;
+  border-radius: 50%;
+  border: 2px solid #7d9dff;
+  background: #654bde40;
+  box-shadow:
+    0 0 25px #7353fd,
+    inset 0 0 18px #98b3ff;
+}
+.showcase:after {
+  width: 68%;
+  height: 8%;
+  bottom: 2.5%;
+}
+.showcase .bit {
+  height: 84%;
+  width: 79%;
+  margin-bottom: 12%;
+}
+.bitShow p {
+  color: #c3d2ff;
+}
+.bitShow .secondary {
+  color: white;
+  background: #272963;
+  border-color: #626eca;
+}
+.phaseBar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  width: 100%;
+  font-size: 11px;
+  font-weight: 700;
+  color: #c3d2ff;
+}
+.phaseBar i {
+  display: block;
+  height: 5px;
+  background: #3c4871;
+  border-radius: 7px;
+  margin-bottom: 8px;
+}
+.phaseBar .lit {
+  color: #7dffd3;
+}
+.phaseBar .lit i {
+  background: #55f9bb;
+}
+.shop {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.object {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 9px;
+  padding: 16px 6px;
+  border-radius: 15px;
+  border: 1px solid var(--line);
+  background: var(--overlay);
+  font-size: 14px;
+}
+.object[aria-pressed='true'],
+.object:hover:not(:disabled) {
+  background: var(--soft);
+  border-color: var(--link);
+}
+.shop small {
+  gap: 4px;
+}
+.object:disabled strong {
+  color: var(--sub);
+}
+.object svg {
+  color: var(--link);
+}
+.obj0 > svg,
+.obj6 > svg {
+  color: var(--good);
+}
+.obj1 > svg,
+.obj5 > svg {
+  color: #c47bff;
+}
+.obj2 > svg,
+.obj4 > svg,
+.obj7 > svg {
+  color: #eb9c21;
+}
+.bitWings,
+.bitHat,
+.bitTrail {
+  position: absolute;
+  pointer-events: none;
+}
+.bit .bitWings {
+  width: 125%;
+  height: 115%;
+  color: #57f4ff;
+  z-index: -1;
+  overflow: visible;
+}
+.bit.evo2 .bitWings {
+  color: #c581ff;
+  filter: drop-shadow(0 0 5px #7f55ff);
+}
+.bit.evo3 .bitWings {
+  color: #ffdf72;
+  filter: drop-shadow(0 0 6px #ffaa22);
+}
+.bit.evo2:after,
+.bit.evo3:after {
+  content: '';
+  position: absolute;
+  top: 8%;
+  width: 75%;
+  height: 75%;
+  border: 2px dashed #d392ff;
+  z-index: -2;
+  border-radius: 50%;
+  animation: spinBit 18s linear infinite;
+}
+.bit.evo3:after {
+  border-color: #ffda66;
+  box-shadow: 0 0 12px #ffae00;
+}
+@keyframes spinBit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.bit.gear0 img {
+  filter: hue-rotate(-70deg) saturate(1.5);
+}
+.bit.gear1 img {
+  filter: hue-rotate(70deg) saturate(1.4);
+}
+.bit.gear2 img {
+  filter: hue-rotate(175deg) saturate(1.6);
+}
+.bit .bitHat {
+  z-index: 3;
+  rotate: 9deg;
+  animation: floatBit 3.8s ease-in-out infinite;
+}
+.gear3 .bitHat {
+  width: 39%;
+  height: 10%;
+  top: 34%;
+  background: linear-gradient(120deg, #ff75db, #574bff, #34efff);
+  border-radius: 30%;
+  border: 2px solid #202252;
+}
+.gear4 .bitHat {
+  width: 38%;
+  height: 18%;
+  top: 7%;
+  background: linear-gradient(#fff4a8, #ffa000);
+  clip-path: polygon(0 5%, 25% 35%, 50% 0, 75% 35%, 100% 5%, 90% 100%, 10% 100%);
+}
+.gear5 .bitHat {
+  width: 68%;
+  height: 24%;
+  top: 2%;
+  background: linear-gradient(#c950f4 60%, #ffb225 61% 74%, #802ada 75%);
+  clip-path: polygon(15% 74%, 48% 0, 69% 4%, 84% 74%, 100% 80%, 98% 95%, 2% 95%, 0 80%);
+}
+.gear6 .bitTrail {
+  width: 115%;
+  height: 28%;
+  border: 2px solid #5affec;
+  border-radius: 50%;
+  rotate: -27deg;
+  filter: drop-shadow(0 0 5px #00eaff);
+}
+.gear7 .bitTrail {
+  width: 100%;
+  height: 90%;
+  background: radial-gradient(circle, #ffe062 6%, transparent 7%) 0 0/32% 35%;
+  animation: spinBit 10s linear infinite;
+}
+.speech {
+  overflow-wrap: anywhere;
+  z-index: 4;
+}
+@media (max-width: 1150px) {
+  .toolBar {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 780px;
+  }
+  .challenges {
+    gap: 10px;
+  }
+  .challenge,
+  .weekly {
+    padding: 15px;
+  }
+  .questIcon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+  .challenge > svg {
+    display: none;
+  }
+}
+@media (max-width: 910px) {
+  .route,
+  .chooseGroup {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 14px;
+  }
+  .challenges {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .weekly {
+    grid-column: 1/-1;
+  }
+  .closet {
+    grid-template-columns: 1fr;
+  }
+  .showcase {
+    width: 185px;
+  }
+}
+@media (max-width: 700px) {
+  .galaxy {
+    height: 844px;
+    --orb: 91px;
+  }
+  .galaxy .starNode {
+    width: 49%;
+  }
+  .galaxy .node0,
+  .galaxy .node3,
+  .galaxy .node4,
+  .galaxy .node7 {
+    left: 25%;
+  }
+  .galaxy .node1,
+  .galaxy .node2,
+  .galaxy .node5,
+  .galaxy .node6 {
+    left: 75%;
+  }
+  .galaxy .node0,
+  .galaxy .node1 {
+    top: 11.36%;
+  }
+  .galaxy .node2,
+  .galaxy .node3 {
+    top: 36.36%;
+  }
+  .galaxy .node4,
+  .galaxy .node5 {
+    top: 61.36%;
+  }
+  .galaxy .node6,
+  .galaxy .node7 {
+    top: 86.36%;
+  }
+  .collection {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .toolBar button {
+    flex-direction: column;
+    font-size: 12px;
+    gap: 3px;
+  }
+  .toolBar button svg {
+    display: block;
+  }
+  .challenge {
+    flex-direction: column;
+    align-items: start;
+    font-size: 14px;
+  }
+  .challenge small {
+    font-size: 12px;
+  }
+  .bitShow {
+    padding: 18px;
+    gap: 12px;
+  }
+  .route .orb {
+    width: 54px;
+    height: 54px;
+  }
+  .route .planet {
+    padding-inline: 2px;
+  }
+  .route strong {
+    font-size: 11px;
+  }
+  .wiring {
+    gap: 6px;
+  }
+  .wiring select,
+  .wiring input {
+    font-size: 14px;
+    min-height: 44px;
+  }
+  .sums {
+    gap: 2px;
+  }
+  .sums button small,
+  .sums > small {
+    font-size: 10px;
+  }
+  .shop {
+    gap: 6px;
+  }
+  .shop button {
+    font-size: 12px;
+    padding: 12px 3px;
+  }
+  .sums b,
+  .sums button {
+    font-size: 16px;
+  }
+  .readouts {
+    grid-template-columns: 1fr;
+  }
+  .schematic {
+    padding: 6px;
+  }
+  .schematic .switchRow {
+    gap: 5px;
+  }
+  .schematic .switchRow button {
+    padding: 8px;
+    min-height: 40px;
+    font-size: 13px;
+  }
+  .formula {
+    font-size: 12px;
+  }
+  .keypad {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .toolBar {
+    gap: 2px;
+  }
+  .hearts svg {
+    width: 16px;
+  }
+  .speech {
+    max-height: 180px;
+    overflow: auto;
+  }
+}
+@media (max-width: 370px) {
+  .toolBar button {
+    font-size: 10.5px;
+  }
+  .logicLab td,
+  .logicLab th {
+    padding: 4px;
+    font-size: 12px;
+  }
+  .route .orb {
+    width: 46px;
+    height: 46px;
+  }
+  .route strong {
+    font-size: 10px;
+  }
+  .phaseBar {
+    font-size: 10px;
+  }
+  .shop small {
+    font-size: 11px;
+  }
+}
+.game5 {
+  --color: 51 156 255;
+}
+.game6 {
+  --color: 182 107 252;
+}
+.game7 {
+  --color: 247 195 45;
+}
+.game8 {
+  --color: 42 228 146;
+}
+.game9 {
+  --color: 255 95 120;
+}
+.reaction {
+  position: absolute;
+  top: 7%;
+  right: 5%;
+  color: #ff78b9;
+  filter: drop-shadow(0 2px 6px #b51a70);
+  font-size: clamp(20px, 2.4vw, 36px);
+  animation: bounceMark 0.5s ease-out;
+}
+.react2,
+.react3 {
+  color: #ffdc74;
+  filter: drop-shadow(0 2px 6px #ba7518);
+}
+@keyframes bounceMark {
+  0% {
+    scale: 0;
+    translate: 0 12px;
+  }
+  65% {
+    scale: 1.3;
+    translate: 0 -4px;
+  }
+  100% {
+    scale: 1;
+    translate: 0;
+  }
+}

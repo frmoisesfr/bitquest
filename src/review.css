@@ -1,0 +1,653 @@
+.dueBadge {
+  margin-left: auto;
+  background: var(--soft);
+  color: var(--link);
+  font-size: 12px;
+  border-radius: 20px;
+  min-width: 24px;
+  padding: 2px 6px;
+  text-align: center;
+}
+@media (max-height: 820px) {
+  aside .brand {
+    height: 80px;
+  }
+  aside nav {
+    gap: 4px;
+    margin-top: 0;
+  }
+  aside .navItem {
+    padding-block: 11px;
+  }
+  aside .sideFoot {
+    padding-top: 18px;
+  }
+}
+.heroChoices,
+.heroReview,
+.paused,
+.headingRow,
+.studyRow,
+.studyLabel,
+.summaryStats,
+.weekTop,
+.weekBars,
+.scaleDays,
+.backupActions,
+.keyDots,
+.trailDots,
+.chooseGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.heroChoices {
+  position: relative;
+  z-index: 2;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.heroReview {
+  height: 51px;
+  justify-content: center;
+  padding: 0 20px;
+  gap: 8px;
+  font-size: 14px;
+  background: #1a2158d6;
+  border: 1px solid #b6cbff6b;
+  border-radius: 13px;
+  color: white;
+}
+.heroReview:hover {
+  background: #324296;
+  border-color: white;
+}
+.pausedRounds {
+  padding: 0 22px;
+}
+.paused {
+  flex-wrap: wrap;
+  padding: 16px 0;
+}
+.paused > svg {
+  color: var(--link);
+}
+.paused small,
+.studyRow small,
+.skillLine small {
+  display: block;
+  margin-top: 3px;
+}
+.pausedRounds details {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+.pausedRounds summary {
+  font-size: 14px;
+  color: var(--link);
+}
+.study,
+.studyGrid {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: minmax(0, 1fr);
+}
+.studyGrid {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+}
+.study .card {
+  padding: clamp(20px, 2vw, 32px);
+}
+.observatory {
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  color: white;
+  background:
+    linear-gradient(90deg, #0d1235c9, #0d123577 43%, transparent 68%),
+    url('/observatory.webp') center 50% / cover #0b1340;
+  box-shadow: inset 0 0 0 1px #6267f35c;
+  padding: clamp(30px, 3vw, 48px);
+  min-height: clamp(280px, 22vw, 375px);
+}
+.observatory h2 {
+  font-size: clamp(32px, 3.2vw, 54px);
+  letter-spacing: -0.045em;
+  margin: 14px 0 6px;
+  max-width: 65%;
+}
+.observatory p {
+  color: #d8e2ff;
+  max-width: min(53%, 430px);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.observatory .primary {
+  margin-top: 24px;
+}
+.observatory .tag {
+  background: #122451cc;
+  color: #bcecff;
+  border-color: #76d5ff5c;
+}
+.headingRow,
+.studyLabel,
+.weekBars {
+  justify-content: space-between;
+}
+.headingRow,
+.scaleDays,
+.keyDots,
+.backupActions {
+  flex-wrap: wrap;
+}
+.plan,
+.week {
+  display: flex;
+  flex-direction: column;
+}
+.plan .link {
+  margin-top: auto;
+  align-self: start;
+}
+.studyRows {
+  margin: 12px 0 16px;
+}
+.studyRow {
+  padding: 12px 0;
+  gap: 14px;
+}
+.studyRow + .studyRow,
+.studyLabel + .studyLabel,
+.skillLine + .skillLine,
+.mistake {
+  border-top: 1px solid var(--line);
+}
+.studyRow img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+.studyRow .grow,
+.paused .grow {
+  min-width: 0;
+}
+.practiceOne.icon {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  color: var(--link);
+  background: var(--overlay);
+  flex-shrink: 0;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+}
+.practiceOne.icon:hover {
+  background: var(--link);
+  color: var(--panel);
+}
+.pending {
+  color: var(--err);
+}
+.weekTop {
+  margin: 14px 0 8px;
+  align-items: baseline;
+}
+.weekTop strong {
+  font-size: 36px;
+}
+.weekBars {
+  flex: 1;
+  align-items: stretch;
+  gap: 5px;
+  min-height: 134px;
+}
+.week .day {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 9px;
+  padding: 8px 0;
+  border-radius: 10px;
+  min-width: 0;
+}
+.week .day[aria-pressed='true'],
+.week .day:hover {
+  background: var(--overlay);
+}
+.week .day[aria-pressed='true'] small {
+  color: var(--link);
+}
+.day small {
+  font-size: 12px;
+  text-transform: capitalize;
+}
+.barColumn,
+.barTotal,
+.barTotal span {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.barColumn {
+  flex: 1;
+  max-width: clamp(15px, 2vw, 29px);
+  background: var(--track);
+}
+.barTotal {
+  background: var(--accent);
+}
+.barTotal span {
+  background: var(--good);
+}
+.weekDetail,
+.restorePreview {
+  background: var(--overlay);
+  border-radius: 14px;
+  padding: 14px 18px;
+  font-size: 14px;
+  margin-top: 16px;
+}
+.weekDetail p,
+.mastery p,
+.study .card p,
+.backup p {
+  font-size: 14px;
+}
+.weekDetail {
+  min-height: 94px;
+}
+.weekDetail p {
+  margin: 2px 0;
+}
+.studyLabel {
+  padding: 12px 0;
+  font-size: 14px;
+  text-align: left;
+}
+.studyLabel :last-child {
+  flex-shrink: 0;
+}
+.schedule h2,
+.summaryTopics h3 {
+  margin-bottom: 9px;
+}
+.summaryTopics {
+  text-align: left;
+  width: 100%;
+}
+.mistakeLog > p,
+.scheduleInfo p {
+  margin: 14px 0;
+}
+.mistake {
+  padding: 15px 0 0;
+  margin-top: 15px;
+}
+.mistake summary,
+.scheduleInfo summary {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  list-style: none;
+  font-weight: 750;
+}
+.study summary::-webkit-details-marker {
+  display: none;
+}
+.mistake summary > svg,
+.scheduleInfo summary > svg:last-child {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.study details[open] > summary > svg:last-child {
+  transform: rotate(180deg);
+}
+.mistake summary span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.mistake summary small,
+.solutionText {
+  font-family: monospace;
+  overflow-wrap: anywhere;
+  letter-spacing: 1px;
+}
+.mistake p {
+  margin-top: 14px;
+}
+.mistake .solutionText {
+  font-size: 16px;
+  color: var(--good);
+  margin-bottom: 12px;
+}
+.scheduleInfo summary svg:first-child {
+  color: var(--link);
+  flex-shrink: 0;
+}
+.scaleDays span {
+  background: var(--soft);
+  color: var(--link);
+  border-radius: 9px;
+  padding: 6px 12px;
+  font-weight: 700;
+  font-size: 13px;
+}
+.study .scheduleInfo p:last-child {
+  margin-bottom: 0;
+}
+.summaryStats > div {
+  flex: 1;
+  background: var(--overlay);
+  padding: 15px;
+  border-radius: 14px;
+}
+.summaryStats strong {
+  display: block;
+  font-size: 22px;
+  margin: 4px 0 12px;
+}
+.chooseGroup {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+.chooseGroup button {
+  border: 2px solid transparent;
+  background: var(--overlay);
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  padding: 7px;
+}
+.chooseGroup img {
+  width: 100%;
+  max-width: 60px;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.chooseGroup button:is([aria-pressed='true'], :hover) {
+  border-color: var(--accent);
+  background: var(--soft);
+}
+.mastery h3 {
+  margin-bottom: 10px;
+}
+.skillLine {
+  display: grid;
+  grid-template-columns: 1fr auto minmax(95px, auto) 38px;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+}
+.skillName {
+  font-size: 14px;
+}
+.skillLine .when {
+  text-align: right;
+}
+.keyDots {
+  font-size: 12px;
+  gap: 7px;
+}
+.trailDots {
+  gap: 4px;
+}
+.keyDots i,
+.trailDots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 100%;
+  display: inline-block;
+  background: var(--track);
+}
+:is(.keyDots, .trailDots) i.right {
+  background: var(--good);
+}
+:is(.keyDots, .trailDots) i.wrong {
+  background: var(--err);
+  border-radius: 2px;
+}
+.backup {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+.backupActions > * {
+  flex: 1;
+}
+.restorePreview > * + * {
+  margin-top: 12px;
+}
+@media (max-width: 800px) {
+  .studyGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .weekBars {
+    min-height: 155px;
+  }
+  .observatory {
+    background-position: 66% center;
+  }
+  .observatory h2 {
+    font-size: 30px;
+  }
+  .heroReview {
+    height: 45px;
+    padding: 0 14px;
+  }
+}
+@media (max-width: 640px) {
+  .heroChoices {
+    gap: 8px;
+  }
+  .heroChoices .primary,
+  .heroReview {
+    min-width: 0;
+    min-height: 43px;
+    height: auto;
+    padding: 8px 12px;
+    gap: 6px;
+    font-size: 13px;
+    border-radius: 11px;
+  }
+  .heroChoices .primary {
+    flex: 1;
+  }
+  .observatory {
+    padding: 22px 18px;
+    border-radius: 18px;
+    background-image:
+      linear-gradient(90deg, #0c103cf5, #101641b3 52%, #11144808), url('/observatory.webp');
+    background-position: 75% center;
+  }
+  .observatory h2 {
+    font-size: 26px;
+    max-width: 66%;
+  }
+  .observatory p {
+    font-size: 14px;
+    max-width: 62%;
+  }
+  .observatory .primary {
+    font-size: 14px;
+    padding: 10px 14px;
+    min-height: 44px;
+    margin-top: 18px;
+  }
+  .pausedRounds {
+    padding: 0 16px;
+  }
+  .paused {
+    gap: 7px;
+  }
+  .paused .grow {
+    flex-basis: 100%;
+  }
+  .paused > svg {
+    display: none;
+  }
+  .paused .icon {
+    margin-left: auto;
+  }
+  .skillLine {
+    grid-template-columns: 1fr auto 38px;
+    gap: 7px;
+    font-size: 13px;
+  }
+  .trailDots {
+    grid-area: 2/1;
+  }
+  .skillLine .when {
+    grid-area: 2/2;
+    white-space: nowrap;
+  }
+  .skillLine .practiceOne {
+    grid-column: 3;
+    grid-row: 1/3;
+  }
+  .skillName {
+    grid-column: 1/3;
+  }
+  .summaryStats > div {
+    padding: 11px;
+  }
+  .summaryStats strong {
+    font-size: 18px;
+  }
+  .chooseGroup {
+    gap: 4px;
+  }
+  .chooseGroup button {
+    padding: 3px;
+    border-radius: 10px;
+  }
+  .study .card {
+    padding: 17px;
+  }
+  .studyRow {
+    font-size: 14px;
+    gap: 9px;
+  }
+  .studyRow img {
+    width: 33px;
+    height: 33px;
+  }
+  .studyRow small,
+  .studyLabel small,
+  .skillLine small {
+    font-size: 11px;
+  }
+  .studyLabel {
+    font-size: 13px;
+  }
+  .weekBars {
+    gap: 2px;
+  }
+  .day small {
+    font-size: 11px;
+  }
+  .scaleDays {
+    gap: 6px;
+  }
+  .scaleDays span {
+    padding: 4px 7px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 370px) {
+  .heroChoices .primary,
+  .heroReview {
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+  .heroReview svg {
+    display: none;
+  }
+  .studyRow img {
+    display: none;
+  }
+  .studyLabel {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .keyDots {
+    font-size: 11px;
+  }
+}
+.planTip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 18px;
+  background: var(--overlay);
+  border-radius: 16px;
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+.planTip strong {
+  font-size: 14px;
+  color: var(--link);
+}
+.planTip .bit {
+  height: 64px;
+  width: 62px;
+  flex-shrink: 0;
+}
+.planTip p {
+  margin-top: 5px;
+}
+.barKey {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 12px;
+}
+.barKey i {
+  width: 9px;
+  height: 9px;
+  background: var(--good);
+  border-radius: 3px;
+}
+.barKey i + i {
+  margin-left: 10px;
+  background: var(--accent);
+}
+@media (max-width: 640px) {
+  .observatory {
+    background-position: 63% center;
+  }
+  .planTip {
+    padding: 12px;
+  }
+  .planTip .bit {
+    width: 42px;
+  }
+  .study .planTip p {
+    font-size: 13px;
+  }
+}
+.externalUpdate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 16px;
+  margin-bottom: 16px;
+  background: var(--soft);
+  border-radius: 14px;
+  color: var(--ink);
+  font-size: 14px;
+}
+.externalUpdate .icon {
+  flex-shrink: 0;
+}

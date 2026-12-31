@@ -1,0 +1,74 @@
+# BitQuest 1.4
+
+**Domina el lenguaje de las máquinas.**
+
+Aplicación educativa para practicar sistemas de numeración y ASCII. Funciona en español e inglés, sin cuenta, anuncios ni pagos. Está pensada para ESO, Bachillerato, FP y aprendizaje autónomo.
+
+[Jugar a BitQuest](https://frmoisesfr.github.io/bitquest/) · [Abrir el laboratorio](https://frmoisesfr.github.io/bitquest/#lab) · [Ver los juegos](https://frmoisesfr.github.io/bitquest/#games)
+
+![Inicio de BitQuest](docs/preview.webp)
+
+## Adventure Update
+
+- **Academia**. Recorre ocho mundos, 32 lecciones con ejemplos animados y ocho desafíos. Logic City introduce lógica booleana y Memory Kingdom explora almacenamiento, direcciones y complemento a dos.
+- **Juegos**. Se suman Binary Rain, Memory Bytes, Code Breaker, Circuit Master y Debug Mode. Puedes abrir cualquiera de los diez juegos desde la primera sesión.
+- **Mi Bit**. Cuatro etapas de evolución y ocho objetos para combinar colores, accesorios y efectos. Los aciertos y los retos otorgan monedas virtuales. No hay compras con dinero real.
+- **Misiones**. Tres objetivos diarios, un reto diario de cinco preguntas, un desafío semanal y Supervivencia con tres vidas. Hay 30 insignias y un calendario de 35 días.
+- **Laboratorio**. Construye un circuito combinacional y comprueba su tabla de verdad. Visualiza acarreos, desbordamiento, enteros con signo, unidades y RGB. También puedes convertir bases, reagrupar bits, buscar códigos ASCII y simular memoria.
+- **Repaso**. El plan prioriza los errores y los conceptos pendientes. Cada una de las 31 destrezas tiene dificultad e historial propios.
+
+## Conservar tu progreso
+
+El perfil se almacena en el navegador. Si cambias de dispositivo, perfil o dirección web, abre la instalación anterior y entra en **Configuración → Copia de seguridad → Exportar**. Abre la nueva aplicación y pulsa **Importar**. Revisa el resumen antes de confirmar. La restauración sustituye el perfil de destino. El archivo JSON incluye el nombre opcional y se guarda sin cifrar. Mantenlo en privado y fuera del repositorio.
+
+La versión 1.4 acepta las copias de 1.3. Si actualizas en el mismo origen, conserva los datos del sitio y vuelve a cargar la página tras la actualización del servicio sin conexión. El progreso de las versiones 1.0 y 1.2 se migra localmente. Para trasladarlo a otro origen, abre primero la nueva versión en el origen anterior y exporta la copia.
+
+## Primera sesión
+
+1. Pulsa **Comenzar** en Inicio. Lee el ejemplo, resuelve tres ejercicios y revisa cómo se obtiene cada respuesta.
+2. En **Academia**, entra en el primer planeta. Tras cuatro lecciones, acierta al menos cuatro de las cinco preguntas del desafío para abrir el siguiente mundo.
+3. En **Juegos** puedes practicar desde el principio. En **Laboratorio** prueba a convertir `101101` a decimal o `Bit` de ASCII a hexadecimal.
+4. Abre el avatar y selecciona **Bienvenida e idioma** para elegir tu nombre e idioma. Esta pantalla también está en `/#welcome`. En **Configuración** puedes cambiar el tema, los sonidos y las animaciones.
+
+Se abre directamente el panel para facilitar el uso en clase. El progreso está vinculado a este navegador y origen. Cambiar de puerto, equipo o perfil crea un almacén independiente. Al recargar una ronda vuelves al panel. Puedes recuperar el ejercicio y la puntuación. El texto que estuvieras escribiendo se descarta. Time Attack y Binary Rain son cronometrados y terminan al salir. El reto diario caduca al cambiar de día. Usa una pestaña por alumno y perfiles distintos en equipos compartidos.
+
+## Instalación y desarrollo
+
+Usa Node.js 22.12 o posterior compatible con Vite y npm. Se verificó con Node.js 26.15.1. Desde la carpeta que contiene este archivo, ejecuta
+
+```sh
+npm ci
+npm run dev
+```
+
+Abre la dirección que indique Vite. El servidor de desarrollo no activa la caché sin conexión. No se necesitan credenciales ni variables de entorno.
+
+## Compilación y pruebas
+
+```sh
+npm test
+npm run build
+npm run e2e
+npm run preview -- --host 127.0.0.1 --port 4173
+```
+
+Playwright usa Chrome si está instalado en /Applications en macOS. En otros entornos instala su navegador con `npx playwright install chromium` antes de las pruebas o elige Chrome mediante `PW_CHANNEL=chrome npm run e2e`. Las pruebas levantan su propio servidor si el puerto está libre. Para incluir Firefox y WebKit, ejecuta `npx playwright install firefox webkit` y después `PW_ALL=1 npm run e2e`. Consulta [Pruebas](docs/TESTING.md).
+
+## Instalación como PWA y despliegue
+
+1. Genera `dist/` con `npm run build`. Para probar el ZIP preparado basta con servir su carpeta `dist/` por HTTP local. Por ejemplo, desde el proyecto con Python 3 disponible, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1 --directory dist`.
+2. Visita [la vista previa local](http://127.0.0.1:4173/). Espera a que termine la primera carga. En un navegador compatible, usa su acción de instalar o añadir a la pantalla de inicio. Comprueba el funcionamiento recargando sin red. Abrir el HTML como archivo local impide el registro del service worker.
+3. Para GitHub Pages ejecuta `npm run build:pages`. El comando genera `dist-pages/` con las direcciones, el manifiesto y el ámbito del service worker bajo `/bitquest/`.
+4. La rama `main` contiene las fuentes. Para actualizar la web, publica el contenido compilado de `dist-pages/` en la raíz de la rama `gh-pages`, junto con un archivo vacío `.nojekyll`. Pages sirve esa rama desde `/`. Comprueba los recursos y la recarga sin red tras cada despliegue. Los cambios de `main` requieren una nueva compilación y publicación.
+
+## Estructura y alcance
+
+- [Informe de la versión](INFORME.md)
+- [Arquitectura y futuro modo profesor](docs/ARCHITECTURE.md)
+- [Reglas, puntuación y desbloqueos](docs/GAME_DESIGN.md)
+- [Secuencia didáctica y criterios de conversión](docs/EDUCATIONAL_DESIGN.md)
+- [Sistema visual y recursos](docs/DESIGN_SYSTEM.md)
+- [Pruebas, resultados y límites](docs/TESTING.md)
+- [Hoja de ruta](ROADMAP.md) y [guía de mantenimiento](AGENTS.md)
+
+El conversor general trabaja con enteros sin signo y ASCII de 0 a 127. La herramienta Valores explica enteros con signo de 4 y 8 bits. La entrada del laboratorio se limita a 256 caracteres para mantener legibles los desarrollos. El perfil es individual y local. La sincronización, la gestión docente y Moodle se reservan para otra fase.

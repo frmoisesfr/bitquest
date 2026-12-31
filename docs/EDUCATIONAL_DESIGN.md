@@ -1,0 +1,56 @@
+# Diseño educativo
+
+## Objetivo y secuencia
+
+El objetivo es poder explicar por qué dos representaciones tienen el mismo valor y elegir un método adecuado. La ruta alterna lectura, manipulación y producción de respuestas. Cada mundo tiene cuatro lecciones, práctica libre y un desafío de transferencia.
+
+| Mundo | Secuencia | Comprobación sugerida |
+| --- | --- | --- |
+| Binary Origins | Bit, estados, pesos, construcción | Explicar por qué 0101 tiene cuatro bits, dos activos y valor cinco |
+| Decimal Bridge | Suma de pesos, división, byte completo, descomposición | Convertir 74 a binario y verificar la suma |
+| Octal World | Primer grupo, expansión, agrupación, reconstrucción | Justificar el cero añadido a 10111 antes de formar 27₈ |
+| Hexadecimal Lab | Dígitos A–F, expansión, grupos, reconstrucción | Mostrar que C3₁₆ equivale a 11000011₂ |
+| ASCII Secrets | Decimal, lectura de bytes, hexadecimal, mensajes | Explicar por qué A y a tienen códigos diferentes |
+| Master Quest | Octal a decimal, decimal a hexadecimal, puentes entre bases | Recuperar el valor original tras pasar por dos bases y leer un mensaje |
+| Logic City | Álgebra de Boole, puertas, tablas de verdad, circuitos | Construir dos conexiones que produzcan la misma tabla |
+| Memory Kingdom | Bits y bytes, KB y KiB, direcciones, complemento a dos | Interpretar 11111011 como 251 o −5 y justificar la diferencia |
+
+## Convenciones observables
+
+Los enteros son no negativos, sin prefijo, signo, punto, espacios ni separadores. Se admite hexadecimal en ambas cajas y se presenta en mayúsculas. Los ceros iniciales se mantienen en el desarrollo cuando importan para ver posiciones y grupos. El resultado numérico es canónico. Las potencias se escriben como `base^posición` y la posición de las unidades es cero.
+
+- Para leer `1101₂`, suma 8 + 4 + 1. Para reconstruirlo, divide 13 entre dos sucesivamente y lee los restos de abajo arriba.
+- Para pasar de octal a hexadecimal, expande cada dígito a tres bits, agrupa de cuatro en cuatro desde la derecha y completa a la izquierda. Por ejemplo, `57₈ → 101 111 → 0010 1111 → 2F₁₆`.
+- ASCII estándar contiene 128 códigos. A corresponde a 65, a 41 en hexadecimal y a 1000001 en binario. En un byte se muestra 01000001. Los ocho bits admitidos siguen representando valores de 0 a 127. En una misma entrada todos los grupos binarios tienen el mismo ancho.
+- Un espacio separa los códigos. El propio carácter de espacio se codifica como 32. Se muestra como ␠ al decodificar. Los caracteres de control se visualizan mediante símbolos de control y al copiar se usa el valor real. La interfaz rechaza tildes, ñ, emojis y otros caracteres fuera del intervalo ASCII. No se aplica transliteración.
+- El laboratorio también admite octal para ASCII. El cuadro de texto del navegador puede normalizar saltos de línea. Para introducir controles concretos conviene usar sus códigos numéricos.
+
+## Uso en aula
+
+En ESO, empezar manipulando 1, 2, 4 y 8 en Bit Builder y pedir una predicción antes de cada cambio. En Bachillerato, comparar potencias y divisiones con el mismo valor. En FP, pedir que reconstruyan un mensaje hexadecimal y expliquen el tamaño de cada grupo. Usar Time Attack después de lograr precisión estable. Los tiempos y XP sirven como motivación. La destreza se comprueba pidiendo justificar los pasos con un valor nuevo.
+
+## Actividad de laboratorio para 1.2
+
+1. Introduce 101101 en binario. Verifica los interruptores de pesos 32, 8, 4 y 1. Predice qué pasa si enciendes 128. Compara 173 en decimal con AD en hexadecimal. Apaga 128 para volver a 45.
+2. En Grupos, coloca 0010 y 1101 en ese orden. El resultado hexadecimal es 2D. Cambia a octal. A la izquierda de los ocho bits se añade un cero, por lo que 000 101 101 da 055, equivalente a 55.
+3. En ASCII busca 0x41 y selecciona A. Compara su representación de siete bits con su byte. Enciende 128 para explicar por qué 193 queda fuera del repertorio ASCII. Apágalo antes de continuar.
+4. Lleva el byte a RAM, selecciona 0x0F y pulsa Escribir. Cambia un interruptor y pulsa Leer. El registro vuelve a 65. Pide distinguir la dirección 0x0F del dato 0x41. La memoria de ejemplo empieza con los tres bytes de Bit y se reinicia al salir del laboratorio.
+
+El reproductor está disponible en las 24 lecciones. En el conversor se muestra con entradas de hasta 32 caracteres y resultados de hasta 64 para evitar secuencias demasiado largas. Los pasos en tabla siguen disponibles para las demás entradas válidas. Las pistas de Bit usan reglas locales para reconocer diferencias de suma, mayúsculas, orden de restos y grupos de bits.
+
+## Repaso por concepto en 1.3
+
+Se distinguen cuatro fundamentos (longitud, bits encendidos, valor de una posición y construcción binaria), doce conversiones dirigidas entre bases y seis operaciones entre ASCII y decimal, binario o hexadecimal. El sentido de la operación importa. Por ejemplo, saber sumar las potencias de 1011 no demuestra que se sepa construir la representación binaria de 11.
+
+Para practicar, abre **Mi progreso**, elige Decimal Bridge y realiza tres ejercicios de binario a decimal. Cambia al sentido inverso y explica cómo comprobarías cada respuesta. Si hay un error, abre **Repaso**, lee el desarrollo y vuelve a resolver la pregunta. En la sesión siguiente usa un valor nuevo para comprobar la transferencia.
+
+El indicador de concepto afianzado exige cinco intentos, al menos el 80 % de aciertos entre los diez últimos disponibles y haber alcanzado el intervalo de siete días. Los criterios son orientativos y requieren validación en aula. Los intentos corregidos mantienen la valoración del primero. El porcentaje de cada fila resume todos los intentos del concepto y los puntos muestran la secuencia reciente.
+
+## Prácticas de la versión 1.4
+
+Las nueve destrezas nuevas comprenden los ocho objetivos de los dos mundos y el cableado de Circuit Master. En total se registran 31 conceptos.
+
+1. En Circuitos compara AND y XOR para A = B = 1. Invierte X en la segunda puerta. Busca en la tabla las filas que cambian al alterar C.
+2. En Suma observa 7 + 1 con cuatro bits. El registro contiene 1000, que representa 8 sin signo o −8 con signo. Compara el desbordamiento con el caso 15 + 1 sin signo. Repite con ocho bits.
+3. En Valores convierte 1 KiB a KB y después 1,5 KiB a bytes. Se usa KB como etiqueta para 1000 bytes y KiB para 1024 bytes.
+4. En RGB introduce FF8000 y predice el resultado de subir el azul al máximo. Cada canal usa ocho bits.

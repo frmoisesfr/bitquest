@@ -1,0 +1,33 @@
+# Verificación de la versión local
+
+## Ejecución reproducible
+
+1. Ejecuta `npm ci` y después `npm test`. Vitest recoge los archivos de `src/**/*.test.ts`.
+2. Ejecuta `npm run build` para revisar tipos y regenerar la PWA de producción.
+3. En macOS con Chrome en /Applications basta con `npm run e2e`. Para usar Chromium de Playwright instala `npx playwright install chromium` en entornos sin ese Chrome. La variable PW_CHANNEL permite seleccionar otro canal instalado.
+4. Para repetir la matriz completa, instala los otros motores con `npx playwright install firefox webkit` y ejecuta `PW_ALL=1 npm run e2e`. Cada motor ejecuta los mismos 41 casos.
+5. Playwright usa 127.0.0.1 en el puerto 4173 y reutiliza el servidor si ya existe. Comprueba que corresponde a este proyecto. Para investigar un fallo, abre su traza con `npx playwright show-trace ruta-al-archivo.zip`.
+
+## Resultado de 1.4
+
+| Verificación | Resultado | Alcance |
+| --- | --- | --- |
+| Vitest | 214 de 214 | Motor, contenido bilingüe, diario, inventario, electrónica y migración |
+| TypeScript y Vite | Correcto | Compilaciones local y de Pages con 49 entradas de precaché |
+| Playwright | 123 de 123 | 41 casos en cada uno de Chrome, Firefox y WebKit |
+
+La prueba de Academia resuelve desde la interfaz las 136 preguntas de una ruta sin errores y verifica la persistencia de las 40 etapas. Se validan victoria y derrota, los diez juegos, la pausa y recuperación, los premios, el cambio de día, el control de animaciones, el teclado y el uso táctil emulado. Las pruebas de anchura recorren once rutas a 320, 390, 768, 1024 y 1280 píxeles. La revisión de capturas incluye 1440 píxeles.
+
+El motor cubre enteros de hasta 700 bits, 128 códigos ASCII y errores de formato. La suite de electrónica recorre las 256 parejas de operandos de cuatro bits y las 65 536 de ocho bits. Verifica los resultados, el acarreo y el desbordamiento con signo. Los ejercicios de conexión admiten cualquier circuito que reproduzca todas las salidas.
+
+El perfil se prueba con simulación de cuota agotada, datos corruptos, actualización entre pestañas, copia y restauración en el navegador. Las pruebas de repaso incluyen 31 conceptos, fechas locales, corrección sin doble puntuación y carga sin red.
+
+## Verificaciones complementarias
+
+- En Chrome se sirvieron las compilaciones de 1.0, 1.2 y 1.3 por separado en un origen local temporal. Tras activar el service worker se creó un perfil ficticio de 15 etapas y 987 XP. En 1.3 se inició, además, una ronda de diagnóstico. Se reemplazó el contenido por 1.4, se actualizó el worker y se comparó la instantánea completa tras recargar sin conexión. Se comprobó que la ronda de 1.3 permitiera continuar en el segundo ejercicio. Se necesitan las compilaciones antiguas para repetir esta verificación.
+- Para reproducir la prueba de Pages, ejecuta `npm run build:pages` y sirve la salida bajo `/bitquest/`. Comprueba el manifiesto, el alcance del worker y la recarga sin red. Abre Academia, Juegos, Mi Bit y la tabla de verdad del laboratorio.
+- La compilación utiliza vite-plugin-pwa 2 y fija glob 15.0.20 para workbox-build. Al actualizar, revisa la resolución de dependencias y verifica la lista de recursos en la caché.
+
+## Comprobaciones manuales pendientes
+
+Probar la instalación en teléfonos físicos, VoiceOver y NVDA, el teclado virtual, el sonido y el uso real en aula. Los resultados automatizados no acreditan conformidad WCAG.

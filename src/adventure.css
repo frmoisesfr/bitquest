@@ -1,0 +1,803 @@
+.bit {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  width: 60px;
+  height: 68px;
+  place-items: center;
+  isolation: isolate;
+}
+.bit img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  object-fit: contain;
+  animation: floatBit 3.8s ease-in-out infinite;
+  filter: drop-shadow(0 6px 6px #05082a4a);
+}
+.bit.equipped:before,
+.bit.equipped:after {
+  content: '';
+  position: absolute;
+  inset: 23% 4% 12%;
+  border-radius: 100%;
+  background: radial-gradient(closest-side, var(--glow), transparent);
+  opacity: 0.85;
+  filter: blur(8px);
+  z-index: -1;
+}
+.bit.equipped:after {
+  inset: 30% 7% 15%;
+  background: none;
+  filter: none;
+  border: 2px dashed var(--glow);
+  animation: orbitBit 15s linear infinite;
+  box-shadow: 0 0 17px var(--glow);
+}
+.bit.cheer img {
+  animation:
+    winBit 0.5s ease-out,
+    floatBit 2.4s 0.5s ease-in-out infinite;
+}
+.bit.think img {
+  animation: thinkBit 3s ease-in-out infinite;
+}
+@keyframes floatBit {
+  0%,
+  100% {
+    translate: 0 -2%;
+  }
+  50% {
+    translate: 0 3%;
+  }
+}
+@keyframes winBit {
+  0% {
+    translate: 0 0;
+  }
+  40% {
+    translate: 0 -14%;
+    rotate: -9deg;
+  }
+  100% {
+    translate: 0 -2%;
+  }
+}
+@keyframes thinkBit {
+  50% {
+    rotate: 6deg;
+    translate: 0 -2%;
+  }
+}
+@keyframes orbitBit {
+  to {
+    rotate: 360deg;
+  }
+}
+.hero.living {
+  position: relative;
+  background-image:
+    linear-gradient(90deg, #13164bef 0%, #11144897 30%, transparent 55%), url(/valley.webp);
+}
+.bitSpot {
+  position: absolute;
+  height: 73%;
+  width: 24%;
+  top: 7%;
+  left: 63%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  z-index: 1;
+}
+.bitSpot .bit {
+  height: 100%;
+  width: 100%;
+  max-width: 230px;
+}
+.bitSpot:hover .bit img {
+  filter: drop-shadow(0 0 10px #63e3ff66);
+}
+.speech {
+  position: absolute;
+  z-index: 2;
+  background: #f6f9ff;
+  color: #141939;
+  font-weight: 750;
+  border-radius: 14px 14px 3px 14px;
+  right: 86%;
+  top: 3%;
+  width: 190px;
+  padding: 13px;
+  font-size: 13px;
+  line-height: 1.45;
+  box-shadow: 0 4px 16px #0e13444d;
+}
+.atlas {
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid #383d70;
+  color: #f8faff;
+  background:
+    linear-gradient(#12153577, #0c102500 50%, #13194333),
+    url(/galaxy.webp) center/cover;
+}
+.atlasBar,
+.planetInfo,
+.inspect,
+.duelScene,
+.power b,
+.collection small,
+.auraPreview,
+.award,
+.tutor,
+.playerHead,
+.frameStory,
+.scrubber {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.atlasBar {
+  justify-content: space-between;
+  padding: 25px 32px 0;
+}
+.atlasBar h2 svg,
+.atlasBar .link {
+  color: #bbbdff;
+}
+.galaxy {
+  position: relative;
+  height: clamp(470px, 37vw, 620px);
+  margin: 0 12px 10px;
+  --orb: clamp(105px, 9vw, 150px);
+}
+.trails {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.trails path {
+  stroke: #a29cf687;
+  fill: none;
+  stroke-width: 2;
+  stroke-dasharray: 6 9;
+  stroke-linecap: round;
+  animation: travel 18s linear infinite;
+}
+.trails .charted {
+  stroke: #59e8d3;
+  filter: drop-shadow(0 0 4px #3fa);
+}
+.vertical {
+  display: none;
+}
+@keyframes travel {
+  to {
+    stroke-dashoffset: -240;
+  }
+}
+.starNode {
+  position: absolute;
+  translate: -50% calc(-0.5 * var(--orb));
+  width: 29%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.node0 {
+  left: 16.7%;
+  top: 28%;
+}
+.node1 {
+  left: 50%;
+  top: 20.4%;
+}
+.node2 {
+  left: 83.3%;
+  top: 29.2%;
+}
+.node3 {
+  left: 83.3%;
+  top: 76.4%;
+}
+.node4 {
+  left: 50%;
+  top: 68%;
+}
+.node5 {
+  left: 16.7%;
+  top: 76.4%;
+}
+.starNode .orb {
+  width: var(--orb);
+  height: var(--orb);
+  transition: transform 0.25s;
+}
+.starNode .orb:before {
+  content: '';
+  position: absolute;
+  inset: -3%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--glow) 28%, transparent),
+    transparent
+  );
+  box-shadow: 0 0 48px color-mix(in srgb, var(--glow) 15%, transparent);
+}
+.starNode.selected .orb:before {
+  border: 2px solid var(--glow);
+  box-shadow: 0 0 30px color-mix(in srgb, var(--glow) 32%, transparent);
+  inset: -9%;
+}
+.starNode .planet {
+  gap: 16px;
+}
+.starNode .planet strong {
+  font-size: clamp(16px, 1.3vw, 20px);
+  color: white;
+  letter-spacing: -0.03em;
+  text-shadow: 0 1px 5px #03061c;
+}
+.starNode .locked img {
+  filter: saturate(0.83) brightness(0.89);
+}
+.starNode .orb > span {
+  border-color: #141934;
+}
+.starNode .orb .pilot {
+  position: absolute;
+  right: -30%;
+  bottom: 52%;
+  height: 59%;
+  width: 52%;
+  background: none;
+  border: 0;
+}
+.pilot .bit {
+  width: 100%;
+  height: 100%;
+}
+.inspect {
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 650;
+  gap: 5px;
+  color: #b9c5e0;
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+.inspect:hover,
+.inspect:focus-visible {
+  background: #ffffff17;
+}
+.inspect span {
+  height: 6px;
+  width: 6px;
+  border-radius: 50%;
+  background: #434e76;
+}
+.inspect span:last-child {
+  margin-right: 4px;
+}
+.inspect span.lit {
+  background: var(--glow);
+}
+.lockedTarget {
+  position: absolute;
+  inset: 0 0 32px;
+  width: 100%;
+}
+.planetInfo {
+  background: #131b33ed;
+  padding: 20px 30px;
+  gap: 22px;
+  border-top: 1px solid #ffffff15;
+}
+.planetInfo img {
+  width: 84px;
+  height: 78px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--glow) 24%, transparent));
+}
+.planetInfo h3 {
+  margin: 5px 0;
+}
+.planetInfo .eyebrow {
+  color: var(--glow);
+  font-size: 11px;
+}
+.planetInfo small {
+  color: #bfcbea;
+}
+.duel {
+  border-radius: 18px;
+  border: 1px solid #474f7a;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 90% 60%,
+      color-mix(in srgb, var(--glow) 20%, transparent),
+      transparent 40%
+    ),
+    url(/galaxy.webp) center/cover;
+  color: white;
+}
+.duelScene {
+  justify-content: space-around;
+  min-height: 144px;
+  position: relative;
+  padding: 14px 4%;
+}
+.duel .bit,
+.enemy {
+  width: clamp(80px, 11vw, 127px);
+  height: 115px;
+  object-fit: contain;
+}
+.duel .bit img {
+  transform: scaleX(-1);
+}
+.duel .enemy {
+  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--glow) 35%, transparent));
+}
+.duel.intro .enemy {
+  width: 150px;
+  height: 142px;
+}
+.duel.won .enemy {
+  opacity: 0.6;
+  filter: grayscale(0.95);
+  transform: rotate(12deg) scale(0.8);
+}
+.shield {
+  text-align: center;
+}
+.shield > span {
+  color: #c3caec;
+  font-size: 12px;
+  font-weight: 650;
+}
+.shield b {
+  display: block;
+  font-size: 24px;
+  letter-spacing: -0.03em;
+}
+.shields {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 8px;
+  color: var(--glow);
+}
+.shields svg[fill='none'] {
+  color: #646682;
+}
+.power {
+  background: #222550b3;
+  line-height: 1.6;
+  padding: 12px 18px;
+  font-size: 14px;
+  color: #e3e7ff;
+  text-align: left;
+}
+.power b {
+  display: inline-flex;
+  color: var(--glow);
+  gap: 7px;
+  margin-right: 6px;
+}
+.laser {
+  position: absolute;
+  top: 66%;
+  left: 20%;
+  width: 7%;
+  height: 5px;
+  background: white;
+  border-radius: 6px;
+  box-shadow: 0 0 7px 3px #30f8ff;
+  animation: shot 0.38s ease-in forwards;
+}
+.enemy.hit {
+  animation: hit 0.38s 0.3s ease-out;
+}
+@keyframes shot {
+  to {
+    left: 79%;
+    opacity: 0.1;
+  }
+}
+@keyframes hit {
+  25% {
+    translate: 10px -4px;
+    filter: brightness(1.7);
+  }
+  70% {
+    translate: -5px 0;
+  }
+}
+.still .laser {
+  display: none;
+}
+.tutor p {
+  margin: 0;
+  font-size: 14px;
+}
+.tutor {
+  margin-top: 8px;
+}
+.award {
+  justify-content: space-between;
+  background: var(--soft);
+  border-radius: 12px;
+  padding: 12px 18px;
+  flex-wrap: wrap;
+}
+.collection {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+}
+.collection button {
+  padding: 16px 8px;
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  min-width: 0;
+  background: var(--overlay);
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+}
+.collection img {
+  width: 90px;
+  height: 80px;
+  object-fit: contain;
+}
+.collection button:disabled img {
+  filter: grayscale(0.8);
+  opacity: 0.6;
+}
+.collection button[aria-pressed='true'] {
+  border-color: var(--glow);
+  box-shadow: inset 0 0 20px color-mix(in srgb, var(--glow) 20%, transparent);
+}
+.collection small {
+  gap: 3px;
+  min-height: 20px;
+}
+.auraPreview {
+  justify-content: center;
+  background: url(/galaxy.webp) center/cover;
+  color: white;
+  border-radius: 15px;
+  padding: 12px;
+}
+.auraPreview .bit {
+  width: 90px;
+  height: 100px;
+}
+.player {
+  background: var(--overlay);
+  border-radius: 17px;
+  padding: 18px 22px;
+}
+.playerHead {
+  justify-content: space-between;
+}
+.celStrip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 18px auto 12px;
+}
+.celStrip b {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  min-width: 34px;
+  text-align: center;
+  padding: 11px 9px;
+  font:
+    700 19px/1.35 ui-monospace,
+    monospace;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.celStrip .marked {
+  animation: lightCell 0.3s ease-out;
+  color: #fff;
+  background: #4f56da;
+  border-color: #909dff;
+}
+@keyframes lightCell {
+  from {
+    transform: translateY(-5px);
+  }
+}
+.frameStory {
+  min-height: 70px;
+  overflow-wrap: anywhere;
+}
+.frameStory b {
+  display: block;
+  margin: 4px 0;
+}
+.scrubber {
+  gap: 4px;
+  margin-top: 10px;
+}
+.scrubber .icon {
+  color: var(--ink);
+}
+.scrubber .icon:disabled {
+  opacity: 0.45;
+}
+.scrubber .playBtn {
+  background: #4f56da;
+  color: #fff;
+}
+.scrubber input {
+  accent-color: var(--accent);
+  padding: 0;
+  min-width: 0;
+  margin: 0 0 0 10px;
+  min-height: 38px;
+  cursor: pointer;
+}
+@media (max-width: 940px) {
+  .collection {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .planetInfo {
+    padding: 18px;
+    gap: 15px;
+  }
+  .speech {
+    right: 80%;
+    width: 148px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 700px) {
+  .galaxy {
+    height: 640px;
+    --orb: 94px;
+    margin-inline: 2px;
+  }
+  .starNode {
+    width: 49%;
+  }
+  .starNode .planet strong {
+    font-size: 14px;
+  }
+  .trails.vertical {
+    display: block;
+  }
+  .trails.horizontal {
+    display: none;
+  }
+  .node0 {
+    left: 25%;
+    top: 15.15%;
+  }
+  .node1 {
+    left: 75%;
+    top: 15.15%;
+  }
+  .node2 {
+    left: 75%;
+    top: 48.48%;
+  }
+  .node3 {
+    left: 25%;
+    top: 48.48%;
+  }
+  .node4 {
+    left: 25%;
+    top: 81.8%;
+  }
+  .node5 {
+    left: 75%;
+    top: 81.8%;
+  }
+  .atlasBar {
+    padding: 16px 16px 0;
+  }
+  .planetInfo {
+    flex-wrap: wrap;
+  }
+  .planetInfo > div {
+    flex: 1;
+  }
+  .planetInfo img {
+    width: 64px;
+  }
+  .planetInfo h3 {
+    font-size: 16px;
+  }
+  .planetInfo button {
+    width: 100%;
+  }
+  .bitSpot {
+    width: 35%;
+    left: 56%;
+    height: 69%;
+    top: 12%;
+  }
+  .hero.living {
+    background-image:
+      linear-gradient(90deg, #12154af7, #12154abf 37%, transparent 73%), url(/valley.webp);
+  }
+  .speech {
+    right: -10px;
+    top: auto;
+    bottom: -22%;
+    width: 135px;
+    font-size: 11px;
+    padding: 8px;
+    border-radius: 10px;
+  }
+  .duelScene {
+    padding: 8px;
+    min-height: 105px;
+    gap: 4px;
+  }
+  .duel .bit,
+  .duel .enemy,
+  .duel.intro .enemy {
+    height: 88px;
+    width: 26%;
+  }
+  .shield b {
+    font-size: 18px;
+  }
+  .shield > span {
+    font-size: 11px;
+  }
+  .shields svg {
+    width: 15px;
+  }
+  .collection {
+    gap: 7px;
+  }
+  .collection button {
+    font-size: 12px;
+  }
+  .collection small {
+    font-size: 11px;
+  }
+  .award {
+    justify-content: center;
+  }
+  .player {
+    padding: 14px;
+  }
+  .celStrip {
+    gap: 3px;
+  }
+  .celStrip b {
+    font-size: 15px;
+    min-width: 21px;
+    padding: 9px 5px;
+  }
+  .frameStory .bit {
+    width: 44px;
+  }
+}
+@media (max-width: 380px) {
+  .galaxy {
+    --orb: 80px;
+  }
+  .atlasBar {
+    padding-inline: 10px;
+  }
+  .atlasBar h2 {
+    font-size: 15px;
+  }
+  .starNode .planet strong {
+    font-size: 12px;
+  }
+  .collection {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.still *:before,
+.still *:after {
+  animation: none !important;
+  transition: none !important;
+}
+.bitTalk {
+  position: absolute;
+  top: 15%;
+  right: 83%;
+  color: #e1e9ff;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: #1e2179dc;
+  border: 1px solid #aebeff88;
+  box-shadow: 0 3px 15px #10123b44;
+  border-radius: 50% 50% 6px 50%;
+}
+.bitSpot:hover .bitTalk {
+  background: #5651f4;
+}
+.galaxy {
+  margin-bottom: 34px;
+}
+@media (max-width: 700px) {
+  .galaxy {
+    margin-bottom: 17px;
+  }
+  .bitTalk {
+    width: 26px;
+    height: 26px;
+    right: 84%;
+    top: 7%;
+  }
+  .bitTalk svg {
+    width: 16px;
+  }
+}
+@media (max-width: 460px) {
+  header:has(.back) .tools {
+    gap: 10px;
+  }
+  header:has(.back) .metric span,
+  header:has(.back) .avatar svg {
+    display: none;
+  }
+}
+.satellite {
+  position: absolute;
+  left: calc(50% - var(--orb) * 0.68 - 21px);
+  top: -4px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  border-radius: 100%;
+}
+.satellite img {
+  width: 36px;
+  rotate: -30deg;
+  filter: drop-shadow(0 2px 6px #7871dd77);
+  animation: floatBit 3s ease-in-out infinite reverse;
+}
+.satellite span {
+  position: absolute;
+  top: 93%;
+  font-size: 12px;
+  padding: 4px 8px;
+  background: #30336b;
+  border-radius: 8px;
+  opacity: 0;
+  pointer-events: none;
+}
+.satellite:hover span,
+.satellite:focus-visible span {
+  opacity: 1;
+}
+.satellite:hover img {
+  filter: drop-shadow(0 0 8px cyan);
+}
+@media (max-width: 700px) {
+  .satellite {
+    left: calc(50% - var(--orb) * 0.52 - 21px);
+    top: -22px;
+  }
+  .satellite img {
+    width: 28px;
+  }
+  .satellite span {
+    left: 0;
+  }
+}

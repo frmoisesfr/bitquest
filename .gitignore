@@ -1,0 +1,12 @@
+node_modules
+dist
+test-results
+playwright-report
+.DS_Store
+*.local
+
+dist-pages
+
+.env
+.env.*
+bitquest-*.json

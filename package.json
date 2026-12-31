@@ -1,0 +1,41 @@
+{
+  "name": "bitquest",
+  "private": true,
+  "version": "1.4.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "format": "prettier --write src tests *.ts",
+    "build:pages": "tsc --noEmit && vite build --base=/bitquest/ --outDir dist-pages"
+  },
+  "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^5.2.5",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "framer-motion": "^12.23.0",
+    "lucide-react": "^0.540.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@tailwindcss/vite": "^4.1.12",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^5.0.1",
+    "prettier": "^3.6.2",
+    "tailwindcss": "^4.1.12",
+    "typescript": "~5.9.2",
+    "vite": "^7.1.2",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^4.0.0"
+  },
+  "overrides": {
+    "workbox-build": {
+      "glob": "15.0.20"
+    }
+  }
+}

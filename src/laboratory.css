@@ -1,0 +1,293 @@
+.toolBar,
+.benchHead,
+.picker,
+.asciiSelection,
+.tiles,
+.memActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.toolBar {
+  margin: 0 auto 22px;
+  gap: 6px;
+  max-width: 760px;
+  background: var(--panel);
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.toolBar button,
+.picker button {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  color: var(--sub);
+  padding: 12px 8px;
+  border-radius: 11px;
+  font-size: 14px;
+}
+.toolBar button[aria-pressed='true'],
+.picker button[aria-pressed='true'] {
+  color: white;
+  background: #5057dc;
+}
+.toolBar button:hover:not([aria-pressed='true']),
+.picker button:hover:not([aria-pressed='true']) {
+  background: var(--overlay);
+}
+.labGrid,
+.development {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  gap: 20px;
+  align-items: start;
+}
+.labGrid > *,
+.development > * {
+  min-width: 0;
+}
+.labGrid .pad {
+  padding: clamp(18px, 1.8vw, 32px);
+}
+.labGrid .converter:not(:has(+ .register)) {
+  grid-column: 1/-1;
+}
+.labGrid .converter textarea {
+  min-height: 68px;
+}
+.labGrid .converter .formats select {
+  padding-inline: 7px;
+}
+.labGrid .formats {
+  gap: 6px;
+}
+.labGrid .formats .icon {
+  width: 30px;
+}
+.labGrid .development {
+  grid-column: 1/-1;
+}
+.labGrid .development > .card:only-child {
+  grid-column: 1/-1;
+}
+.labGrid .player {
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.labGrid .register,
+.labGrid .converter {
+  align-self: stretch;
+}
+.register .byteBoard {
+  margin: auto 0;
+}
+.register .bits {
+  gap: 6px;
+}
+.register .bits b {
+  font-size: 17px;
+}
+.benchHead {
+  justify-content: space-between;
+}
+.benchHead select {
+  width: auto;
+  max-width: 40%;
+  margin: 0;
+  font-size: 13px;
+  padding: 4px;
+  min-height: 36px;
+}
+.sum,
+.memoryRead {
+  text-align: center;
+  color: var(--link);
+  font-weight: 700;
+  font-family: ui-monospace, monospace;
+  font-size: 16px;
+}
+.sum {
+  margin-top: 15px;
+}
+.baseLine,
+.charGrid,
+.ramGrid {
+  display: grid;
+  gap: 9px;
+}
+.baseLine {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.baseLine div,
+.asciiSelection,
+.puzzle,
+.ramGrid button,
+.charGrid button {
+  border-radius: 12px;
+  background: var(--overlay);
+  padding: 12px;
+}
+.baseLine b,
+.asciiSelection b,
+.tiles button,
+.ramGrid button,
+.charGrid button,
+.sum strong {
+  font-family: ui-monospace, monospace;
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+.baseLine b {
+  letter-spacing: 0.03em;
+}
+.picker {
+  background: var(--bg);
+  border-radius: 12px;
+  gap: 3px;
+  padding: 4px;
+}
+.picker button {
+  padding: 7px 12px;
+}
+.tiles {
+  justify-content: center;
+  margin: 15px auto 18px;
+}
+.tiles button,
+.charGrid button,
+.ramGrid button {
+  border: 1px solid var(--line);
+}
+.tiles button {
+  border-radius: 12px;
+  color: var(--link);
+  letter-spacing: 0.06em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1;
+  max-width: 145px;
+  min-height: 54px;
+  background: var(--bg);
+}
+.tiles button:not(:disabled)[draggable='true'] {
+  cursor: grab;
+}
+.tiles button:disabled {
+  opacity: 0.3;
+}
+.tiles.slots button {
+  border: 2px dashed var(--sub);
+  min-height: 80px;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--ink);
+}
+.tiles.slots small {
+  color: var(--link);
+  font-size: 17px;
+}
+.tiles.slots .matched {
+  border-color: var(--good);
+}
+.tiles.slots .unmatched {
+  border-color: var(--err);
+}
+.tiles button[aria-pressed='true'],
+.charGrid button[aria-pressed='true'],
+.ramGrid button[aria-pressed='true'] {
+  border-color: var(--link);
+  background: var(--soft);
+  color: var(--link);
+}
+.charGrid,
+.ramGrid {
+  grid-template-columns: repeat(8, 1fr);
+  gap: 7px;
+}
+.charGrid button,
+.ramGrid button {
+  min-width: 0;
+  padding: 9px 3px;
+}
+.charGrid {
+  max-height: 360px;
+  overflow: auto;
+  padding: 6px;
+}
+.charGrid button:hover,
+.ramGrid button:hover,
+.tiles button:not(:disabled):hover {
+  border-color: var(--accent);
+}
+.asciiSelection {
+  justify-content: center;
+  gap: 24px;
+}
+.asciiSelection b {
+  font-size: 32px;
+}
+.memActions button {
+  flex: 1;
+}
+@media (max-width: 980px) {
+  .labGrid,
+  .development {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .labView {
+    max-width: 780px;
+    margin: auto;
+  }
+}
+@media (max-width: 640px) {
+  .charGrid,
+  .ramGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .toolBar {
+    gap: 2px;
+    padding: 4px;
+    margin-bottom: 16px;
+  }
+  .toolBar button {
+    flex-direction: column;
+    padding: 7px 4px;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .picker button {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .tiles {
+    gap: 5px;
+  }
+  .tiles button {
+    font-size: 15px;
+    gap: 2px;
+  }
+  .benchHead h2 {
+    font-size: 16px;
+  }
+  .register .bits {
+    gap: 4px;
+  }
+  .register .bits b {
+    border-radius: 8px;
+  }
+  .labGrid .converter .formats select {
+    font-size: 13px;
+    padding-inline: 1px;
+  }
+  .labGrid .pad {
+    padding: 15px;
+  }
+  .baseLine b {
+    font-size: 16px;
+  }
+}

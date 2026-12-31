@@ -1,0 +1,60 @@
+# Arquitectura
+
+## Aplicación local
+
+Vite compila la aplicación React y TypeScript como un sitio estático. Tailwind CSS y las variables de estilo proporcionan la base visual. Lucide aporta los iconos y Framer Motion anima las transiciones. Los sonidos son tonos breves de Web Audio generados al responder, desactivados de inicio.
+
+| Módulo | Responsabilidad |
+| --- | --- |
+| src/core/engine.ts | Validación numérica y ASCII, conversión y pasos explicativos como datos |
+| src/core/academy.ts | Teoría bilingüe, selección de ejercicios, pistas y comprobación de respuestas |
+| src/core/progress.ts | Transiciones de estado, fechas, niveles, insignias, puerto ProgressStore |
+| src/core/concepts.ts y review.ts | Identificadores, planificación, dificultad, calendario e historial |
+| src/core/round.ts | Identidad, preguntas, intentos y estado de la corrección |
+| src/core/storage.ts | Adaptador local, validación del perfil e intercambio JSON |
+| src/main.tsx | Carga y guardado, historial, tema, menú y proveedor de contexto |
+| src/ui | Panel, mapa, lecciones, partidas, laboratorio, perfil y opciones |
+| vite.config.ts | Procesamiento de estilos y generación de manifiesto, worker y precaché |
+
+Una pregunta contiene enunciado, valor, solución, pista y pasos. El generador permite inyectar una fuente de aleatoriedad para reproducir los extremos en pruebas. La vista valida el formato antes de invocar `attempt`. Al cerrar la ronda, `finish` actualiza récords y aplica los criterios de avance. El diario conserva el último ejercicio pendiente de cada concepto. La aplicación vuelve a calcular la solución y traduce la pregunta al abrirla.
+
+La navegación con fragmentos permite abrir directamente `/#academy`, `/#lab` o `/#settings` y usar los controles del navegador. Se verifica el acceso a cada mundo al resolver su ruta. Al recargar una sesión se vuelve al panel, donde aparece la opción de reanudarla. El plan tiene su propia ruta `/#review`.
+
+## Estado y disponibilidad
+
+El adaptador síncrono `localStore` guarda una instantánea JSON en `bitquest:v1`. Contiene ajustes, nombre opcional, totales, etapa alcanzada, fecha y rachas, misiones, últimas diez valoraciones globales, vectores por juego, diario por concepto, actividad y rondas en pausa. Las insignias y el nivel se derivan de esos datos. Los intentos se registran al responder y el avance se confirma en resultados. Los números arbitrarios del motor se formatean como cadenas y no se serializan como BigInt.
+
+Si la lectura falla o se rechaza la escritura, la interfaz advierte que el progreso es temporal. Una lectura inválida mantiene los datos originales hasta una restauración explícita. Los eventos de almacenamiento actualizan las demás pestañas y devuelven las rondas antiguas a Inicio. No se combinan escrituras simultáneas. El reloj y las puntuaciones dependen del dispositivo. Se recomienda una sola pestaña y un perfil de navegador por estudiante en equipos compartidos.
+
+El worker generado por vite-plugin-pwa almacena el paquete estático, imágenes y fuentes. La disponibilidad sin red requiere una primera descarga correcta y depende de que el dispositivo conserve la caché. Los datos del alumno se guardan por separado. El renderizado del laboratorio limita el tamaño de entrada por el número de filas que producen las divisiones y las potencias.
+
+## Integración futura de Supabase y BitQuest Pro
+
+El código actual no tiene clientes de nube ni dependencias institucionales. Se propone conservar la escritura local inmediata de ProgressStore y añadir una cola persistente en IndexedDB con un puerto asíncrono de sincronización. Una escritura remota no debe bloquear el siguiente ejercicio. Cada evento llevaría identificador único, versión, actividad, objetivo, orden local y resultado. Registrar solo los datos necesarios y evitar capturar texto libre del laboratorio.
+
+1. **Identidad y grupos**. Implementar un adaptador de Supabase para autenticación optativa, centros, grupos, pertenencias y roles. Activar aislamiento por centro y grupo mediante políticas de acceso por fila, y probar accesos cruzados. Mantener las credenciales privilegiadas exclusivamente en el servidor.
+2. **Actividades**. Modelar una asignación con grupo, mundo, objetivos, versión de contenido, dificultad, vencimiento y criterios de evaluación. Relacionarla con sesiones e intentos. Deduplicar eventos en el servidor por identificador y reconstruir totales al sincronizar. Definir explícitamente cómo importar un perfil local previo.
+3. **Seguimiento**. Derivar informes por alumno y objetivo, precisión al primer intento, evolución y necesidades de repaso. Generar CSV solo para grupos autorizados, escapando celdas que puedan interpretarse como fórmulas. Usar alias y participación voluntaria en competiciones. Validar las puntuaciones en servidor para competiciones oficiales.
+4. **Moodle**. Aislar el lanzamiento LTI y el retorno de calificaciones en un conector de servidor. Vincular identidades a matrículas y actividades con autorización del centro. Probar reintentos, baja de usuarios y revocación de permisos en un entorno de prueba.
+5. **Separación comercial**. Reservar un módulo docente con rutas, permisos y adaptadores propios para BitQuest Pro. Cargarlo solo cuando esté disponible. La Academia, juegos, laboratorio y almacenamiento local siguen independientes de cuentas, licencias y conectividad. Revisar privacidad de menores, retención y eliminación antes de usar datos reales.
+
+## Extensiones de 1.2
+
+- **Secuencias didácticas**. El módulo `src/core/visuals.ts` representa cada paso como celdas, posiciones activas, operación y detalle. El motor calcula las divisiones, las tablas y las equivalencias. El componente Player controla temporización y reproducción sin guardar estados intermedios. El cálculo sigue siendo exacto con BigInt.
+- **Laboratorio**. Lab contiene el texto fuente, las bases, el ancho de salida, el byte compartido y las 16 posiciones de memoria. Register edita un byte del entero, numerado visualmente de izquierda a derecha. La posición seleccionada se calcula desde el extremo menos significativo. Workbench comparte el byte con los módulos Grupos, ASCII y RAM. El botón de retorno reemplaza la entrada por un byte binario. Cambiar simplemente de pestaña conserva el texto previo. La memoria es volátil y pertenece al laboratorio.
+- **Mapa y combate**. Adventure contiene la escena, Bit, la colección de auras y el combate. Los trazados del mapa tienen dos distribuciones. Los nombres, colores y habilidades se definen en guardians. El último ejercicio de examen se genera en academy de acuerdo con su mundo. El resultado depende del primer intento. Un reintento corregido no genera daño adicional.
+- **Compatibilidad**. La función migrate mantiene la clave `bitquest:v1` y añade el campo numérico aura, con valor inicial −1 si no se ha equipado ninguna. Solo acepta índices inferiores a la cantidad de mundos completos. Ese dato se deriva del contador de etapas y no se duplica en el almacenamiento.
+
+## Continuidad en 1.3
+
+La migración añade un diario vacío, un historial vacío y una lista de rondas vacía. La estadística global de las versiones anteriores carece de etiquetas de concepto. Por ese motivo la personalización comienza con las nuevas respuestas. Se guardan fechas del calendario local y se suman días civiles partiendo del mediodía. El historial conserva 35 días activos y cada concepto conserva diez resultados recientes junto a sus totales.
+
+La clave de cada ronda distingue la etapa, el juego, la práctica de un mundo o el tipo de repaso. La práctica específica también identifica el concepto. Se guardan los datos necesarios para reconstruir las preguntas, las marcas de primer intento y el estado de la corrección. El primer intento y la ronda se escriben en la misma instantánea. Time Attack y Binary Rain conservan los intentos pero no el reloj. El área de laboratorio es transitoria.
+
+El archivo de intercambio contiene el identificador BitQuest, la versión de formato 2, fecha y perfil. El lector comprueba tamaños, tipos, rangos, fechas, conceptos, preguntas resolubles, marcas y permisos de las rondas. Se admite un máximo de 512 KiB. La interfaz muestra el resumen y solicita confirmación antes de reemplazar el perfil. Una copia es un archivo personal editable y carece de garantías para una evaluación oficial.
+
+## Ampliación de 1.4
+
+`electronics.ts` comparte operaciones booleanas, complemento a dos, suma columna a columna y conversiones exactas de almacenamiento entre Academia y Laboratorio. Los circuitos tienen tres entradas, dos puertas y una salida. Se comparan las ocho filas para admitir soluciones equivalentes. `journey.ts` concentra los premios, los objetos y las misiones. El perfil conserva los cinco primeros índices de juegos, añade otros cinco y almacena el inventario. El lector migra copias del formato 1. Los identificadores de los dos modos adicionales se mantienen fuera del vector de récords.
+
+La distribución de Pages usa una base específica en Vite. El navegador obtiene los recursos desde la carpeta de la aplicación. La PWA precarga las dependencias, las imágenes y las fuentes. Los datos se guardan en localStorage, que el navegador separa por origen, no por ruta. Evita introducir información personal en un dispositivo compartido. La aplicación no sube las respuestas a GitHub.
