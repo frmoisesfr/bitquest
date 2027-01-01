@@ -173,8 +173,8 @@ export function moreBadges(p: Progress, l: Lang) {
     },
     {
       title: t('Arcade total', 'Arcade ace'),
-      desc: t('Juega a los diez juegos', 'Play all ten games'),
-      earned: p.plays.every((n) => n > 0),
+      desc: t('Juega a los diez primeros juegos', 'Play the first ten games'),
+      earned: p.plays.slice(0, 10).every((n) => n > 0),
     },
   ]
   return list

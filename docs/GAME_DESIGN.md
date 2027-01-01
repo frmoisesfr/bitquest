@@ -2,7 +2,7 @@
 
 ## Bucle de aprendizaje
 
-Inicio propone la siguiente etapa pendiente. Academia ofrece ocho mundos en orden y permite repetir cualquier etapa superada. El número de etapas completas determina el próximo acceso. Una lección incluye ejemplo y tres ejercicios. Para terminarla hay que resolver los tres, con reintentos si hacen falta. El desafío de cada mundo exige cuatro aciertos iniciales entre cinco. La práctica libre de ocho preguntas en cada mundo disponible permite entrenar sin cambiar la ruta.
+Inicio propone la siguiente etapa pendiente. Academia ofrece once mundos en orden y permite repetir cualquier etapa superada. El número de etapas completas determina el próximo acceso. Una lección incluye ejemplo y tres ejercicios. Para terminarla hay que resolver los tres, con reintentos si hacen falta. El desafío de cada mundo exige cuatro aciertos iniciales entre cinco. La práctica libre de ocho preguntas en cada mundo disponible permite entrenar sin cambiar la ruta.
 
 | Juego independiente | Dinámica | Duración |
 | --- | --- | --- |
@@ -16,8 +16,13 @@ Inicio propone la siguiente etapa pendiente. Academia ofrece ocho mundos en orde
 | Code Breaker | Descifrar palabras ASCII con teclas virtuales o físicas | 6 mensajes |
 | Circuit Master | Cablear dos puertas y reproducir las ocho salidas de la función objetivo | 6 circuitos |
 | Debug Mode | Localizar el dígito incorrecto y corregir el resultado | 6 conversiones |
+| CPU Rush | Predecir la fase siguiente con una meta opcional de cinco segundos | 6 fases |
+| Bus Runner | Dirigir señales por el bus adecuado | 6 señales |
+| RAM Rescue | Calcular la dirección y elegir una de 16 celdas | 6 direcciones |
+| Assembly Puzzle | Ordenar SET, ADD, STORE y HALT con fichas | 6 programas |
+| PC Builder | Encajar los componentes según su función | 6 piezas |
 
-Los diez juegos son accesibles desde el inicio. La versión de Master Quest en Academia se abre al completar el quinto mundo. Su desafío evalúa cinco preguntas. La partida independiente es más larga y permite entrenar antes de llegar al sexto planeta.
+Los quince juegos son accesibles desde el inicio. La versión de Master Quest en Academia se abre al completar el quinto mundo. Su desafío evalúa cinco preguntas. La partida independiente es más larga y permite entrenar antes de llegar al sexto planeta.
 
 ## Recompensas
 
@@ -46,6 +51,9 @@ Cada uno de los cinco turnos corresponde a una pregunta del desafío. El jefe em
 | Overflow | Cambio de base | Convertir un hexadecimal a octal |
 | Nexus | Doble enlace | Encadenar dos puertas y calcular la salida de XOR |
 | Glitch | Bit de signo | Interpretar un byte negativo en complemento a dos |
+| Pulse | Clock | Predecir la siguiente fase del ciclo |
+| Relay | DMA | Escribir un byte en memoria |
+| Opcode | HALT | Predecir el contenido de la RAM al terminar |
 
 Una victoria concede el bono habitual de 30 XP y habilita el aura del jefe. Un perfil con tres mundos superados recibe tres auras aunque se creara antes de la actualización. Solo se puede llevar una a la vez. Las auras se cambian en Logros y no afectan a la dificultad ni al cálculo de los puntos.
 

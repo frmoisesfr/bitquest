@@ -39,9 +39,9 @@ export function Charts({ rows, l }: { rows: Report[]; l: Lang }) {
             <button key={a.alias} onClick={() => select(a.alias)} aria-pressed={a === r}>
               <b>{a.alias}</b>{' '}
               <small>
-                {a.completed}/40 · {a.attempts ? accuracy(a.correct, a.attempts) + '%' : '—'}
+                {a.completed}/55 · {a.attempts ? accuracy(a.correct, a.attempts) + '%' : '—'}
               </small>
-              <Meter value={a.completed} max={40} />
+              <Meter value={a.completed} max={55} />
             </button>
           ))}
         </div>
@@ -76,7 +76,7 @@ function Detail({ r, l }: { r: Report; l: Lang }) {
       </small>
       <div className="stats">
         <div>
-          <b>{r.completed}/40</b>
+          <b>{r.completed}/55</b>
           <small>{t('Etapas', 'Stages')}</small>
         </div>
         <div>
@@ -91,8 +91,8 @@ function Detail({ r, l }: { r: Report; l: Lang }) {
         </div>
       </div>
       <p>
-        {worlds[Math.min(7, Math.floor(r.completed / 5))]} · {t('Etapas superadas', 'Stages passed')}{' '}
-        {Math.min(5, r.completed - Math.min(7, Math.floor(r.completed / 5)) * 5)}/5
+        {worlds[Math.min(10, Math.floor(r.completed / 5))]} · {t('Etapas superadas', 'Stages passed')}{' '}
+        {Math.min(5, r.completed - Math.min(10, Math.floor(r.completed / 5)) * 5)}/5
       </p>
       <div className="resultBox">
         <b>{t('Siguiente paso', 'Next step')}</b>

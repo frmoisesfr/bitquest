@@ -67,3 +67,7 @@ Create a single square sprite atlas with a precisely aligned 3x3 regular grid, N
 ## Aula y manipulación 3D
 
 La proyección ortográfica mantiene cada bloque de cubos alineado con su botón. Un alumno sin WebGL puede accionar los mismos cuatro controles y leer la operación completa. El panel docente apila la lista y el detalle en pantallas estrechas. Cada barra diaria es un botón con fecha y resumen accesibles. Se mantienen los valores numéricos junto al color.
+
+## Navegación de 1.6
+
+Inicio, Academia, Juegos, Laboratorio y Mi progreso forman la navegación principal. En pantallas estrechas pasan a una barra inferior. El menú reúne los accesos complementarios. Los juegos admiten pulsaciones y teclado como alternativa al arrastre. Los estados de aprendizaje y las celdas del mapa docente se distinguen con texto o cifras además de color. En la CPU se puede avanzar paso a paso, ocultar los controles externos en vista ampliada y volver con Escape.

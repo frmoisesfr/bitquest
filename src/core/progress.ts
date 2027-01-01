@@ -1,3 +1,4 @@
+import { arcade, hardware, course } from './machine'
 import { freshJourney, moreBadges, type Journey } from './journey'
 import { trans, type Lang } from './engine'
 import type { Run } from './academy'
@@ -46,8 +47,8 @@ export function initial(): Progress {
     bestStreak: 0,
     last: '',
     today: { xp: 0, correct: 0, lessons: 0 },
-    records: Array(10).fill(0),
-    plays: Array(10).fill(0),
+    records: Array(15).fill(0),
+    plays: Array(15).fill(0),
     recent: [],
     perfect: 0,
     journal: {},
@@ -128,10 +129,11 @@ export function finish(p: Progress, run: Run, score: number, total: number, now 
   } else if (mode === 'game' && game === 11) {
     next.journey = { ...p.journey, survival: Math.max(p.journey.survival, score) }
   } else if (mode === 'game') {
+    const id = game >= 12 ? game - 2 : game
     next.records = [...p.records]
-    next.records[game] = Math.max(next.records[game], score)
+    next.records[id] = Math.max(next.records[id], score)
     next.plays = [...p.plays]
-    next.plays[game]++
+    next.plays[id]++
   } else if ((mode === 'lesson' || mode === 'exam') && pass) {
     if (p.completed === world * 5 + unit) next.completed++
     next.today.lessons++
@@ -190,12 +192,12 @@ export function badges(p: Progress) {
     },
     {
       title: t('Todoterreno', 'All-rounder'),
-      desc: t('Prueba los 5 juegos', 'Try all 5 games'),
+      desc: t('Prueba los 5 juegos originales', 'Try the original 5 games'),
       earned: p.plays.slice(0, 5).every((n) => n > 0),
     },
     {
       title: t('Maestría', 'Mastery'),
-      desc: t('Supera los 6 mundos', 'Clear all 6 worlds'),
+      desc: t('Supera los 6 primeros mundos', 'Clear the first 6 worlds'),
       earned: p.completed >= 30,
     },
     {
@@ -204,6 +206,21 @@ export function badges(p: Progress) {
       earned: p.xp >= 1000,
     },
     ...moreBadges(p, p.lang),
+    ...arcade.map((title, i) => ({
+      title,
+      desc: t('Consigue 4 aciertos en ', 'Score 4 in ') + title,
+      earned: p.records[10 + i] >= 4,
+    })),
+    ...['Pulse', 'Relay', 'Opcode'].map((title, i) => ({
+      title,
+      desc: t('Supera el mundo ', 'Clear world ') + (9 + i),
+      earned: p.completed >= (9 + i) * 5,
+    })),
+    ...[0, 1, 3, 4, 7, 10, 11].map((i) => ({
+      title: course(p.lang)[i][0],
+      desc: t('Logra tres aciertos en ', 'Get three correct in ') + course(p.lang)[i][0],
+      earned: (p.journal[hardware[i]]?.correct ?? 0) >= 3,
+    })),
   ]
 }
 export interface ProgressStore {
@@ -217,7 +234,7 @@ export function migrate(p: Partial<Progress>) {
   const usable = Number.isInteger(aura) && aura >= 0 && aura < Math.floor((p.completed ?? 0) / 5)
   const next = { ...initial(), ...p, aura: usable ? aura : -1 }
   for (const field of ['records', 'plays'] as const)
-    if (Array.isArray(next[field]) && next[field].length === 5)
-      next[field] = [...next[field], 0, 0, 0, 0, 0]
+    if (Array.isArray(next[field]) && [5, 10].includes(next[field].length))
+      next[field] = [...next[field], ...Array(15 - next[field].length).fill(0)]
   return next
 }

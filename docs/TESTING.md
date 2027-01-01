@@ -5,8 +5,16 @@
 1. Ejecuta `npm ci` y después `npm test`. Vitest recoge los archivos de `src/**/*.test.ts`.
 2. Ejecuta `npm run build` para revisar tipos y regenerar la PWA de producción.
 3. En macOS con Chrome en /Applications basta con `npm run e2e`. Para usar Chromium de Playwright instala `npx playwright install chromium` en entornos sin ese Chrome. La variable PW_CHANNEL permite seleccionar otro canal instalado.
-4. Para repetir la matriz completa, instala los otros motores con `npx playwright install firefox webkit` y ejecuta `PW_ALL=1 npm run e2e`. Cada motor ejecuta los mismos 43 casos.
+4. Para repetir la matriz completa, instala los otros motores con `npx playwright install firefox webkit` y ejecuta `PW_ALL=1 npm run e2e`. Cada motor ejecuta los mismos 51 casos.
 5. Playwright usa 127.0.0.1 en el puerto 4173 y reutiliza el servidor si ya existe. Comprueba que corresponde a este proyecto. Para investigar un fallo, abre su traza con `npx playwright show-trace ruta-al-archivo.zip`.
+
+## Verificación de 1.6
+
+- Vitest cubre 280 casos. PGlite crea primero la instalación anterior, migra sus grupos, acepta nuevas altas y comprueba el aislamiento de clases, los permisos, los aciertos y el consumo de un solo código.
+- Las dos compilaciones generan 68 entradas de precaché. La ruta de Pages se comprueba recargando sin red, incluidos juegos, imágenes, tabla de verdad y CPU 3D con WebGL.
+- En cada motor, 51 casos recorren las 55 etapas en dos tramos. El tramo nuevo parte de un perfil con 40 etapas terminadas y registros para diez juegos. Incluye también los cinco juegos nuevos, el acceso desde el árbol y la vista de CPU a 360 píxeles.
+- En Chrome se comprobaron Inicio, registro, mapa, perfil y CPU a 320, 360, 390, 430, 700, 768, 1024 y 1440 píxeles. La prueba del aula con datos ficticios recorrió dos grupos, asignación, entrega, mapa de conceptos, exportaciones y recuperación de contraseña. El alumno volvió a entrar con el progreso anterior.
+- La evaluación de aprendizaje con personas y la validación en teléfonos físicos siguen pendientes.
 
 ## Resultado de 1.5
 

@@ -1,3 +1,4 @@
+import { course } from './machine'
 import { type Base, type Format, type Lang, encode, parse, trans, visible, explain } from './engine'
 
 export type Frame = { cells: string[]; active: number[]; label: string; detail: string }
@@ -57,6 +58,16 @@ export function frames({ s, a, b, kind, lesson }: Example, l: Lang, width: 7 | 8
   const seq: Frame[] = []
   function frame(cells: string[], active: number[], label: string, detail: string) {
     seq.push({ cells, active, label, detail })
+  }
+  if (lesson !== undefined && lesson >= 8) {
+    const [, goal, , sample] = course(l)[lesson - 8]
+    const steps = sample.split(' → ')
+    return steps.map((detail, i) => ({
+      label: goal,
+      detail,
+      cells: steps.slice(0, i + 1),
+      active: [i],
+    }))
   }
   if (lesson !== undefined) {
     const series = [

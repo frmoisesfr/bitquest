@@ -1,0 +1,536 @@
+.bottomNav {
+  display: none;
+}
+.moreTools {
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+  padding-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+.moreTools .navItem {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 12px;
+  padding: 8px 1px;
+  height: auto;
+}
+.moreTools .dueBadge {
+  position: absolute;
+  top: -3px;
+  right: 3px;
+}
+.coach {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  margin-top: -15px;
+}
+.coach .bit {
+  height: 58px;
+  width: 58px;
+  flex-shrink: 0;
+}
+.coach p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+.coach > div {
+  flex: 1;
+}
+.coach b {
+  color: var(--good);
+}
+.bandKey,
+.unitKeys,
+.cpuValues,
+.cpuControls,
+.orderTiles,
+.busRun,
+.classAct {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.band {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  gap: 5px;
+}
+.band:before {
+  content: '';
+  border-radius: 50%;
+  width: 9px;
+  height: 9px;
+  background: var(--color, var(--sub));
+  flex-shrink: 0;
+}
+.band1 {
+  --color: #fd705e;
+}
+.band2 {
+  --color: #ffb13e;
+}
+.band3 {
+  --color: #2dc08e;
+}
+.band4 {
+  --color: #a46bff;
+}
+.mastery .skillLine {
+  border-left: 2px solid var(--line);
+  padding-left: 12px;
+  position: relative;
+}
+.mastery .skillLine:before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 8px;
+  border-top: 2px solid var(--line);
+}
+.mastery .skillName small.band {
+  display: flex;
+}
+.galaxy {
+  height: clamp(718px, 56vw, 950px);
+}
+.galaxy .node0,
+.galaxy .node2 {
+  top: 17.76%;
+}
+.galaxy .node1,
+.galaxy .node3 {
+  top: 13.16%;
+}
+.galaxy .node4,
+.galaxy .node6 {
+  top: 46%;
+}
+.galaxy .node5,
+.galaxy .node7 {
+  top: 50%;
+}
+.galaxy .node8,
+.galaxy .node9,
+.galaxy .node10 {
+  top: 81%;
+}
+.galaxy .node8 {
+  left: 12.5%;
+}
+.galaxy .node9 {
+  left: 37.5%;
+}
+.galaxy .node10 {
+  left: 62.5%;
+}
+.route,
+.chooseGroup {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  row-gap: 16px;
+}
+.toolBar {
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+}
+.computer {
+  min-width: 0;
+  max-width: 1120px;
+  margin: auto;
+}
+.computer.immersive {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  overflow: auto;
+  max-width: none;
+  border-radius: 0;
+  background: var(--bg);
+  height: 100dvh;
+}
+body:has(.immersive) {
+  overflow: hidden;
+}
+body:has(.immersive) .bottomNav {
+  display: none;
+}
+main:has(.immersive),
+.wrap:has(.immersive),
+.wrap > div:has(.immersive) {
+  transform: none !important;
+  position: static;
+}
+.cpuGrid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: start;
+}
+.cpuGrid > * {
+  min-width: 0;
+}
+.cpuGrid select,
+.cpuControls button {
+  min-width: 0;
+  font-size: 14px;
+  min-height: 44px;
+}
+.cpuControls > * {
+  flex: 1;
+  padding-inline: 8px !important;
+}
+.cpuControls select {
+  width: auto;
+  margin: 0;
+}
+.cpuGrid textarea {
+  font:
+    600 16px/1.6 ui-monospace,
+    monospace;
+}
+.boardModel {
+  background: radial-gradient(ellipse at 50% 25%, #213e5c, #080f22 82%);
+  border-radius: 16px;
+  color: #ebf6ff;
+  padding: 12px;
+  text-align: center;
+  border: 1px solid #264869;
+}
+.boardModel canvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.55;
+  touch-action: none;
+}
+.boardModel small {
+  color: #c6d9fc;
+  display: block;
+  margin: 10px auto 0;
+}
+.unitKeys button,
+.cpuValues b,
+.microRam > div,
+.orderTiles b,
+.hardwareChoices button,
+.boardSlots b {
+  background: var(--overlay);
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+  flex: 1;
+}
+.unitKeys button {
+  background: #193154;
+  min-height: 44px;
+  font-size: 14px;
+  padding: 6px;
+}
+.unitKeys button[aria-pressed='true'],
+.hardwareChoices button[aria-pressed='true'],
+.boardSlots b.fit {
+  background: #485ee0;
+  color: white;
+}
+.hot {
+  box-shadow: 0 0 0 2px #30d9c0 inset;
+}
+.busLabel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 16px monospace;
+  color: #69fadd;
+  gap: 12px;
+}
+.cpuValues b {
+  font: 700 15px monospace;
+  white-space: nowrap;
+}
+.microRam,
+.hardwareChoices,
+.boardSlots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+.microRam > div {
+  padding: 4px;
+}
+.microRam small {
+  display: block;
+}
+.hardwareGame {
+  display: grid;
+  gap: 14px;
+}
+.hardwareChoices,
+.boardSlots {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.hardwareChoices button {
+  font-size: clamp(12px, 2.4vw, 16px);
+  min-height: 52px;
+  padding: 6px 2px;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--line);
+}
+.hardwareChoices svg {
+  margin: 0 auto 6px;
+  color: var(--link);
+}
+.hardwareChoices [aria-pressed='true'] svg {
+  color: white;
+}
+.locate .hardwareChoices {
+  grid-template-columns: repeat(4, 1fr);
+}
+.assembly .hardwareChoices {
+  grid-template-columns: repeat(2, 1fr);
+}
+.socket {
+  background: var(--bg);
+  padding: 14px;
+  border: 1px dashed var(--accent);
+  border-radius: 14px;
+  text-align: center;
+}
+.busRun {
+  justify-content: space-between;
+}
+.busRun span {
+  flex: 1;
+  color: var(--good);
+  background: var(--overlay);
+  border-block: 2px solid var(--good);
+  padding: 8px;
+}
+.orderTiles b {
+  font: 600 14px monospace;
+  min-width: 75px;
+}
+.parts .boardSlots {
+  margin-bottom: 10px;
+  background: repeating-linear-gradient(45deg, #10484b, #10484b 6px, #15605c 6px, #15605c 8px);
+  padding: 12px;
+}
+.parts .boardSlots b {
+  border: 2px solid #49c9bf;
+}
+.game10,
+.game11,
+.game12,
+.game13,
+.game14 {
+  background: linear-gradient(120deg, var(--soft), var(--panel));
+}
+@media (max-width: 1110px) {
+  .bottomNav {
+    position: fixed;
+    bottom: 0;
+    inset-inline: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    background: var(--side);
+    border-top: 1px solid var(--line);
+    z-index: 21;
+    padding: 6px 4px calc(5px + env(safe-area-inset-bottom));
+  }
+  .bottomNav button {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 4px;
+    min-height: 49px;
+    font-size: clamp(10px, 2.6vw, 13px);
+    color: var(--sub);
+  }
+  .bottomNav [aria-current] {
+    color: var(--link);
+    background: var(--soft);
+    border-radius: 10px;
+  }
+  main {
+    padding-bottom: calc(95px + env(safe-area-inset-bottom)) !important;
+  }
+  html {
+    scroll-padding-bottom: 85px;
+  }
+  .toolBar {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+@media (max-width: 800px) {
+  .cpuGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .route,
+  .chooseGroup {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .galaxy {
+    height: 1320px;
+  }
+  .galaxy .node0,
+  .galaxy .node1 {
+    top: 7.41%;
+  }
+  .galaxy .node2,
+  .galaxy .node3 {
+    top: 23.7%;
+  }
+  .galaxy .node4,
+  .galaxy .node5 {
+    top: 40%;
+  }
+  .galaxy .node6,
+  .galaxy .node7 {
+    top: 56.3%;
+  }
+  .galaxy .node8,
+  .galaxy .node9 {
+    top: 72.6%;
+  }
+  .galaxy .node10 {
+    top: 88.9%;
+  }
+  .galaxy .node8 {
+    left: 25%;
+  }
+  .galaxy .node9,
+  .galaxy .node10 {
+    left: 75%;
+  }
+  .coach {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px;
+  }
+  .coach .bit {
+    width: 47px;
+    height: 47px;
+  }
+  .coach .secondary {
+    width: 100%;
+  }
+  .toolBar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .computer {
+    padding: 12px;
+  }
+  .cpuValues b {
+    font-size: 13px;
+    padding: 6px 4px;
+  }
+  .unitKeys {
+    gap: 4px;
+  }
+  .unitKeys button {
+    font-size: 12px;
+    padding-inline: 2px;
+  }
+  .cpuControls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .cpuControls select {
+    width: 100%;
+  }
+  .classTools > * {
+    max-width: 100%;
+  }
+}
+.teacher .stack,
+.teacher .classTools > *,
+.teacher .classAct > *,
+.assignments,
+.assignments .classTools > * {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.teacher .classAct {
+  align-items: flex-end;
+}
+.teacher select {
+  max-width: 100%;
+  min-width: 0;
+  width: auto;
+  font-size: 16px;
+}
+.teacher details {
+  padding-block: 10px;
+  border-block-start: 1px solid var(--line);
+  min-width: 0;
+}
+.ticket,
+.assignments {
+  border-left: 4px solid var(--good);
+  padding-inline: 16px;
+}
+.assignments {
+  margin-bottom: 20px;
+}
+.assignments .classTools {
+  justify-content: space-between;
+}
+.insights .heat {
+  max-height: 420px;
+  overflow: auto;
+}
+.heat table {
+  font-size: 14px;
+  text-align: center;
+  border-spacing: 3px;
+  border-collapse: separate;
+}
+.heat th,
+.heat td {
+  border-radius: 5px;
+  padding: 8px;
+  min-width: 68px;
+}
+.heat th {
+  background: var(--bg);
+  position: sticky;
+  left: 0;
+}
+.heat thead th {
+  top: 0;
+  left: auto;
+  z-index: 1;
+}
+.heat thead th:first-child {
+  left: 0;
+  z-index: 2;
+}
+.heat .low {
+  background: #e344443d;
+}
+.heat .mid {
+  background: #eab3483d;
+}
+.heat .high {
+  background: #2ec99640;
+}
+@media (max-width: 580px) {
+  .teacher .classAct label,
+  .teacher .classAct select,
+  .teacher .classTools label {
+    width: 100%;
+  }
+  .teacher .classTools select {
+    display: block;
+    width: 100%;
+  }
+}

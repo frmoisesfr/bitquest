@@ -31,3 +31,7 @@
 ## Actualización 1.5
 
 Mantén la separación entre las cuentas y el perfil individual. Comprueba cambios de permisos en PostgreSQL aislado. No uses datos reales en pruebas. Verifica los modos con y sin WebGL. Nunca publiques invitaciones, códigos de grupo, informes, archivos de sesión ni claves privadas.
+
+## Actualización 1.6
+
+Conserva los índices 10 y 11 de los modos especiales. Los juegos 12 a 16 usan las posiciones 10 a 14 en el historial. Prueba los programas con 16 bytes y el límite de 64 instrucciones. Comprueba los grupos y las tareas en PGlite antes de migrar una instalación. Mantén activada la verificación JWT de ambas funciones.

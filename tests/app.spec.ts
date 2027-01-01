@@ -54,7 +54,7 @@ test('idioma, nombre, tema y navegación por teclado', async ({ page }) => {
   await expect(page.locator('html')).toHaveClass(/light/)
   await button(page, 'Academy').focus()
   await page.keyboard.press('Enter')
-  await expect(page.locator('.planet:disabled')).toHaveCount(7)
+  await expect(page.locator('.planet:disabled')).toHaveCount(10)
   await page.goBack()
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Ada')
 })
@@ -138,7 +138,7 @@ test('ruta de 32 lecciones y 8 desafíos con desbloqueo persistente', async ({ p
   await page.reload()
   await expect(page.locator('.planet.done')).toHaveCount(8)
   await click(page, 'Mi progreso')
-  await expect(page.locator('.stats')).toContainText('40/40')
+  await expect(page.locator('.stats')).toContainText('40/55')
 })
 for (const [game, n] of [
   ['Conversion Arena', 6],
@@ -166,7 +166,7 @@ test('práctica libre y mapa bloqueado hasta aprobar', async ({ page }) => {
     await click(page, i === 7 ? 'Ver resultados' : 'Siguiente')
   }
   await click(page, 'Academia')
-  await expect(page.locator('.planet:disabled')).toHaveCount(7)
+  await expect(page.locator('.planet:disabled')).toHaveCount(10)
 })
 
 async function legacy(page: Page, completed: number) {
@@ -212,7 +212,7 @@ test('actualización de 1.0, examen de un planeta bloqueado y aura persistente',
   await click(page, 'Volver a mi mundo')
   await expect(page.locator('.planetInfo')).toContainText('Octacore')
   await click(page, 'Logros')
-  await expect(page.locator('.collection button:disabled')).toHaveCount(6)
+  await expect(page.locator('.collection button:disabled')).toHaveCount(9)
   await page.locator('.collection button').nth(1).click()
   await page.reload()
   await expect(page.locator('.auraPreview')).toContainText('Decimus')

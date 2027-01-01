@@ -56,3 +56,13 @@ El archivo de intercambio contiene el identificador BitQuest, la versión de for
 `electronics.ts` comparte operaciones booleanas, complemento a dos, suma columna a columna y conversiones exactas de almacenamiento entre Academia y Laboratorio. Los circuitos tienen tres entradas, dos puertas y una salida. Se comparan las ocho filas para admitir soluciones equivalentes. `journey.ts` concentra los premios, los objetos y las misiones. El perfil conserva los cinco primeros índices de juegos, añade otros cinco y almacena el inventario. El lector migra copias del formato 1. Los identificadores de los dos modos adicionales se mantienen fuera del vector de récords.
 
 La distribución de Pages usa una base específica en Vite. El navegador obtiene los recursos desde la carpeta de la aplicación. La PWA precarga las dependencias, las imágenes y las fuentes. Los datos se guardan en localStorage, que el navegador separa por origen, no por ruta. Evita introducir información personal en un dispositivo compartido. La aplicación no sube las respuestas a GitHub.
+
+## Arquitectura de 1.6
+
+El intérprete de `machine.ts` admite ocho operaciones con aritmética módulo 256 y una ROM de 16 instrucciones. Genera tres estados por instrucción hasta HALT. El límite de 64 instrucciones impide ciclos infinitos. La simulación no ejecuta JavaScript introducido por el usuario. En `board.ts` la escena de Three.js representa los componentes y anima la transferencia de datos. El control de reproducción y los valores también funcionan sin WebGL.
+
+`coach.ts` aplica umbrales locales al diario. La copia de formato 3 conserva los registros anteriores, añade cinco posiciones y admite los formatos 1 y 2. La migración del perfil se aplica también al recuperar la cuenta del aula.
+
+La segunda migración convierte cada clase anterior en un grupo. La clave externa compuesta liga la pertenencia al docente. Las operaciones de gestión comprueban titularidad. La vista del alumno devuelve únicamente sus resultados. El disparador de guardado acumula incrementos de aciertos por concepto y conserva el momento en que llegan a tres. La función recover canjea un código temporal de un solo uso mediante una operación reservada al servidor. Si el cambio de contraseña falla después del canje, el profesor debe generar otro código.
+
+Los informes CSV y PDF se crean en el navegador. El módulo PDF carga [jsPDF](licenses/jsPDF.txt) bajo demanda.

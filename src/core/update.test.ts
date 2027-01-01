@@ -88,14 +88,14 @@ describe('continuidad de la aventura', () => {
     old.profile.records = [6, 6, 9, 6, 7]
     old.profile.plays = [1, 1, 1, 1, 1]
     const p = readBackup(JSON.stringify(old)).profile
-    expect(p.plays).toEqual([1, 1, 1, 1, 1, 0, 0, 0, 0, 0])
+    expect(p.plays).toEqual([1, 1, 1, 1, 1, ...Array(10).fill(0)])
     expect(p.aura).toBe(5)
-    expect(badges(p)).toHaveLength(30)
+    expect(badges(p)).toHaveLength(45)
     expect(badges(p)[6].earned && badges(p)[7].earned).toBe(true)
     expect(coins(p)).toBe(10)
     expect(migrate(p)).toEqual(p)
-    expect(worlds).toHaveLength(8)
-    expect(games).toHaveLength(10)
+    expect(worlds).toHaveLength(11)
+    expect(games).toHaveLength(15)
   })
   it('solo cobra una vez por objeto y permite combinar categorías', () => {
     const p = { ...initial(), attempts: 60, correct: 60 }
@@ -141,7 +141,7 @@ describe('continuidad de la aventura', () => {
     expect(finish(p, run.run, 3, 5).journey.bonus).toBe(0)
     expect(finish(finish(p, run.run, 4, 5), run.run, 5, 5).journey.bonus).toBe(10)
   })
-  for (const id of [5, 6, 7, 8, 9, 10, 11])
+  for (const id of [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16])
     it('valida la ronda y su copia · ' + id, () => {
       let p = initial(),
         r = firstRound(game(id), p.journal)

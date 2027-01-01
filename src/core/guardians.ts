@@ -8,6 +8,9 @@ export const bosses = [
   'Overflow',
   'Nexus',
   'Glitch',
+  'Pulse',
+  'Relay',
+  'Opcode',
 ]
 export const hues = [
   '#57ffad',
@@ -18,6 +21,9 @@ export const hues = [
   '#ffce46',
   '#4cefd5',
   '#fa8ddc',
+  '#55e8fd',
+  '#fbbe53',
+  '#ac93ff',
 ]
 export function traits(l: Lang) {
   const t = trans(l)
@@ -78,6 +84,9 @@ export function traits(l: Lang) {
         'Glitch uses eight bits. If the first bit is 1, subtract 256 from the unsigned value.',
       ),
     ],
+    ['Clock', t('Tras ejecutar, vuelve a buscar.', 'After execution, fetch again.')],
+    ['DMA', t('Al escribir, el acumulador se conserva.', 'A store preserves ACC.')],
+    ['HALT', t('Sigue el valor del acumulador hasta STORE.', 'Track ACC until STORE.')],
   ]
 }
 export const trophies = (completed: number) => Math.floor(completed / 5)

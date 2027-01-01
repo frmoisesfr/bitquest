@@ -1,3 +1,4 @@
+import { arcade, hardware, isHardware, course, machineQuestion } from './machine'
 import { electronicsQuestion, exerciseValue } from './electronics'
 import { day } from './review'
 import {
@@ -36,6 +37,9 @@ export const worlds = [
   'Master Quest',
   'Logic City',
   'Memory Kingdom',
+  'CPU Core',
+  'Data Highway',
+  'Assembly Quest',
 ]
 export const games = [
   'Bit Builder',
@@ -48,11 +52,13 @@ export const games = [
   'Code Breaker',
   'Circuit Master',
   'Debug Mode',
+  ...arcade,
 ]
 export function gameName(id: number, l: Lang) {
   const t = trans(l)
   return (
-    games[id] ?? (id === 10 ? t('Reto del día', 'Daily challenge') : t('Supervivencia', 'Survival'))
+    (id < 10 ? games[id] : id >= 12 ? games[id - 2] : undefined) ??
+    (id === 10 ? t('Reto del día', 'Daily challenge') : t('Supervivencia', 'Survival'))
   )
 }
 export function syllabus(l: Lang) {
@@ -66,10 +72,17 @@ export function syllabus(l: Lang) {
     t('Combina las bases que ya conoces', 'Combine the bases you know'),
     t('Álgebra de Boole y circuitos', 'Boolean algebra and circuits'),
     t('Memoria y números con signo', 'Memory and signed numbers'),
+    t('Sigue una instrucción dentro de la CPU', 'Follow an instruction inside the CPU'),
+    t('Comunica procesador y memoria', 'Connect CPU and memory'),
+    t('Escribe y ejecuta programas', 'Write and run programs'),
   ]
 }
 export function lessons(l: Lang, w: number) {
   const t = trans(l)
+  if (w >= 8)
+    return course(l)
+      .slice(4 * (w - 8), 4 * (w - 7))
+      .map(([title, , body, example]) => [title, body, example])
   if (w === 6)
     return [
       [
@@ -304,6 +317,9 @@ export const bossTopics: Concept[] = [
   'hex-oct',
   'circuit',
   'signed',
+  'cycle',
+  'write',
+  'program',
 ]
 const words = [
   ['OK', 'AI', 'PC', 'IP', 'IT', 'OS', 'HD', 'UI'],
@@ -317,6 +333,9 @@ function topicAt(run: Run, i: number, pick: (n: number) => number, legacy = fals
   if (run.mode === 'review') return run.topics[i]
   const { mode, game, world } = run
   if (mode === 'exam' && i === 4) return bossTopics[world]
+  if (mode === 'game' && game >= 12)
+    return (['cycle', 'bus', 'locate', 'assembly', 'parts'] as const)[game - 12]
+  if (world >= 8) return hardware[(world - 8) * 4 + (mode === 'lesson' ? run.unit : i % 4)]
   if (mode === 'game' && game >= 5) {
     if (game === 5) return 'bin-dec'
     if (game === 6) return (['bin-dec', 'hex-dec', 'oct-dec'] as const)[i % 3]
@@ -390,6 +409,10 @@ export function questionFor(prompt: Prompt, l: Lang): Question {
   const { topic, value, bits, choices, boss } = prompt
   const t = trans(l)
   const special = boss === undefined ? undefined : traits(l)[boss][1]
+  if (isHardware(topic)) {
+    const q = machineQuestion(topic, value, l)
+    return special ? { ...q, hint: special } : q
+  }
   if (isAdvanced(topic)) return electronicsQuestion(topic, value, l, special)
   if (!isDirection(topic) && topic !== 'build') {
     const hint = special ?? lessons(l, 0)[foundations.indexOf(topic)][1]
@@ -432,6 +455,22 @@ function draw(run: Run, i: number, difficulty: number | Journal, random: () => n
     : Math.min(3, skill + (run.mode === 'game' && run.game === 1 ? Math.floor(i / 2) : 0))
   const special = run.mode === 'exam' && i === 4
   const boss = special ? run.world : undefined
+  if (isHardware(topic)) {
+    let a = pick(16),
+      b = pick(16),
+      c = pick(16)
+    if (topic === 'parts' && run.game === 16) a = i % 6
+    if (topic === 'cycle' || topic === 'bus') a = (i + level) % 3
+    if (topic === 'jump' && run.mode === 'lesson') a = i === 0 ? 0 : i === 1 ? 1 : a
+    if (topic === 'math' && run.mode === 'lesson') {
+      if (i === 2) {
+        a %= 7
+        b %= 7
+        c = a + b + 1
+      } else c = Math.min(c, a + b)
+    }
+    return { topic, level, boss, value: [a, b, c].join(':') }
+  }
   if (topic === 'boolean' && run.mode === 'lesson')
     return { topic, value: 'NOT '.repeat(i === 0 ? 1 : 2) + pick(2), level }
   if (topic === 'signed' && run.mode === 'lesson') {
@@ -531,6 +570,7 @@ export function generate(run: Run, i: number, difficulty: number, l: Lang, rando
   return questionFor(draw(run, i, difficulty, random), l)
 }
 export function matches(q: Question, input: string, l: Lang) {
+  if (isHardware(q.topic) && q.choices) return input === q.answer
   if (q.topic === 'wire') return input === q.answer
   if (q.topic === 'signed') {
     if (!/^-?\d+$/.test(input))
@@ -546,7 +586,7 @@ export function matches(q: Question, input: string, l: Lang) {
 // A small, observable outcome for every stop on the map.
 export function objective(l: Lang, stage: number) {
   const t = trans(l)
-  if (stage >= 40)
+  if (stage >= 55)
     return t(
       'Ruta completa · Mantén tus habilidades con el repaso',
       'Course complete · Keep your skills fresh with review',
@@ -555,6 +595,7 @@ export function objective(l: Lang, stage: number) {
     u = stage % 5
   if (u === 4)
     return t('Reto final · 4 de 5 al primer intento', 'Final challenge · 4 out of 5 on your first try')
+  if (w >= 8) return course(l)[(w - 8) * 4 + u][1]
   return [
     [
       t('Cuenta todos los bits, incluidos los ceros', 'Count every bit, including zeros'),

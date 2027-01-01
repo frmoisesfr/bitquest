@@ -35,6 +35,10 @@ Se incorporaron Logic City y Memory Kingdom, cinco juegos nuevos, el inventario 
 
 Objetivos visibles, rangos, lecciones graduadas, manipulativos 3D y cuentas con seguimiento por grupo. El modo individual conserva su funcionamiento sin conexión.
 
+## Versión 1.6 · Arquitectura y seguimiento
+
+Se añadieron tres mundos, cinco juegos, una CPU 3D programable, seguimiento por competencias y recomendaciones de Bit. El panel docente incluye grupos, tareas, recuperación de acceso, mapa de conceptos e informes CSV y PDF.
+
 ## Próxima iteración
 
 1. **Piloto**. Probar con alumnado de ESO, Bachillerato y FP. Observar si pasan de contar bits a sumar pesos, si distinguen hexadecimal de ASCII y cuándo necesitan la pista. Ajustar ejemplos y umbrales según esos resultados.
@@ -43,11 +47,10 @@ Objetivos visibles, rangos, lecciones graduadas, manipulativos 3D y cuentas con 
 
 ## Fase institucional opcional
 
-Pilotar tareas y varias clases por docente. Valorar conciliación sin conexión, CSV y Moodle. El [plan de arquitectura](docs/ARCHITECTURE.md) delimita estas funciones. La edición gratuita mantendrá el acceso a todo el contenido individual. No hay un calendario de pagos.
+Medir el uso de tareas y varias clases por docente. Valorar conciliación sin conexión y Moodle. El [plan de arquitectura](docs/ARCHITECTURE.md) delimita estas funciones. La edición gratuita mantendrá el acceso a todo el contenido individual. No hay un calendario de pagos.
 
 ## Líneas propuestas
 
-- **1.6**. CPU, registros, instrucciones y ciclo de ejecución.
 - **1.7**. Algoritmos, pseudocódigo y programación visual.
-- **1.8**. Tareas por grupo.
+- **1.8**. Evaluación de proyectos de programación.
 - **2.0**. Evaluar la integración con centros.

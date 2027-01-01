@@ -101,9 +101,9 @@ describe('calendario y dificultad por concepto', () => {
     expect(old).toMatchObject({ journal: {}, history: [], saved: [], xp: 345 })
     expect(recommend(old.journal, start, old.completed).topics).toHaveLength(6)
     expect(recommend({}, start, 0).topics).toEqual(foundations)
-    expect(concepts).toHaveLength(31)
+    expect(concepts).toHaveLength(45)
     expect(
-      Array.from({ length: 8 }, (_, i) => inGroup(i))
+      Array.from({ length: 11 }, (_, i) => inGroup(i))
         .flat()
         .sort(),
     ).toEqual([...concepts].sort())
@@ -179,7 +179,7 @@ describe('copia local', () => {
     'nombre demasiado largo': (p) => (p.name = 'a'.repeat(19)),
     'aura bloqueada': (p) => (p.aura = 1),
     'XP negativo': (p) => (p.xp = -1),
-    'etapa inexistente': (p) => (p.completed = 41),
+    'etapa inexistente': (p) => (p.completed = 56),
     'historial inválido': (p) => (p.history[0].date = '2026-02-30'),
     'fecha de repaso inválida': (p) => (p.journal.build!.due = 'never'),
     'estado incoherente': (p) => (p.saved[0].marks = []),
@@ -199,7 +199,7 @@ describe('copia local', () => {
     })
   it('rechaza versiones desconocidas y ficheros demasiado grandes', () => {
     const data = JSON.parse(backup(initial()))
-    expect(() => readBackup(JSON.stringify({ ...data, version: 3 }))).toThrow()
+    expect(() => readBackup(JSON.stringify({ ...data, version: 4 }))).toThrow()
     expect(() => readBackup(' '.repeat(524289))).toThrow()
   })
 })

@@ -1,5 +1,5 @@
 import { projectUrl, publishable, registrationAnon } from './public'
-import { initial, refresh, type Progress } from '../core/progress'
+import { initial, migrate, refresh, type Progress } from '../core/progress'
 import { validate } from '../core/storage'
 import { report, validReport, type Report } from './report'
 
@@ -22,7 +22,7 @@ let instance: ReturnType<typeof client>
 function db() {
   return (instance ??= client())
 }
-async function rpc(name: string, args?: Record<string, unknown>) {
+export async function rpc(name: string, args?: Record<string, unknown>) {
   const { data, error } = await (await db()).rpc(name, args).abortSignal(AbortSignal.timeout(15000))
   if (error) throw Error(error.code === '40001' ? 'conflict' : 'cloud')
   return data
@@ -38,18 +38,20 @@ export async function connect() {
   const data: Account = await rpc('bq_me')
   if (!data) throw Error('session')
   if (!data.code)
-    data.profile = data.profile ? refresh(validate(data.profile)) : { ...initial(), name: data.alias }
+    data.profile = data.profile
+      ? refresh(validate(migrate(data.profile)))
+      : { ...initial(), name: data.alias }
   return data
 }
-export async function login(alias: string, password: string, code: string) {
-  if (code) {
-    const result = await fetch(url + '/functions/v1/register', {
+export async function login(alias: string, password: string, code: string, ticket = '') {
+  if (code || ticket) {
+    const result = await fetch(url + '/functions/v1/' + (ticket ? 'recover' : 'register'), {
       method: 'POST',
       headers: { apikey: key, Authorization: 'Bearer ' + anon, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ alias, password, code }),
+      body: JSON.stringify({ alias, password, code, ticket }),
       signal: AbortSignal.timeout(20000),
     })
-    if (!result.ok) throw Error('invite')
+    if (!result.ok) throw Error(ticket ? 'ticket' : 'invite')
   }
   const { error } = await (
     await db()

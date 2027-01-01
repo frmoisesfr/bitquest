@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { generate, matches, worlds } from './academy'
+import { lessons, generate, matches, worlds } from './academy'
 import { parse, encode, explain, visible } from './engine'
 import { armor, bosses, traits, trophies } from './guardians'
 import { initial, migrate } from './progress'
@@ -55,6 +55,10 @@ describe('lecciones y jefes', () => {
           for (const frame of seq) {
             expect(frame.detail).toBeTruthy()
             expect(frame.active.every((n) => n >= 0 && n < frame.cells.length)).toBe(true)
+          }
+          if (i >= 8) {
+            expect(seq.map((f) => f.detail).join(' → ')).toBe(lessons(lang, i)[u][2])
+            continue
           }
           if (ex.lesson !== undefined) {
             expect(seq.at(-1)?.cells.at(-1)).toEqual(

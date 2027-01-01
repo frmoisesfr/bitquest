@@ -1,3 +1,5 @@
+import { HardwareGame } from './HardwareGame'
+import { isHardware } from '../core/machine'
 import { Bit, Duel } from './Adventure'
 import { objective } from '../core/academy'
 import { BitModel } from './BitModel'
@@ -308,7 +310,13 @@ export function Session({ run: requested }: { run: Run }) {
         <div className="flex items-center gap-4">
           <img
             width="66"
-            src={falling ? './game-5.webp' : timed ? './game-2.webp' : './world-' + world + '.webp'}
+            src={
+              falling
+                ? './game-5.webp'
+                : timed
+                  ? './game-2.webp'
+                  : './world-' + world + (world >= 8 ? '.svg' : '.webp')
+            }
             alt=""
           />
           <div>
@@ -346,7 +354,7 @@ export function Session({ run: requested }: { run: Run }) {
   }
   if (stage === 'end') {
     const pass = passed(run, score, count)
-    const advance = (exam || lesson) && pass && world * 5 + unit < 39
+    const advance = (exam || lesson) && pass && world * 5 + unit < 54
     return (
       <section className="narrow card pad stack text-center">
         {exam ? (
@@ -422,6 +430,11 @@ export function Session({ run: requested }: { run: Run }) {
           </small>
         )}
         {mode === 'review' && <ReviewSummary topics={run.topics} />}
+        {isHardware(q.topic) && (
+          <a href="#lab/cpu" className="link">
+            {t('Experimentar en la CPU 3D', 'Experiment in the 3D CPU')}
+          </a>
+        )}
         {exam && pass && (
           <div className="award">
             <strong>
@@ -544,7 +557,7 @@ export function Session({ run: requested }: { run: Run }) {
       >
         <div className="text-center">
           <span className="eyebrow">
-            {isAdvanced(q.topic)
+            {isAdvanced(q.topic) || isHardware(q.topic)
               ? conceptName(q.topic, l)
               : q.source
                 ? nameOf(q.source, l) + ' → ' + nameOf(q.target, l)
@@ -560,14 +573,19 @@ export function Session({ run: requested }: { run: Run }) {
           {falling && !feedback ? (
             <Shower value={q.value} duration={duration} left={Math.min(duration, left)} />
           ) : (
-            <div className={'question ' + (isAdvanced(q.topic) ? 'advancedQ' : '')} aria-live="polite">
+            <div
+              className={'question ' + (isAdvanced(q.topic) || isHardware(q.topic) ? 'advancedQ' : '')}
+              aria-live="polite"
+            >
               {q.value}
             </div>
           )}
         </div>
         {game === 7 && <Decoder q={q} {...controller} />}
         {game === 9 && <Debug q={q} {...controller} />}
-        {q.topic === 'wire' ? (
+        {isHardware(q.topic) && q.choices ? (
+          <HardwareGame q={q} {...controller} index={index} game={game} />
+        ) : q.topic === 'wire' ? (
           <Circuit
             target={q.answer}
             solution={done ? prompts[index].value : undefined}
@@ -687,7 +705,10 @@ export function Session({ run: requested }: { run: Run }) {
         <button
           type="submit"
           className="primary"
-          disabled={!input && !q.bits && !done && feedback !== 'no'}
+          disabled={
+            (!input && !q.bits && !done && feedback !== 'no') ||
+            (q.topic === 'assembly' && !done && feedback !== 'no' && input.split(' → ').length < 4)
+          }
         >
           {done
             ? index + 1 === total

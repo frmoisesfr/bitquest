@@ -68,13 +68,13 @@ export function HomeBit() {
     window.addEventListener('keydown', dismiss)
     return () => window.removeEventListener('keydown', dismiss)
   }, [tip])
-  const w = Math.min(trophies(p.completed), 7)
+  const w = Math.min(trophies(p.completed), 10)
   const missed = priority(p.journal).mistakes[0]
   const tips = [
     t('¡Hola! Soy Bit. Pulsa otra vez para ver una pista.', 'Hi, I’m Bit. Tap again for a hint.'),
     missed
       ? questionFor(p.journal[missed]!.miss!, l).hint
-      : [
+      : ([
           t('¡El cero de la izquierda también ocupa un bit!', 'A leading zero takes up a bit too!'),
           t(
             'Empieza por la derecha y duplica cada peso.',
@@ -86,7 +86,7 @@ export function HomeBit() {
           t('Para ir de octal a hexadecimal, pasa por binario.', 'Use binary to go from octal to hex.'),
           t('XOR se enciende si las entradas son distintas.', 'XOR lights up when inputs differ.'),
           t('Un KiB contiene 1024 bytes.', 'One KiB holds 1024 bytes.'),
-        ][w],
+        ][w] ?? traits(l)[w][1]),
     bosses[w] + ' · ' + traits(l)[w][0],
   ]
   return (
@@ -123,7 +123,7 @@ export function Relics() {
           <Sparkles />
           {t('Auras de Bit', 'Bit’s auras')}
         </h2>
-        <strong>{count} / 8</strong>
+        <strong>{count} / 11</strong>
       </div>
       <p>
         {t(
@@ -140,7 +140,7 @@ export function Relics() {
             style={tint(i)}
             onClick={() => set((old) => ({ ...old, aura: old.aura === i ? -1 : i }))}
           >
-            <img src={'./boss-' + i + '.webp'} alt="" />
+            <img src={'./boss-' + i + (i >= 8 ? '.svg' : '.webp')} alt="" />
             {boss}
             <small>
               {i >= count ? (
@@ -175,6 +175,9 @@ const curves = [
   'M875 350 Q750 280 625 380',
   'M625 380 Q500 270 375 350',
   'M375 350 Q230 280 125 380',
+  'M125 380 Q0 500 125 615',
+  'M125 615 Q250 545 375 615',
+  'M375 615 Q500 545 625 615',
 ]
 const mobileCurves = [
   'M250 100 Q500 10 750 100',
@@ -184,13 +187,16 @@ const mobileCurves = [
   'M250 540 Q500 450 750 540',
   'M750 540 C1042 550 1042 750 750 760',
   'M750 760 Q500 670 250 760',
+  'M250 760 C-42 770 -42 970 250 980',
+  'M250 980 Q500 890 750 980',
+  'M750 980 C1042 990 1042 1190 750 1200',
 ]
 function Trails({ mobile = false }: { mobile?: boolean }) {
   const { p } = useApp()
   return (
     <svg
       className={mobile ? 'trails vertical' : 'trails horizontal'}
-      viewBox={mobile ? '0 0 1000 880' : '0 0 1000 500'}
+      viewBox={mobile ? '0 0 1000 1350' : '0 0 1000 760'}
       preserveAspectRatio="none"
       aria-hidden="true"
     >
@@ -207,7 +213,7 @@ function Trails({ mobile = false }: { mobile?: boolean }) {
 }
 export function Galaxy() {
   const { p, t, go, start, l } = useApp()
-  const current = Math.min(7, trophies(p.completed))
+  const current = Math.min(10, trophies(p.completed))
   const [index, select] = useState(current)
   const info = useRef<HTMLDivElement>(null)
   function inspect(i: number) {
@@ -224,7 +230,7 @@ export function Galaxy() {
           {t('Mapa estelar', 'Star map')}
         </h2>
         <button className="link" onClick={() => go('achievements')}>
-          <Sparkles size={16} /> {trophies(p.completed)}/8 auras
+          <Sparkles size={16} /> {trophies(p.completed)}/11 auras
           <ChevronRight />
         </button>
       </div>
@@ -248,7 +254,7 @@ export function Galaxy() {
                 aria-label={title + ' · ' + done + '/5'}
               >
                 <span className="orb">
-                  <img src={'./world-' + i + '.webp'} alt="" />
+                  <img src={'./world-' + i + (i >= 8 ? '.svg' : '.webp')} alt="" />
                   {(closed || done === 5) && (
                     <span>{closed ? <LockKeyhole size={15} /> : <Check size={16} />}</span>
                   )}
@@ -304,7 +310,7 @@ export function Galaxy() {
         })}
       </div>
       <div ref={info} className="planetInfo" aria-live="polite" style={tint(index)}>
-        <img src={'./boss-' + index + '.webp'} alt="" />
+        <img src={'./boss-' + index + (index >= 8 ? '.svg' : '.webp')} alt="" />
         <div className="grow">
           <span className="eyebrow">
             {t('Mundo', 'World')} {index + 1} · {t('Jefe', 'Boss')} {bosses[index]}
@@ -385,7 +391,11 @@ export function Duel({
             )}
           </div>
         </div>
-        <img className={'enemy ' + (hit ? 'hit' : '')} src={'./boss-' + w + '.webp'} alt="" />
+        <img
+          className={'enemy ' + (hit ? 'hit' : '')}
+          src={'./boss-' + w + (w >= 8 ? '.svg' : '.webp')}
+          alt=""
+        />
         {hit && <i className="laser" key={score} />}
       </div>
       {(phase === 'intro' || special) && (

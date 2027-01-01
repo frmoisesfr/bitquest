@@ -1,3 +1,4 @@
+import { competence, bands } from '../core/coach'
 import { useState } from 'react'
 import {
   ArrowRight,
@@ -202,6 +203,9 @@ function Mistakes({ topics }: { topics: Concept[] }) {
             <summary>
               <span>
                 <strong>{conceptName(topic, l)}</strong>
+                <small className={'band band' + competence(p.journal[topic])}>
+                  {bands(l)[competence(p.journal[topic])]}
+                </small>
                 <small>{q.value}</small>
               </span>
               <ChevronDown size={18} />
@@ -327,9 +331,15 @@ export function Review() {
               const n = plan.topics.filter((c) => c === topic).length
               return (
                 <div key={topic} className="studyRow">
-                  <img src={'./world-' + groupOf(topic) + '.webp'} alt="" />
+                  <img
+                    src={'./world-' + groupOf(topic) + (groupOf(topic) >= 8 ? '.svg' : '.webp')}
+                    alt=""
+                  />
                   <div className="grow">
                     <strong>{conceptName(topic, l)}</strong>
+                    <small className={'band band' + competence(p.journal[topic])}>
+                      {bands(l)[competence(p.journal[topic])]}
+                    </small>
                     <Reason skill={p.journal[topic]} />
                   </div>
                   {n > 1 && <small>×{n}</small>}
@@ -391,6 +401,9 @@ function Line({ topic }: { topic: Concept }) {
     <div className="skillLine">
       <div className="skillName">
         <strong>{conceptName(topic, l)}</strong>
+        <small className={'band band' + competence(p.journal[topic])}>
+          {bands(l)[competence(p.journal[topic])]}
+        </small>
         {s ? (
           <small>
             {s.correct}/{s.attempts} · {accuracy(s.correct, s.attempts)}% · {t('Dificultad', 'Level')}{' '}
@@ -418,7 +431,7 @@ export function Mastery() {
   const { ordered } = priority(p.journal)
   const learned = ordered.filter((c) => consolidated(p.journal[c])).length
   const [group, change] = useState(
-    ordered.length ? groupOf(ordered[0]) : Math.min(7, Math.floor(p.completed / 5)),
+    ordered.length ? groupOf(ordered[0]) : Math.min(10, Math.floor(p.completed / 5)),
   )
   return (
     <section className="card pad stack mastery">
@@ -448,15 +461,30 @@ export function Mastery() {
           <Meter value={learned} max={concepts.length} />
         </div>
       </div>
+      <h3>{t('Árbol de competencias', 'Skill tree')}</h3>
+      <div className="bandKey">
+        {bands(p.lang).map((text, i) => (
+          <span key={i} className={'band band' + i}>
+            {text} · {concepts.filter((c) => competence(p.journal[c]) === i).length}
+          </span>
+        ))}
+      </div>
       <div className="chooseGroup" role="group" aria-label={t('Elegir mundo', 'Select world')}>
         {worlds.map((w, i) => (
           <button key={i} title={w} aria-label={w} aria-pressed={i === group} onClick={() => change(i)}>
-            <img alt="" src={'./world-' + i + '.webp'} />
+            <img alt="" src={'./world-' + i + (i >= 8 ? '.svg' : '.webp')} />
           </button>
         ))}
       </div>
       <div>
-        <h3>{worlds[group]}</h3>
+        <div className="classTools">
+          <h3>{worlds[group]}</h3>
+          {group >= 8 && (
+            <a className="link" href="#lab/cpu">
+              {t('Explorar la CPU 3D', 'Explore the 3D CPU')}
+            </a>
+          )}
+        </div>
         {inGroup(group).map((c) => (
           <Line topic={c} key={c} />
         ))}
@@ -468,8 +496,8 @@ export function Mastery() {
       </small>
       <p>
         {t(
-          'La dificultad se ajusta por concepto. Para afianzarlo, practica al menos cinco veces, alcanza un 80 % en tus últimos intentos y llega al intervalo de siete días.',
-          'Difficulty adapts per concept. To consolidate a skill, practice at least five times, reach 80% on recent attempts and reach the seven-day interval.',
+          'La dificultad se ajusta por concepto. Para afianzarlo, practica al menos cinco veces, alcanza un 80 % en tus últimos intentos y llega al intervalo de siete días. Para el dominio avanzado, llega al de 14 días con al menos ocho intentos y un 90 % de precisión reciente.',
+          'Difficulty adapts per concept. To consolidate a skill, practice at least five times, reach 80% on recent attempts and reach the seven-day interval. Advanced mastery requires the 14-day interval, eight or more attempts and 90% recent accuracy.',
         )}
       </p>
       <small>

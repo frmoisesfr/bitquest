@@ -68,7 +68,7 @@ export function Profile() {
     [p.xp, 'XP'],
     [p.attempts ? accuracy(p.correct, p.attempts) + '%' : '—', t('Precisión', 'Accuracy')],
     [p.correct + '/' + p.attempts, t('Aciertos', 'Correct')],
-    [p.completed + '/40', t('Etapas', 'Stages')],
+    [p.completed + '/55', t('Etapas', 'Stages')],
     [p.bestStreak, t('Mejor racha', 'Best streak')],
     [p.history.reduce((total, d) => total + d.reviews, 0), t('Repasos recientes', 'Recent reviews')],
   ]
@@ -113,7 +113,11 @@ export function Profile() {
         </h2>
         {games.map((g, i) => (
           <div className="flex items-center gap-3" key={g}>
-            <img width="32" src={i === 4 ? './world-5.webp' : './game-' + i + '.webp'} alt="" />
+            <img
+              width="32"
+              src={i === 4 ? './world-5.webp' : './game-' + i + (i >= 10 ? '.svg' : '.webp')}
+              alt=""
+            />
             <strong className="grow">{g}</strong>
             <small>
               {p.records[i]} {t('aciertos', 'correct')} · {p.plays[i]} {t('partidas', 'rounds')}

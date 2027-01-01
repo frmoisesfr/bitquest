@@ -1,3 +1,4 @@
+import { hardware, isHardware, course, type Hardware } from './machine'
 import { nameOf, trans, type Format, type Lang } from './engine'
 
 // Stable identifiers describe the operation, regardless of which game produced it.
@@ -28,16 +29,17 @@ export const logic = ['boolean', 'gates', 'table', 'circuit', 'wire'] as const
 export const memory = ['bytes', 'units', 'address', 'signed'] as const
 export const advanced = [...logic, ...memory] as const
 export type Advanced = (typeof advanced)[number]
-export type Concept = Foundation | Direction | Advanced
+export type Concept = Foundation | Direction | Advanced | Hardware
 export const isAdvanced = (c: Concept): c is Advanced => advanced.some((id) => id === c)
 const conversions = Object.keys(directions) as Direction[]
-export const concepts: Concept[] = [...foundations, ...conversions, ...advanced]
+export const concepts: Concept[] = [...foundations, ...conversions, ...advanced, ...hardware]
 export function direction(a: Format, b: Format): Direction {
   const id = conversions.find((k) => directions[k][0] === a && directions[k][1] === b)
   if (!id) throw Error('Unsupported conversion')
   return id
 }
 export function conceptName(c: Concept, l: Lang) {
+  if (isHardware(c)) return course(l)[hardware.indexOf(c)][0]
   if (isDirection(c)) {
     const [a, b] = directions[c]
     return nameOf(a, l) + ' → ' + nameOf(b, l)
@@ -61,6 +63,7 @@ export function conceptName(c: Concept, l: Lang) {
 }
 export const isDirection = (id: Concept): id is Direction => Object.hasOwn(directions, id)
 export function groupOf(c: Concept) {
+  if (isHardware(c)) return Math.min(10, 8 + Math.floor(hardware.indexOf(c) / 4))
   if (isAdvanced(c)) return logic.some((v) => v === c) ? 6 : 7
   if (!isDirection(c)) return 0
   const [a, b] = directions[c]

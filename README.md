@@ -1,40 +1,42 @@
-# BitQuest 1.5
+# BitQuest 1.6
 
 **Domina el lenguaje de las máquinas.**
 
-Aplicación educativa para practicar sistemas de numeración y ASCII. Funciona en español e inglés, con modo individual sin conexión y aula opcional, sin anuncios ni pagos. Está pensada para ESO, Bachillerato, FP y aprendizaje autónomo.
+Aplicación educativa para practicar sistemas de numeración, ASCII, lógica, memoria y arquitectura del computador. Funciona en español e inglés, con modo individual sin conexión y aula opcional, sin anuncios ni pagos. Está pensada para ESO, Bachillerato, FP y aprendizaje autónomo.
 
-[Jugar a BitQuest](https://frmoisesfr.github.io/bitquest/) · [Abrir el laboratorio](https://frmoisesfr.github.io/bitquest/#lab) · [Ver los juegos](https://frmoisesfr.github.io/bitquest/#games)
+[Jugar a BitQuest](https://frmoisesfr.github.io/bitquest/) · [Abrir el laboratorio](https://frmoisesfr.github.io/bitquest/#lab) · [Simular una CPU de 8 bits](https://frmoisesfr.github.io/bitquest/#lab/cpu) · [Ver los juegos](https://frmoisesfr.github.io/bitquest/#games)
 
 ![Inicio de BitQuest](docs/preview.webp)
 
 ## Empezar con el aula
 
 1. Abre [Mi aula](https://frmoisesfr.github.io/bitquest/#classroom) y selecciona **Registrarme**. El docente usa una invitación privada de un solo uso. Su panel muestra el código para el grupo.
-2. El alumno crea su propia cuenta con el código del grupo, un alias único de 3 a 18 caracteres y una contraseña de 10 caracteres o más. Guarda la contraseña. No se envían correos de recuperación.
+2. El alumno crea su propia cuenta con el código del grupo, un alias único de 3 a 18 caracteres y una contraseña de 10 caracteres o más. Si pierde el acceso, puede pedir al docente un código temporal de recuperación.
 3. En **Inicio** lee el objetivo y pulsa **Comenzar**. Prueba los interruptores 3D y responde. **Mi progreso** separa la ruta, los rangos de experiencia y las habilidades afianzadas.
-4. El docente puede buscar por alias, actualizar el panel, elegir un día del gráfico y consultar la práctica sugerida. El código de grupo se puede renovar sin afectar a los alumnos inscritos.
+4. El docente puede crear grupos, asignar tareas, comparar la precisión por concepto y descargar informes CSV y PDF. El código de grupo se puede renovar sin afectar a los alumnos inscritos.
 
 El modo de aula necesita conexión. Espera a ver **Guardado** antes de cambiar de equipo y cierra sesión en equipos compartidos. Cada sesión del aula utiliza su propio perfil. El avance individual previo sigue en el navegador. Consulta [Aula y privacidad](docs/AULA.md).
 
 ## Contenido
 
-- **Academia**. Recorre ocho mundos, 32 lecciones con ejemplos animados y ocho desafíos. Logic City introduce lógica booleana y Memory Kingdom explora almacenamiento, direcciones y complemento a dos.
-- **Juegos**. Se suman Binary Rain, Memory Bytes, Code Breaker, Circuit Master y Debug Mode. Puedes abrir cualquiera de los diez juegos desde la primera sesión.
+- **Academia**. Recorre once mundos, 44 lecciones con ejemplos animados y once desafíos. Logic City introduce lógica booleana y Memory Kingdom explora almacenamiento, direcciones y complemento a dos.
+- **Juegos**. Se suman CPU Rush, Bus Runner, RAM Rescue, Assembly Puzzle y PC Builder. Puedes abrir cualquiera de los quince juegos desde la primera sesión.
 - **Mi Bit**. Cuatro etapas de evolución y ocho objetos para combinar colores, accesorios y efectos. Los aciertos y los retos otorgan monedas virtuales. No hay compras con dinero real.
-- **Misiones**. Tres objetivos diarios, un reto diario de cinco preguntas, un desafío semanal y Supervivencia con tres vidas. Hay 30 insignias y un calendario de 35 días.
-- **Laboratorio**. Construye un circuito combinacional y comprueba su tabla de verdad. Visualiza acarreos, desbordamiento, enteros con signo, unidades y RGB. También puedes convertir bases, reagrupar bits, buscar códigos ASCII y simular memoria.
-- **Repaso**. El plan prioriza los errores y los conceptos pendientes. Cada una de las 31 destrezas tiene dificultad e historial propios.
+- **Misiones**. Tres objetivos diarios, un reto diario de cinco preguntas, un desafío semanal y Supervivencia con tres vidas. Hay 45 insignias y un calendario de 35 días.
+- **Laboratorio**. En CPU 3D puedes editar programas, ver el recorrido de cada instrucción y seguir los cambios en registros y RAM. Construye un circuito combinacional y comprueba su tabla de verdad. Visualiza acarreos, desbordamiento, enteros con signo, unidades y RGB. También puedes convertir bases, reagrupar bits, buscar códigos ASCII y simular memoria.
+- **Repaso**. El plan prioriza los errores y los conceptos pendientes. Cada una de las 45 destrezas tiene dificultad e historial propios.
+
+En CPU Core estudias los registros, la unidad de control y la ALU. En Data Highway sigues los buses y distingues una dirección del valor almacenado. En Assembly Quest predices saltos y trazas programas. Bit usa los errores y los repasos pendientes para elegir qué practicar. En **Mi progreso → Árbol de competencias** puedes consultar el nivel de cada destreza y abrir la CPU desde los últimos tres mundos.
 
 ## Conservar tu progreso
 
 El perfil individual se almacena en el navegador. Si cambias de dispositivo, perfil o dirección web, abre la instalación anterior y entra en **Configuración → Copia de seguridad → Exportar**. Abre la nueva aplicación y pulsa **Importar**. Revisa el resumen antes de confirmar. La restauración sustituye el perfil de destino. El archivo JSON incluye el nombre opcional y se guarda sin cifrar. Mantenlo en privado y fuera del repositorio.
 
-La versión 1.5 acepta las copias de 1.3 y 1.4. Si actualizas en el mismo origen, conserva los datos del sitio y vuelve a cargar la página tras la actualización del servicio sin conexión. El progreso de las versiones 1.0 y 1.2 se migra localmente. Para trasladarlo a otro origen, abre primero la nueva versión en el origen anterior y exporta la copia.
+La versión 1.6 acepta las copias de 1.3, 1.4 y 1.5. Si actualizas en el mismo origen, conserva los datos del sitio y vuelve a cargar la página tras la actualización del servicio sin conexión. El progreso de las versiones 1.0 y 1.2 se migra localmente. Para trasladarlo a otro origen, abre primero la nueva versión en el origen anterior y exporta la copia.
 
 ## Primera sesión
 
-1. Pulsa **Comenzar** en Inicio. Lee el ejemplo, resuelve tres ejercicios y revisa cómo se obtiene cada respuesta.
+1. En Inicio elige **Evaluación inicial** para conocer tu punto de partida o pulsa **Comenzar** para seguir la ruta. Lee el ejemplo, resuelve tres ejercicios y revisa cómo se obtiene cada respuesta.
 2. En **Academia**, entra en el primer planeta. Tras cuatro lecciones, acierta al menos cuatro de las cinco preguntas del desafío para abrir el siguiente mundo.
 3. En **Juegos** puedes practicar desde el principio. En **Laboratorio** prueba a convertir `101101` a decimal o `Bit` de ASCII a hexadecimal.
 4. Abre el avatar y selecciona **Bienvenida e idioma** para elegir tu nombre e idioma. Esta pantalla también está en `/#welcome`. En **Configuración** puedes cambiar el tema, los sonidos y las animaciones.

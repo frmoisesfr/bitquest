@@ -12,7 +12,7 @@ import { firstRound } from '../core/round'
 
 describe('curva de aprendizaje', () => {
   for (const lang of ['es', 'en'] as const)
-    it(lang + ' · objetivos y requisitos de los ocho mundos', () => {
+    it(lang + ' · objetivos y requisitos de los once mundos', () => {
       const taught = new Set()
       worlds.forEach((_, world) => {
         const run: Run = { mode: 'lesson', game: -1, unit: 0, world }
@@ -82,7 +82,7 @@ describe('curva de aprendizaje', () => {
 it('PostgreSQL · invitaciones, sesión, separación entre aulas y escrituras concurrentes', async () => {
   const db = new PGlite()
   try {
-    await db.exec(`create role anon;create role authenticated;create schema auth;
+    await db.exec(`create role service_role;create role anon;create role authenticated;create schema auth;
  create table auth.users(id uuid primary key,email text unique,raw_app_meta_data jsonb);
  create function auth.uid() returns uuid language sql as $$ select current_setting('request.jwt.claim.sub')::uuid $$;`)
     await db.exec(readFileSync('supabase/migrations/202701010001_classroom.sql', 'utf8'))
@@ -125,6 +125,11 @@ it('PostgreSQL · invitaciones, sesión, separación entre aulas y escrituras co
     const code = await single('select code from bq.members where id=$1', [prof])
     const a = await join('uno', code),
       b = await join('dos', code)
+    await db.exec(readFileSync('supabase/migrations/202701010002_groups.sql', 'utf8'))
+    const later = await join('nuevo', await issue())
+    await as(later)
+    expect(await single('select jsonb_array_length(public.bq_workspace())')).toBe(1)
+    await db.exec('reset role')
     await db.exec('set role anon')
     await expect(db.query('select public.bq_me()')).rejects.toThrow()
     await as(a)
@@ -147,6 +152,45 @@ it('PostgreSQL · invitaciones, sesión, separación entre aulas y escrituras co
       { alias: 'uno', summary: { ...report(p, 'uno'), alias: undefined } },
     ])
     expect(await single('select public.bq_rotate()')).not.toBe(code)
+    const group = await single("select public.bq_workspace()->0->>'id'")
+    const manage = (op: string, gid: string, val: string, extra = '') =>
+      single('select public.bq_manage($1,$2,$3,$4)', [op, gid, val, extra])
+    const second = await manage('create', group, 'B')
+    const newCode = await manage('rotate', second, '')
+    await db.exec('reset role')
+    const third = await join('tres', newCode)
+    await as(third)
+    expect(await single("select public.bq_workspace()->0->>'id'")).toBe(second)
+    await as(prof)
+    await manage('move', second, 'dos')
+    await manage('assign', group, 'length', '2099-12-01')
+    const ticket = await manage('recover', group, 'uno')
+    await as(other)
+    await expect(manage('recover', group, 'uno')).rejects.toThrow()
+    await as(a)
+    expect(await single("select public.bq_workspace()->0->>'code'")).toBeNull()
+    await expect(manage('create', group, 'C')).rejects.toThrow()
+    await expect(single("select public.bq_redeem('uno',$1)", [ticket])).rejects.toThrow()
+    let fresh = p
+    for (let i = 0; i < 3; i++)
+      fresh = attempt(fresh, true, new Date(), {
+        topic: 'length',
+        value: '010',
+        choices: ['0', '1', '2', '3'],
+        level: 0,
+      })
+    await single('select public.bq_save(1,$1,$2)', [
+      JSON.stringify(fresh),
+      JSON.stringify(report(fresh, 'uno')),
+    ])
+    expect(await single("select public.bq_workspace()->0->'tasks'->0->'results'->'uno'->'hits'")).toBe(
+      3,
+    )
+    await as(b)
+    expect(await single("select public.bq_workspace()->0->'tasks'")).toEqual([])
+    await db.exec('reset role;set role service_role')
+    expect(await single("select public.bq_redeem('uno',$1)", [ticket])).toBe(a)
+    expect(await single("select public.bq_redeem('uno',$1)", [ticket])).toBeNull()
     await db.exec('reset role')
     await expect(join('error', code)).rejects.toThrow()
   } finally {

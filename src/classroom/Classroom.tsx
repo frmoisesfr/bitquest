@@ -1,14 +1,16 @@
-import { useEffect, useState } from 'react'
-import { trans, type Lang } from '../core/engine'
+import { useState } from 'react'
+import { StudentTasks } from './Groups'
+export { Teacher } from './Groups'
 import { useApp } from '../ui/context'
-import { enabled, login, logout, roster, rotate, type Account } from './cloud'
+import { enabled, login, logout, type Account } from './cloud'
 import { report, validReport, type Report } from './report'
 import { Charts } from './Charts'
 import { GraduationCap } from 'lucide-react'
 
 export function Classroom({ account, sync }: { account: Account | null; sync: string }) {
   const { t, l, p } = useApp()
-  const [register, toggle] = useState(false),
+  const [recover, reset] = useState(false),
+    [register, toggle] = useState(false),
     [busy, wait] = useState(false),
     [error, warn] = useState('')
   const [rows, setRows] = useState<Report[]>([])
@@ -60,20 +62,26 @@ export function Classroom({ account, sync }: { account: Account | null; sync: st
                   String(data.get('alias')).trim().toLowerCase(),
                   String(data.get('password')),
                   register ? String(data.get('code')).trim().toLowerCase() : '',
+                  recover ? String(data.get('ticket')).trim().toLowerCase() : '',
                 )
                 history.replaceState(null, '', '#home')
                 location.reload()
               } catch (err) {
                 warn(
-                  err instanceof Error && err.message === 'invite'
+                  err instanceof Error && err.message === 'ticket'
                     ? t(
-                        'Revisa la invitación, la conexión y si el alias ya está en uso.',
-                        'Check your invitation, connection and alias availability.',
+                        'Código no válido o caducado. Pide otro a tu profesor.',
+                        'Invalid or expired code. Ask your teacher for a new one.',
                       )
-                    : t(
-                        'Comprueba el alias, la contraseña y la conexión.',
-                        'Check your alias, password and connection.',
-                      ),
+                    : err instanceof Error && err.message === 'invite'
+                      ? t(
+                          'Revisa la invitación, la conexión y si el alias ya está en uso.',
+                          'Check your invitation, connection and alias availability.',
+                        )
+                      : t(
+                          'Comprueba el alias, la contraseña y la conexión.',
+                          'Check your alias, password and connection.',
+                        ),
                 )
                 wait(false)
               }
@@ -105,16 +113,27 @@ export function Classroom({ account, sync }: { account: Account | null; sync: st
               />
             </label>
             <label>
-              {t('Contraseña', 'Password')}
+              {recover
+                ? t('Nueva contraseña · mínimo 10 caracteres', 'New password · 10 characters minimum')
+                : t('Contraseña', 'Password')}
               <input
                 type="password"
                 required
                 name="password"
                 minLength={10}
                 maxLength={72}
-                autoComplete={register ? 'new-password' : 'current-password'}
+                autoComplete={register || recover ? 'new-password' : 'current-password'}
               />
             </label>
+            {recover && (
+              <label>
+                {t(
+                  'Código de recuperación del profesor · válido 15 min',
+                  'Recovery code from your teacher · valid for 15 minutes',
+                )}
+                <input name="ticket" required autoComplete="off" />
+              </label>
+            )}
             {register && (
               <>
                 <label>
@@ -135,19 +154,39 @@ export function Classroom({ account, sync }: { account: Account | null; sync: st
               </>
             )}
             <button disabled={busy} className="primary">
-              {register ? t('Crear cuenta', 'Create account') : t('Entrar', 'Sign in')}
+              {recover
+                ? t('Guardar y entrar', 'Save and sign in')
+                : register
+                  ? t('Crear cuenta', 'Create account')
+                  : t('Entrar', 'Sign in')}
             </button>
             <button
               type="button"
               disabled={busy}
               className="link"
               onClick={() => {
-                toggle(!register)
+                toggle(!register && !recover)
+                reset(false)
                 warn('')
               }}
             >
-              {register ? t('Ya tengo cuenta', 'I have an account') : t('Registrarme', 'Register')}
+              {register || recover
+                ? t('Ya tengo cuenta', 'I have an account')
+                : t('Registrarme', 'Register')}
             </button>
+            {!register && !recover && (
+              <button
+                className="link"
+                type="button"
+                disabled={busy}
+                onClick={() => {
+                  reset(true)
+                  warn('')
+                }}
+              >
+                {t('Olvidé mi contraseña', 'Forgot password')}
+              </button>
+            )}
           </form>
         ) : (
           <p>
@@ -163,6 +202,7 @@ export function Classroom({ account, sync }: { account: Account | null; sync: st
           </p>
         )}
       </section>
+      {account && <StudentTasks alias={account.alias} sync={sync} />}
       <section className="card pad stack">
         <h2>{t('Informe portátil', 'Portable report')}</h2>
         <p>
@@ -237,90 +277,6 @@ export function Classroom({ account, sync }: { account: Account | null; sync: st
           />
           {rows.length > 0 && <Charts rows={rows} l={l} />}
         </details>
-      </section>
-    </div>
-  )
-}
-
-export function Teacher({ account }: { account: Account }) {
-  const [l, lang] = useState<Lang>('es')
-  const t = trans(l)
-  const [data, setData] = useState<Awaited<ReturnType<typeof roster>>>(),
-    [error, warn] = useState(false),
-    [busy, wait] = useState(false)
-  const [code, change] = useState(account.code)
-  async function load() {
-    wait(true)
-    try {
-      setData(await roster())
-      warn(false)
-    } catch {
-      warn(true)
-    } finally {
-      wait(false)
-    }
-  }
-  useEffect(() => {
-    void load()
-  }, [])
-  useEffect(() => {
-    document.documentElement.lang = l
-  }, [l])
-  return (
-    <div className="teacher classroom">
-      <div className="classTools">
-        <h1>BitQuest · {t('Panel docente', 'Teacher dashboard')}</h1>
-        <button className="link" onClick={() => lang(l === 'es' ? 'en' : 'es')}>
-          {l === 'es' ? 'English' : 'Español'}
-        </button>
-        <button className="secondary" onClick={logout}>
-          {t('Cerrar sesión', 'Sign out')}
-        </button>
-      </div>
-      <section className="card pad stack">
-        <div className="classTools">
-          <b>
-            {t('Código del grupo', 'Class code')} · <code>{code}</code>
-          </b>
-          <button
-            className="link"
-            onClick={async () => {
-              if (
-                !confirm(
-                  t(
-                    '¿Invalidar el código para nuevas altas? Las cuentas se mantienen.',
-                    'Replace the code for new signups? Existing accounts will stay.',
-                  ),
-                )
-              )
-                return
-              try {
-                change(await rotate())
-              } catch {
-                warn(true)
-              }
-            }}
-          >
-            {t('Cambiar código', 'Rotate code')}
-          </button>
-          <button className="primary" disabled={busy} onClick={load}>
-            {t('Actualizar', 'Refresh')}
-          </button>
-        </div>
-        {error && (
-          <p role="alert" className="error">
-            {t(
-              'Error de conexión. Actualiza para comprobar los datos.',
-              'Connection failed. Refresh to check the data.',
-            )}
-          </p>
-        )}
-        {!!data?.invalid && (
-          <p role="alert">
-            {t('Informes inválidos omitidos', 'Invalid reports skipped')} · {data.invalid}
-          </p>
-        )}
-        {data && <Charts rows={data.rows} l={l} />}
       </section>
     </div>
   )

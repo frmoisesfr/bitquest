@@ -36,7 +36,7 @@ En ESO, empezar manipulando 1, 2, 4 y 8 en Bit Builder y pedir una predicción a
 3. En ASCII busca 0x41 y selecciona A. Compara su representación de siete bits con su byte. Enciende 128 para explicar por qué 193 queda fuera del repertorio ASCII. Apágalo antes de continuar.
 4. Lleva el byte a RAM, selecciona 0x0F y pulsa Escribir. Cambia un interruptor y pulsa Leer. El registro vuelve a 65. Pide distinguir la dirección 0x0F del dato 0x41. La memoria de ejemplo empieza con los tres bytes de Bit y se reinicia al salir del laboratorio.
 
-El reproductor está disponible en las 24 lecciones. En el conversor se muestra con entradas de hasta 32 caracteres y resultados de hasta 64 para evitar secuencias demasiado largas. Los pasos en tabla siguen disponibles para las demás entradas válidas. Las pistas de Bit usan reglas locales para reconocer diferencias de suma, mayúsculas, orden de restos y grupos de bits.
+El reproductor está disponible en las 44 lecciones. En el conversor se muestra con entradas de hasta 32 caracteres y resultados de hasta 64 para evitar secuencias demasiado largas. Los pasos en tabla siguen disponibles para las demás entradas válidas. Las pistas de Bit usan reglas locales para reconocer diferencias de suma, mayúsculas, orden de restos y grupos de bits.
 
 ## Repaso por concepto en 1.3
 
@@ -48,7 +48,7 @@ El indicador de concepto afianzado exige cinco intentos, al menos el 80 % de aci
 
 ## Prácticas de la versión 1.4
 
-Las nueve destrezas nuevas comprenden los ocho objetivos de los dos mundos y el cableado de Circuit Master. En total se registran 31 conceptos.
+Las nueve destrezas nuevas comprenden los ocho objetivos de los dos mundos y el cableado de Circuit Master. En la versión 1.4 se registraban 31 conceptos.
 
 1. En Circuitos compara AND y XOR para A = B = 1. Invierte X en la segunda puerta. Busca en la tabla las filas que cambian al alterar C.
 2. En Suma observa 7 + 1 con cuatro bits. El registro contiene 1000, que representa 8 sin signo o −8 con signo. Compara el desbordamiento con el caso 15 + 1 sin signo. Repite con ocho bits.
@@ -62,3 +62,13 @@ El objetivo visible en Inicio se conserva al abrir la lección. El alumno cuenta
 Los desafíos usan direcciones que se han trabajado. Master Quest recupera un mensaje binario antes de resolver el puente entre bases. Los juegos mixtos permiten explorar contenidos posteriores y no abren etapas. Los resultados separan práctica y dominio. Antes de avanzar se identifica el error prioritario y se ofrece una ronda de recuperación.
 
 El análisis corresponde a recorridos simulados. Para el piloto conviene observar cuándo se confunde longitud con valor, cuántos intentos requiere la primera agrupación y qué alumno conserva el método en un ejemplo nuevo una semana después.
+
+## Ruta de 1.6
+
+Un perfil nuevo puede comenzar por cuatro preguntas sobre longitud, bits encendidos, peso y construcción. Los errores entran en el repaso. El diagnóstico no concede etapas. Bit combina la precisión reciente y las fechas de repaso. Ante errores pendientes propone tres ejercicios centrados en el concepto y, si el alumno mantiene al menos un 90 % en ocho o más intentos recientes sin temas pendientes, recomienda avanzar.
+
+El árbol organiza 45 destrezas en cinco estados. Se comienza sin explorar. Un error pendiente o menos del 60 % en al menos tres respuestas recientes pide refuerzo. El resto está en aprendizaje hasta alcanzar la consolidación, con cinco intentos, 80 % y repaso a siete días. El dominio avanzado exige ocho intentos, 90 % e intervalo de catorce días. El rango refleja experiencia acumulada.
+
+1. En CPU Core, predice qué queda en ACC tras dos escrituras. Sigue PC e IR al buscar una instrucción. Distingue búsqueda, decodificación y ejecución.
+2. En Data Highway, diferencia la dirección de la celda de su valor. Carga el primer ejemplo de CPU 3D y detente después de STORE 2. Comprueba el 8 en RAM y en ACC.
+3. En Assembly Quest, sigue la cuenta atrás desde 3. Predice en qué vuelta se tomará JZ. Después prueba el ejemplo de desbordamiento y explica el resultado de sumar 1 a 255.

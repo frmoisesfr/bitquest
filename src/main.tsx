@@ -28,7 +28,9 @@ import { priority } from './core/review'
 import './laboratory.css'
 import './update.css'
 import './learning.css'
+import './architecture.css'
 import { connect, logout, writer, type Account, type Sync } from './classroom/cloud'
+import { StudentTasks } from './classroom/Groups'
 import { Classroom, Teacher } from './classroom/Classroom'
 import { ranks, rankIndex } from './core/progress'
 import { Wardrobe } from './ui/Quests'
@@ -51,6 +53,7 @@ function load() {
     return initial()
   }
 }
+const primary = ['home', 'academy', 'games', 'lab', 'profile'] as const
 const icons = {
   classroom: GraduationCap,
   home: House,
@@ -65,7 +68,7 @@ const icons = {
 }
 function route(completed: number) {
   const [raw, num] = location.hash.slice(1).split('/')
-  if (raw === 'world' && /^[0-7]$/.test(num) && Number(num) * 5 <= completed)
+  if (raw === 'world' && /^(?:[0-9]|10)$/.test(num) && Number(num) * 5 <= completed)
     return { page: 'world' as Page, world: Number(num) }
   return { page: (Object.hasOwn(icons, raw) || raw === 'welcome' ? raw : 'home') as Page, world: 0 }
 }
@@ -232,7 +235,12 @@ function App({ account }: { account: Account | null }) {
   const name = p.name || t('explorador', 'explorer')
   const content = {
     classroom: <Classroom account={account} sync={sync} />,
-    home: <Dashboard />,
+    home: (
+      <>
+        {account && <StudentTasks alias={account.alias} sync={sync} compact />}
+        <Dashboard />
+      </>
+    ),
     academy: <Worlds />,
     review: <Review />,
     games: <Games all />,
@@ -295,11 +303,8 @@ function App({ account }: { account: Account | null }) {
               <X />
             </button>
           </div>
-          <nav>
-            {(
-              ['home', 'academy', 'review', 'games', 'lab', 'bit', 'achievements', 'profile'] as const
-            ).map(nav)}
-          </nav>
+          <nav>{primary.map(nav)}</nav>
+          <div className="moreTools">{(['review', 'bit', 'achievements'] as const).map(nav)}</div>
           <div className="sideFoot">
             <button className="card rank" onClick={() => go('profile')}>
               <span className="flex items-center gap-3">
@@ -454,6 +459,23 @@ function App({ account }: { account: Account | null }) {
             </motion.div>
           </div>
         </main>
+        {!drawer && (
+          <nav aria-label={t('Principal', 'Main')} className="bottomNav">
+            {primary.map((key, i) => {
+              const Icon = icons[key]
+              return (
+                <button
+                  key={key}
+                  aria-current={active === key ? 'page' : undefined}
+                  onClick={() => go(key)}
+                >
+                  <Icon size={20} />
+                  {[titles.home, titles.academy, titles.games, 'Lab', t('Progreso', 'Progress')][i]}
+                </button>
+              )
+            })}
+          </nav>
+        )}
       </Context.Provider>
     </MotionConfig>
   )

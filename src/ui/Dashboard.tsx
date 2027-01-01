@@ -1,3 +1,4 @@
+import { Coach } from './Coach'
 import { ProgressLine } from './Learning'
 import { objective } from '../core/academy'
 import { goals } from '../core/journey'
@@ -26,7 +27,7 @@ import { Meter, runFor, useApp } from './context'
 
 function Hero() {
   const { t, l, p, start, go } = useApp()
-  const id = Math.min(p.completed, 39),
+  const id = Math.min(p.completed, 54),
     w = Math.floor(id / 5),
     done = p.completed - 5 * w
   return (
@@ -72,6 +73,11 @@ export function Games({ all = false }: { all?: boolean }) {
     t('Abre cerraduras ASCII', 'Unlock ASCII messages'),
     t('Conecta las puertas', 'Connect the gates'),
     t('Repara conversiones', 'Fix faulty conversions'),
+    t('Sigue el reloj de la CPU', 'Follow the CPU clock'),
+    t('Dirige las señales', 'Route signals'),
+    t('Rescata una celda', 'Rescue a cell'),
+    t('Ordena instrucciones', 'Order instructions'),
+    t('Monta tu equipo', 'Build your PC'),
   ]
   return (
     <>
@@ -81,9 +87,12 @@ export function Games({ all = false }: { all?: boolean }) {
           <button
             key={g}
             className={'card game game' + i}
-            onClick={() => start({ mode: 'game', game: i, world: 0, unit: 0 })}
+            onClick={() => start({ mode: 'game', game: i < 10 ? i : i + 2, world: 0, unit: 0 })}
           >
-            <img src={i === 4 ? './world-5.webp' : './game-' + i + '.webp'} alt="" />
+            <img
+              src={i === 4 ? './world-5.webp' : './game-' + i + (i >= 10 ? '.svg' : '.webp')}
+              alt=""
+            />
             <span>
               <strong>{g}</strong>
               <small>{descriptions[i]}</small>
@@ -149,6 +158,7 @@ export function Dashboard() {
       <Hero />
       <ProgressLine />
       <SavedRounds />
+      <Coach />
       <div className="middle">
         <section className="flex flex-col">
           <div className="sectionTitle">
@@ -198,7 +208,7 @@ export function Worlds({ compact = false }: { compact?: boolean }) {
             onClick={() => go('world', i)}
           >
             <span className="orb">
-              <img src={'./world-' + i + '.webp'} alt="" />
+              <img src={'./world-' + i + (i >= 8 ? '.svg' : '.webp')} alt="" />
               {(locked || done === 5) && (
                 <span>{locked ? <LockKeyhole size={15} /> : <Check size={16} />}</span>
               )}
@@ -215,7 +225,7 @@ export function World() {
   return (
     <div className="narrow">
       <div className="card pad flex items-center gap-5">
-        <img src={'./world-' + w + '.webp'} width="78" alt="" />
+        <img src={'./world-' + w + (w >= 8 ? '.svg' : '.webp')} width="78" alt="" />
         <div>
           <span className="eyebrow">
             {t('Mundo', 'World')} {w + 1}
@@ -234,7 +244,7 @@ export function World() {
           >
             <span className="tint">
               {i === 4 ? (
-                <img src={'./boss-' + w + '.webp'} alt="" />
+                <img src={'./boss-' + w + (w >= 8 ? '.svg' : '.webp')} alt="" />
               ) : id < p.completed ? (
                 <Check />
               ) : (
