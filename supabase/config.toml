@@ -1,3 +1,5 @@
 project_id = "bitquest"
 [functions.register]
 verify_jwt = true
+[functions.recover]
+verify_jwt = true
