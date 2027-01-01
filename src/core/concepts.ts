@@ -1,3 +1,4 @@
+import { coding, isCoding, curriculum, type Coding } from './coding'
 import { hardware, isHardware, course, type Hardware } from './machine'
 import { nameOf, trans, type Format, type Lang } from './engine'
 
@@ -29,16 +30,17 @@ export const logic = ['boolean', 'gates', 'table', 'circuit', 'wire'] as const
 export const memory = ['bytes', 'units', 'address', 'signed'] as const
 export const advanced = [...logic, ...memory] as const
 export type Advanced = (typeof advanced)[number]
-export type Concept = Foundation | Direction | Advanced | Hardware
+export type Concept = Foundation | Direction | Advanced | Hardware | Coding
 export const isAdvanced = (c: Concept): c is Advanced => advanced.some((id) => id === c)
 const conversions = Object.keys(directions) as Direction[]
-export const concepts: Concept[] = [...foundations, ...conversions, ...advanced, ...hardware]
+export const concepts: Concept[] = [...foundations, ...conversions, ...advanced, ...hardware, ...coding]
 export function direction(a: Format, b: Format): Direction {
   const id = conversions.find((k) => directions[k][0] === a && directions[k][1] === b)
   if (!id) throw Error('Unsupported conversion')
   return id
 }
 export function conceptName(c: Concept, l: Lang) {
+  if (isCoding(c)) return curriculum(l)[coding.indexOf(c)][0]
   if (isHardware(c)) return course(l)[hardware.indexOf(c)][0]
   if (isDirection(c)) {
     const [a, b] = directions[c]
@@ -63,6 +65,7 @@ export function conceptName(c: Concept, l: Lang) {
 }
 export const isDirection = (id: Concept): id is Direction => Object.hasOwn(directions, id)
 export function groupOf(c: Concept) {
+  if (isCoding(c)) return 11 + Math.floor(coding.indexOf(c) / 4)
   if (isHardware(c)) return Math.min(10, 8 + Math.floor(hardware.indexOf(c) / 4))
   if (isAdvanced(c)) return logic.some((v) => v === c) ? 6 : 7
   if (!isDirection(c)) return 0
@@ -73,7 +76,7 @@ export function groupOf(c: Concept) {
   return a === 16 || b === 16 ? 3 : 1
 }
 export const inGroup = (world: number) => concepts.filter((c) => groupOf(c) === world)
-export type ReviewKind = 'diagnostic' | 'scheduled' | 'extra' | 'focus' | 'mistakes'
+export type ReviewKind = 'week' | 'month' | 'diagnostic' | 'scheduled' | 'extra' | 'focus' | 'mistakes'
 export type Prompt = {
   topic: Concept
   value: string

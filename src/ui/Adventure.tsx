@@ -1,3 +1,4 @@
+import { Robot } from './Robot'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import {
   Check,
@@ -48,7 +49,7 @@ export function Bit({ pose = 'idle' }: { pose?: Pose }) {
           {stage > 1 && (
             <path d="M30 70L14 64L26 84L40 72 M70 70L86 64L74 84L60 72" fill="currentColor" />
           )}
-          {stage === 3 && <path d="M50 4L57 13L50 22L43 13Z" fill="#ffec7c" />}
+          {stage >= 3 && <path d="M50 4L57 13L50 22L43 13Z" fill="#ffec7c" />}
         </svg>
       )}
       <i className="bitTrail" />
@@ -68,7 +69,7 @@ export function HomeBit() {
     window.addEventListener('keydown', dismiss)
     return () => window.removeEventListener('keydown', dismiss)
   }, [tip])
-  const w = Math.min(trophies(p.completed), 10)
+  const w = Math.min(trophies(p.completed), 14)
   const missed = priority(p.journal).mistakes[0]
   const tips = [
     t('¡Hola! Soy Bit. Pulsa otra vez para ver una pista.', 'Hi, I’m Bit. Tap again for a hint.'),
@@ -96,7 +97,9 @@ export function HomeBit() {
       aria-expanded={tip > 0}
       onClick={() => update((tip + 1) % 4)}
     >
-      <Bit pose={tip === 1 ? 'cheer' : tip ? 'think' : 'idle'} />
+      <Robot pose={{ x: 0, y: 0, taken: [], dir: 0, win: tip === 1 }}>
+        <Bit pose={tip === 1 ? 'cheer' : tip ? 'think' : 'idle'} />
+      </Robot>
       {tip > 0 && (
         <b aria-hidden className={'reaction react' + tip}>
           {['', '♥', '!', '⚡'][tip]}
@@ -123,7 +126,7 @@ export function Relics() {
           <Sparkles />
           {t('Auras de Bit', 'Bit’s auras')}
         </h2>
-        <strong>{count} / 11</strong>
+        <strong>{count} / 15</strong>
       </div>
       <p>
         {t(
@@ -167,36 +170,39 @@ export function Relics() {
   )
 }
 
-const curves = [
-  'M125 135 Q245 40 375 100',
-  'M375 100 Q500 10 625 135',
-  'M625 135 Q765 35 875 100',
-  'M875 100 C1010 140 990 340 875 350',
-  'M875 350 Q750 280 625 380',
-  'M625 380 Q500 270 375 350',
-  'M375 350 Q230 280 125 380',
-  'M125 380 Q0 500 125 615',
-  'M125 615 Q250 545 375 615',
-  'M375 615 Q500 545 625 615',
-]
-const mobileCurves = [
-  'M250 100 Q500 10 750 100',
-  'M750 100 C1042 110 1042 310 750 320',
-  'M750 320 Q500 245 250 320',
-  'M250 320 C-42 330 -42 530 250 540',
-  'M250 540 Q500 450 750 540',
-  'M750 540 C1042 550 1042 750 750 760',
-  'M750 760 Q500 670 250 760',
-  'M250 760 C-42 770 -42 970 250 980',
-  'M250 980 Q500 890 750 980',
-  'M750 980 C1042 990 1042 1190 750 1200',
-]
+function node(i: number, columns: number) {
+  const row = Math.floor(i / columns),
+    column = row % 2 ? columns - 1 - (i % columns) : i % columns
+  return [((column + 0.5) * 1000) / columns, (row + 0.48) * 220]
+}
+function paths(cols: number) {
+  return worlds.slice(1).map((_, i) => {
+    const [x, y] = node(i, cols),
+      [a, b] = node(i + 1, cols)
+    return (
+      'M' +
+      x +
+      ' ' +
+      y +
+      ' Q' +
+      (x === a ? x + (x < 500 ? -175 : 175) : (x + a) / 2) +
+      ' ' +
+      (y === b ? y - 65 : (y + b) / 2) +
+      ' ' +
+      a +
+      ' ' +
+      b
+    )
+  })
+}
+const curves = paths(4),
+  mobileCurves = paths(2)
 function Trails({ mobile = false }: { mobile?: boolean }) {
   const { p } = useApp()
   return (
     <svg
       className={mobile ? 'trails vertical' : 'trails horizontal'}
-      viewBox={mobile ? '0 0 1000 1350' : '0 0 1000 760'}
+      viewBox={mobile ? '0 0 1000 1760' : '0 0 1000 880'}
       preserveAspectRatio="none"
       aria-hidden="true"
     >
@@ -213,7 +219,7 @@ function Trails({ mobile = false }: { mobile?: boolean }) {
 }
 export function Galaxy() {
   const { p, t, go, start, l } = useApp()
-  const current = Math.min(10, trophies(p.completed))
+  const current = Math.min(14, trophies(p.completed))
   const [index, select] = useState(current)
   const info = useRef<HTMLDivElement>(null)
   function inspect(i: number) {
@@ -230,7 +236,7 @@ export function Galaxy() {
           {t('Mapa estelar', 'Star map')}
         </h2>
         <button className="link" onClick={() => go('achievements')}>
-          <Sparkles size={16} /> {trophies(p.completed)}/11 auras
+          <Sparkles size={16} /> {trophies(p.completed)}/15 auras
           <ChevronRight />
         </button>
       </div>

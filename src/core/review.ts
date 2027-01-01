@@ -17,6 +17,7 @@ export type Skill = {
   recent: boolean[]
   stage: number
   due: string
+  first?: string
   last: string
   miss?: Prompt
 }
@@ -81,6 +82,7 @@ export function recordSkill(
     attempts: (old?.attempts ?? 0) + 1,
     correct: (old?.correct ?? 0) + Number(correct),
     recent: [...(old?.recent ?? []).slice(-9), correct],
+    first: old?.first ?? old?.last ?? date,
     last: date,
     stage: old?.stage ?? 0,
     due: old?.due ?? date,
@@ -137,7 +139,7 @@ export function recommend(journal: Journal, today = day(), completed = 0): Revie
   const { ordered, due } = priority(journal, today)
   if (!ordered.length) {
     // No invented performance for users of versions before 1.3.
-    const cleared = Math.min(11, Math.floor(completed / 5))
+    const cleared = Math.min(15, Math.floor(completed / 5))
     if (!cleared) return { kind: 'diagnostic', topics: [...foundations] }
     const topics = Array.from({ length: cleared }, (_, w) => inGroup(w)[0])
     for (const id of concepts)
@@ -161,6 +163,8 @@ export function reviewName(kind: ReviewKind, l: Lang) {
   return {
     diagnostic: t('Diagnóstico inicial', 'Initial check'),
     scheduled: t('Repaso de hoy', 'Today’s review'),
+    week: t('Retención a 7 días', '7-day check'),
+    month: t('Retención a 30 días', '30-day check'),
     focus: t('Práctica por concepto', 'Focused practice'),
     extra: t('Práctica extra', 'Extra practice'),
     mistakes: t('Repaso de errores', 'Mistake review'),

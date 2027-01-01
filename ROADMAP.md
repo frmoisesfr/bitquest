@@ -49,8 +49,11 @@ Se añadieron tres mundos, cinco juegos, una CPU 3D programable, seguimiento por
 
 Medir el uso de tareas y varias clases por docente. Valorar conciliación sin conexión y Moodle. El [plan de arquitectura](docs/ARCHITECTURE.md) delimita estas funciones. La edición gratuita mantendrá el acceso a todo el contenido individual. No hay un calendario de pagos.
 
+## Versión 1.7 · Programación visual y evaluación
+
+BitBot, pseudocódigo bilingüe, cuatro mundos, cinco juegos, tutor con tres pistas, pruebas de retención, certificados de práctica y exámenes autocorregidos. La proyección permite explicar un concepto sin mostrar el listado de clase.
+
 ## Líneas propuestas
 
-- **1.7**. Algoritmos, pseudocódigo y programación visual.
 - **1.8**. Evaluación de proyectos de programación.
 - **2.0**. Evaluar la integración con centros.

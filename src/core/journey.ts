@@ -11,6 +11,9 @@ export const items = [
   { kind: 'hat', cost: 25, es: 'Sombrero espacial', en: 'Space hat' },
   { kind: 'trail', cost: 12, es: 'Órbita', en: 'Orbit' },
   { kind: 'trail', cost: 24, es: 'Lluvia de estrellas', en: 'Stardust' },
+  { kind: 'skin', cost: 21, es: 'Rubí', en: 'Ruby' },
+  { kind: 'skin', cost: 26, es: 'Grafito', en: 'Graphite' },
+  { kind: 'hat', cost: 36, es: 'Orejas de zorro', en: 'Fox ears' },
 ] as const
 export type Journey = {
   owned: number[]
@@ -36,7 +39,7 @@ export function freshJourney(): Journey {
     survival: 0,
   }
 }
-export const phases = [0, 200, 600, 1200]
+export const phases = [0, 200, 600, 1200, 2500, 5000]
 export const evolution = (xp: number) => phases.filter((n) => xp >= n).length - 1
 export const coins = (p: Progress) =>
   p.correct + p.journey.bonus - p.journey.owned.reduce((sum, id) => sum + items[id].cost, 0)
@@ -76,17 +79,23 @@ export function goals(p: Progress, date = day()) {
     { title: t('Consigue XP', 'Earn XP'), value: p.today.xp, max: 50 + tier * 20 + (seed % 3) * 10 },
   ]
   const weekNo = Math.floor(Date.parse(week + 'T00:00:00Z') / 604800000) + 30000
+  const prior = p.history.filter((d) => d.date >= shift(week, -7) && d.date < week)
+  const weekTier = prior.length >= 5 ? 2 : prior.length >= 3 ? 1 : 0
   const weekly = [
-    { title: t('Practica en días distintos', 'Practice on different days'), value: log.length, max: 3 },
+    {
+      title: t('Practica en días distintos', 'Practice on different days'),
+      value: log.length,
+      max: 3 + weekTier,
+    },
     {
       title: t('Aciertos de la semana', 'Correct answers this week'),
       value: log.reduce((sum, d) => sum + d.correct, 0),
-      max: 25,
+      max: 25 + weekTier * 5,
     },
     {
       title: t('Ejercicios de repaso esta semana', 'Review exercises this week'),
       value: log.reduce((sum, d) => sum + d.reviews, 0),
-      max: 15,
+      max: 15 + weekTier * 3,
     },
   ][weekNo % 3]
   return { daily, weekly, week, reviewWeek: weekNo % 3 === 2 }
@@ -169,7 +178,7 @@ export function moreBadges(p: Progress, l: Lang) {
     {
       title: t('Bit estelar', 'Stellar Bit'),
       desc: t('Alcanza la cuarta evolución', 'Reach the fourth evolution'),
-      earned: evolution(p.xp) === 3,
+      earned: evolution(p.xp) >= 3,
     },
     {
       title: t('Arcade total', 'Arcade ace'),

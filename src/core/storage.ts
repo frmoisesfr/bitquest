@@ -35,7 +35,7 @@ function validatePrompt(p: Prompt) {
       value.length <= 44 &&
       count(level, 3),
   )
-  if (boss !== undefined) check(count(boss, 10) && bossTopics[boss] === topic)
+  if (boss !== undefined) check(count(boss, 14) && bossTopics[boss] === topic)
   if (topic === 'build')
     check(
       bits !== undefined &&
@@ -69,9 +69,9 @@ function validateRun(r: Run, completed: number) {
     check(r.stamp && date(r.stamp))
   }
   fields(r, mode === 'review' ? [...keys, 'kind', 'topics'] : keys)
-  check(count(world, 10) && !isTimed(r) && !rain(r))
+  check(count(world, 14) && !isTimed(r) && !rain(r))
   if (mode === 'game') {
-    check(count(game, 16) && world === 0 && unit === 0)
+    check(count(game, 21) && world === 0 && unit === 0)
     return
   }
   check(game === -1)
@@ -86,11 +86,13 @@ function validateRun(r: Run, completed: number) {
     check(
       kind === 'focus'
         ? topics.length === 3 && new Set(topics).size === 1
-        : kind === 'diagnostic'
-          ? topics.length >= 4 && topics.length <= 11
-          : kind === 'mistakes'
-            ? topics.length >= 3 && topics.length <= 6
-            : (kind === 'scheduled' || kind === 'extra') && topics.length === 5,
+        : kind === 'week' || kind === 'month'
+          ? topics.length >= 1 && topics.length <= 5
+          : kind === 'diagnostic'
+            ? topics.length >= 4 && topics.length <= 15
+            : kind === 'mistakes'
+              ? topics.length >= 3 && topics.length <= 6
+              : (kind === 'scheduled' || kind === 'extra') && topics.length === 5,
     )
     return
   }
@@ -138,14 +140,39 @@ export function validate(p: Progress) {
   check(
     [p.xp, p.streak, p.bestStreak, p.attempts, p.perfect].every((n) => count(n)) &&
       count(p.correct, p.attempts) &&
-      count(p.completed, 55),
+      count(p.completed, 75),
   )
   check(p.aura === -1 || (count(p.aura) && p.aura < Math.floor(p.completed / 5)))
   check(p.last === '' || date(p.last))
   fields(p.today, ['xp', 'correct', 'lessons'])
   check([p.today.xp, p.today.correct, p.today.lessons].every((n) => count(n)))
   for (const a of [p.records, p.plays])
-    check(Array.isArray(a) && a.length === 15 && a.every((n) => count(n)))
+    check(Array.isArray(a) && a.length === 20 && a.every((n) => count(n)))
+  check(Array.isArray(p.stars) && p.stars.length === 30 && p.stars.every((s) => count(s, 3)))
+  check(
+    Array.isArray(p.calendar) &&
+      p.calendar.length <= 366 &&
+      p.calendar.every((d, i) => date(d) && (!i || d > p.calendar[i - 1])),
+  )
+  check(
+    Array.isArray(p.events) &&
+      p.events.length <= 100 &&
+      p.events.every(
+        (e) =>
+          typeof e === 'string' &&
+          /^\d{4}-\d{2}-\d{2} [a-z-]+ [01]$/.test(e) &&
+          date(e.slice(0, 10)) &&
+          concepts.some((c) => c === e.split(' ')[1]),
+      ),
+  )
+  check(
+    Array.isArray(p.retention) &&
+      p.retention.length <= 122 &&
+      p.retention.every(
+        (item) =>
+          typeof item === 'string' && concepts.some((c) => item === c + '-7' || item === c + '-30'),
+      ),
+  )
   const j = p.journey
   fields(j, [
     'owned',
@@ -178,7 +205,8 @@ export function validate(p: Progress) {
   for (const topic of concepts) {
     const skill = p.journal[topic]
     if (skill === undefined) continue
-    fields(skill, ['attempts', 'correct', 'stage', 'last', 'due', 'recent', 'miss'])
+    fields(skill, ['attempts', 'correct', 'stage', 'first', 'last', 'due', 'recent', 'miss'])
+    check(skill.first === undefined || date(skill.first))
     check(count(skill.attempts) && skill.attempts > 0 && count(skill.correct, skill.attempts))
     check(flags(skill.recent) && skill.recent.length === Math.min(skill.attempts, 10))
     check(count(skill.stage, intervals.length - 1) && date(skill.last) && date(skill.due))
@@ -207,19 +235,19 @@ export function validate(p: Progress) {
   return p
 }
 export function backup(p: Progress) {
-  return JSON.stringify({ format: 'BitQuest', version: 3, date: day(), profile: validate(p) }, null, 2)
+  return JSON.stringify({ format: 'BitQuest', version: 4, date: day(), profile: validate(p) }, null, 2)
 }
 export function readBackup(raw: string): { date: string; profile: Progress } {
   check(raw.length <= maxBytes)
   const data = JSON.parse(raw)
   fields(data, ['format', 'version', 'date', 'profile'])
-  check(data.format === 'BitQuest' && [1, 2, 3].includes(data.version) && date(data.date))
+  check(data.format === 'BitQuest' && [1, 2, 3, 4].includes(data.version) && date(data.date))
   return {
     date: data.date,
     profile: validate(
       data.version === 1
         ? legacy(data.profile)
-        : data.version === 2
+        : data.version <= 3
           ? migrate(data.profile)
           : data.profile,
     ),
@@ -235,7 +263,7 @@ function legacy(p: Progress) {
       p.saved &&
       p.today &&
       p.recent &&
-      count(p.completed, 55),
+      count(p.completed, 75),
   )
   return migrate(p)
 }
@@ -244,7 +272,7 @@ export const localStore: ProgressStore = {
     const raw = localStorage.getItem(storageKey)
     if (raw === null) return initial()
     const p = JSON.parse(raw)
-    check(p?.recent && p.records && p.plays && p.today && count(p.completed, 55))
+    check(p?.recent && p.records && p.plays && p.today && count(p.completed, 75))
     return refresh(validate(migrate(p)))
   },
   save(p) {

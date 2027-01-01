@@ -1,3 +1,4 @@
+import { Robot } from './Robot'
 import { useState } from 'react'
 import {
   CalendarDays,
@@ -163,14 +164,28 @@ export function Wardrobe() {
     t('Bit alado', 'Winged Bit'),
     t('Bit orbital', 'Orbital Bit'),
     t('Bit estelar', 'Stellar Bit'),
+    t('Bit cuántico', 'Quantum Bit'),
+    t('Bit cósmico', 'Cosmic Bit'),
   ]
-  const icons = [Palette, Palette, Palette, Glasses, Crown, WandSparkles, Orbit, Star]
+  const icons = [
+    Palette,
+    Palette,
+    Palette,
+    Glasses,
+    Crown,
+    WandSparkles,
+    Orbit,
+    Star,
+    Palette,
+    Palette,
+    Crown,
+  ]
   return (
     <div className="closet">
       <section className="bitShow">
         <div className="headingRow">
           <span className="tag">
-            {t('Evolución', 'Evolution')} {stage + 1}/4
+            {t('Evolución', 'Evolution')} {stage + 1}/{phases.length}
           </span>
           <strong className="coin">
             <Coins size={18} />
@@ -178,7 +193,9 @@ export function Wardrobe() {
           </strong>
         </div>
         <div className="showcase">
-          <Bit pose="idle" />
+          <Robot>
+            <Bit pose="idle" />
+          </Robot>
         </div>
         <h2>{names[stage]}</h2>
         <div className="phaseBar">
@@ -190,7 +207,7 @@ export function Wardrobe() {
           ))}
         </div>
         <p>
-          {stage === 3
+          {stage === phases.length - 1
             ? t('¡Evolución completa!', 'Fully evolved!')
             : phases[stage + 1] - p.xp + ' XP · ' + names[stage + 1]}
         </p>

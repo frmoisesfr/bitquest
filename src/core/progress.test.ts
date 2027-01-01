@@ -50,7 +50,7 @@ describe('banco de ejercicios', () => {
         for (const random of [0, 0.5, 0.9999]) {
           const q = generate(r, i, i % 4, l, () => random)
           expect(matches(q, q.answer, l)).toBe(true)
-          if (q.choices) expect(q.choices).toContain(q.answer)
+          if (q.choices) for (const a of q.answer.split(' → ')) expect(q.choices).toContain(a)
           if (q.bits) expect(q.answer.length).toBeLessThanOrEqual(q.bits)
           expect(q.steps.length).toBeGreaterThan(0)
           expect(q.hint).toBeTruthy()
@@ -65,7 +65,9 @@ describe('banco de ejercicios', () => {
       }),
     )
     games.forEach((name, game) =>
-      it(l + ' · juego ' + name, () => check({ ...exam, mode: 'game', game })),
+      it(l + ' · juego ' + name, () =>
+        check({ ...exam, mode: 'game', game: game < 10 ? game : game + 2 }),
+      ),
     )
   }
 })

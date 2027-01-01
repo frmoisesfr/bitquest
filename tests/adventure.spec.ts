@@ -205,7 +205,7 @@ test('Mi Bit · adquiere, equipa y recupera un accesorio y el historial de activ
   await page.locator('.obj3').click()
   await expect(page.locator('.showcase .gear3')).toHaveCount(0)
   await click(page, 'Logros')
-  await expect(page.locator('.badge')).toHaveCount(45)
+  await expect(page.locator('.badge')).toHaveCount(65)
   await click(page, 'Mi progreso')
   await expect(page.locator('.heat button')).toHaveCount(35)
   await expect(page.locator('.heat button').last()).toHaveAttribute('data-heat', '2')
@@ -227,7 +227,7 @@ test('herramientas nuevas sin red, en inglés y en pantalla pequeña', async ({ 
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
   }
   await page.goto('/#games')
-  await expect(page.locator('.game')).toHaveCount(15)
+  await expect(page.locator('.game')).toHaveCount(20)
   await page.locator('.game img').evaluateAll(async (images) => {
     await Promise.all(images.map((img) => (img as HTMLImageElement).decode()))
   })

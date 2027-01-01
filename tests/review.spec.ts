@@ -200,7 +200,7 @@ test('idioma y tema al reanudar, todos los conceptos a 320 px', async ({ page })
     count += await page.locator('.skillLine').count()
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
   }
-  expect(count).toBe(45)
+  expect(count).toBe(61)
   await page.locator('.chooseGroup button').nth(5).click()
   await page.locator('.skillLine').last().locator('button').click()
   await expect(page.locator('.studyLabel')).toContainText('Hexadecimal → Octal')
@@ -220,7 +220,7 @@ test('una partida cronometrada nunca queda en pausa', async ({ page }) => {
   await page.reload()
   await expect(page.locator('.hero')).toBeVisible()
   await expect(page.locator('.pausedRounds')).toHaveCount(0)
-  expect(await profile(page)).toMatchObject({ attempts: 1, saved: [], plays: Array(15).fill(0) })
+  expect(await profile(page)).toMatchObject({ attempts: 1, saved: [], plays: Array(20).fill(0) })
 })
 
 test('la versión 1.2 conserva las auras sin inventar historial por concepto', async ({ page }) => {

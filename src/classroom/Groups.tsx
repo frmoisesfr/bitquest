@@ -6,6 +6,8 @@ import { useApp } from '../ui/context'
 import { roster, logout, rpc, type Account } from './cloud'
 import { alerts, average, download, percent, score, statusOf, workspace, type Group } from './analytics'
 import type { Report } from './report'
+import { Assess } from './Assess'
+import { Projector } from './Projector'
 import { Charts } from './Charts'
 export function StudentTasks({
   alias,
@@ -43,9 +45,15 @@ export function StudentTasks({
         {t('No se pudieron leer las tareas. Reintentar', 'Could not load tasks. Retry')}
       </button>
     )
-  if (!group) return null
+  if (!group)
+    return compact ? null : (
+      <p>
+        {t('Sin grupo asignado. Contacta con tu profesor.', 'No group assigned. Contact your teacher.')}
+      </p>
+    )
+  const exams = <Assess group={group} key={group.id} alias={alias} compact={compact} l={l} />
   const tasks = compact ? group.tasks.filter((a) => score(a, alias) < 3).slice(0, 1) : group.tasks
-  if (compact && !tasks.length) return null
+  if (compact && !tasks.length) return exams
   return (
     <section className="card pad stack assignments">
       <div className="classTools">
@@ -58,7 +66,10 @@ export function StudentTasks({
           </button>
         )}
       </div>
-      {!tasks.length && <p>{t('No hay tareas activas.', 'No active assignments.')}</p>}
+      {exams}
+      {!tasks.length && (
+        <p>{t('No hay tareas de práctica activas.', 'No active practice assignments.')}</p>
+      )}
       {tasks.map((a) => (
         <div key={a.id} className="classTools">
           <div>
@@ -147,7 +158,8 @@ function Analysis({ rows, l }: { rows: Report[]; l: Lang }) {
 }
 
 export function Teacher({ account }: { account: Account }) {
-  const [l, lang] = useState<Lang>('es')
+  const [l, lang] = useState<Lang>('es'),
+    [project, display] = useState(false)
   const t = trans(l)
   const [data, set] = useState<Awaited<ReturnType<typeof roster>>>(),
     [groups, list] = useState<Group[]>([]),
@@ -177,7 +189,10 @@ export function Teacher({ account }: { account: Account }) {
     warn(false)
     show('')
     try {
-      const result = await rpc('bq_manage', { action, gid, val, extra })
+      const result =
+        action === 'remove'
+          ? await rpc('bq_assess', { action, gid, args: { alias: val } })
+          : await rpc('bq_manage', { action, gid, val, extra })
       if (action === 'recover') {
         show(val + ' · ' + result)
         return
@@ -202,9 +217,20 @@ export function Teacher({ account }: { account: Account }) {
       return () => clearTimeout(timer)
     }
   }, [ticket])
+  if (project) return <Projector l={l} exit={() => display(false)} />
+  const inactive = data?.rows.filter((r) => !groups.some((g) => g.students.includes(r.alias))) ?? []
   return (
     <div className="teacher classroom">
       <div className="classTools">
+        <button
+          className="secondary"
+          onClick={() => {
+            display(true)
+            show('')
+          }}
+        >
+          {t('Modo proyector', 'Projector mode')}
+        </button>
         <h1>BitQuest · {t('Panel docente', 'Teacher dashboard')}</h1>
         <button className="link" onClick={() => lang(l === 'es' ? 'en' : 'es')}>
           {l === 'es' ? 'English' : 'Español'}
@@ -312,9 +338,40 @@ export function Teacher({ account }: { account: Account }) {
                   </button>
                 </div>
               )}
+              {inactive.map((r) => (
+                <div key={r.alias} className="classTools">
+                  {r.alias} · {t('Sin grupo', 'Unassigned')}
+                  <button
+                    className="secondary"
+                    disabled={busy}
+                    onClick={() => void manage('move', r.alias)}
+                  >
+                    {t('Reincorporar aquí', 'Enroll here')}
+                  </button>
+                </div>
+              ))}
               {group.students.map((alias) => (
                 <div className="classTools" key={alias}>
                   <b>{alias}</b>
+                  <button
+                    className="link"
+                    disabled={busy}
+                    onClick={() => {
+                      if (
+                        confirm(
+                          alias +
+                            ' · ' +
+                            t(
+                              '¿Dar de baja del grupo? Conserva la cuenta y los resultados.',
+                              'Unenroll? Account and results are kept.',
+                            ),
+                        )
+                      )
+                        void manage('remove', alias)
+                    }}
+                  >
+                    {t('Dar de baja', 'Unenroll')}
+                  </button>
                   {groups.length > 1 && (
                     <select
                       disabled={busy}
@@ -404,6 +461,31 @@ export function Teacher({ account }: { account: Account }) {
                 </details>
               ))}
             </details>
+            <Assess key={group.id} group={group} l={l} />
+            {groups.length > 1 && (
+              <details>
+                <summary>{t('Comparar grupos', 'Compare classes')}</summary>
+                {groups.map((g) => {
+                  const members = data?.rows.filter((r) => g.students.includes(r.alias)) ?? [],
+                    mean = average(members)
+                  return (
+                    <div key={g.id} className="compare">
+                      <b>
+                        {g.title} · {members.length}
+                      </b>
+                      <meter min={0} max={100} value={mean ?? 0} />
+                      <b>{mean === null ? '—' : mean + '%'}</b>
+                    </div>
+                  )
+                })}
+                <small>
+                  {t(
+                    'Precisión media de quienes han practicado',
+                    'Mean accuracy among active learners',
+                  )}
+                </small>
+              </details>
+            )}
             {!!rows.length && (
               <>
                 <Analysis rows={rows} l={l} />
@@ -421,7 +503,7 @@ export function Teacher({ account }: { account: Account }) {
                 </div>
               </>
             )}
-            <Charts rows={rows} l={l} />
+            <Charts rows={rows} l={l} group={group} />
           </div>
         )}
       </section>

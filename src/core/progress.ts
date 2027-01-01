@@ -1,3 +1,4 @@
+import { codeGames, stageBoss, coding, curriculum } from './coding'
 import { arcade, hardware, course } from './machine'
 import { freshJourney, moreBadges, type Journey } from './journey'
 import { trans, type Lang } from './engine'
@@ -7,6 +8,10 @@ import { runKey, rain, isTimed, type Checkpoint } from './round'
 import type { Prompt } from './concepts'
 export { day } from './review'
 export type Progress = {
+  stars: number[]
+  calendar: string[]
+  events: string[]
+  retention: string[]
   journey: Journey
   name: string
   lang: Lang
@@ -33,6 +38,10 @@ export type Progress = {
 export function initial(): Progress {
   return {
     lang: 'es',
+    stars: Array(30).fill(0),
+    calendar: [],
+    events: [],
+    retention: [],
     journey: freshJourney(),
     light: false,
     name: '',
@@ -47,8 +56,8 @@ export function initial(): Progress {
     bestStreak: 0,
     last: '',
     today: { xp: 0, correct: 0, lessons: 0 },
-    records: Array(15).fill(0),
-    plays: Array(15).fill(0),
+    records: Array(20).fill(0),
+    plays: Array(20).fill(0),
     recent: [],
     perfect: 0,
     journal: {},
@@ -95,6 +104,10 @@ export function attempt(
       ...p.journal,
       [prompt.topic]: recordSkill(p.journal[prompt.topic], prompt, correct, reviewing, stamp),
     }
+    next.calendar = Array.from(new Set([...p.calendar, stamp]))
+      .sort()
+      .slice(-366)
+    next.events = [...p.events, stamp + ' ' + prompt.topic + ' ' + Number(correct)].slice(-100)
     next.history = logDay(p.history, correct, reviewing, stamp)
   }
   next.recent = [...p.recent.slice(-9), correct]
@@ -118,6 +131,14 @@ export function finish(p: Progress, run: Run, score: number, total: number, now 
   // Opening yesterday's results alone should never add a day to the streak.
   const next = reward ? update(p, reward, now) : { ...refresh(p, now) }
   next.saved = leaveOut(p, run)
+  if (run.mode === 'review' && (run.kind === 'week' || run.kind === 'month'))
+    next.retention = Array.from(
+      new Set([
+        ...p.retention,
+        ...run.topics.map((c) => c + '-7'),
+        ...(run.kind === 'month' ? run.topics.map((c) => c + '-30') : []),
+      ]),
+    )
   if (mode === 'game' && game === 10) {
     if (run.stamp === day(now) && score >= 4 && p.journey.daily < day(now))
       next.journey = {
@@ -152,9 +173,14 @@ export function ranks(l: Lang) {
     t('Explorador', 'Explorer'),
     t('Especialista', 'Specialist'),
     t('Experto', 'Expert'),
+    t('Programador', 'Programmer'),
+    t('Arquitecto', 'Architect'),
+    t('Maestro', 'Master'),
+    t('Leyenda BitQuest', 'BitQuest legend'),
   ]
 }
-export const rankIndex = (xp: number) => Math.min(3, Math.floor(xp / 600))
+export const thresholds = [0, 600, 1200, 1800, 2500, 3500, 5000, 7500]
+export const rankIndex = (xp: number) => thresholds.filter((n) => xp >= n).length - 1
 export const level = (p: Progress) => Math.floor(p.xp / 200) + 1
 export const accuracy = (ok: number, n: number) => (n ? Math.round((ok * 100) / n) : 0)
 export function badges(p: Progress) {
@@ -206,6 +232,26 @@ export function badges(p: Progress) {
       earned: p.xp >= 1000,
     },
     ...moreBadges(p, p.lang),
+    ...stageBoss.map((title, i) => ({
+      title,
+      desc: t('Supera el mundo ', 'Clear world ') + (i + 12),
+      earned: p.completed >= (12 + i) * 5,
+    })),
+    ...codeGames.map((title, i) => ({
+      title,
+      desc: t('Consigue 4 aciertos en ', 'Score 4 in ') + title,
+      earned: p.records[15 + i] >= 4,
+    })),
+    ...[1, 5, 10, 20, 30].map((n) => ({
+      title: 'BitBot · ' + n,
+      desc: t('Supera el nivel ', 'Clear level ') + n,
+      earned: p.stars[n - 1] > 0,
+    })),
+    ...[0, 4, 8, 12, 14, 15].map((i) => ({
+      title: curriculum(p.lang)[i][0],
+      desc: t('Tres aciertos en ', 'Three correct in ') + curriculum(p.lang)[i][0],
+      earned: (p.journal[coding[i]]?.correct ?? 0) >= 3,
+    })),
     ...arcade.map((title, i) => ({
       title,
       desc: t('Consigue 4 aciertos en ', 'Score 4 in ') + title,
@@ -233,8 +279,9 @@ export function migrate(p: Partial<Progress>) {
   const aura = p.aura ?? -1
   const usable = Number.isInteger(aura) && aura >= 0 && aura < Math.floor((p.completed ?? 0) / 5)
   const next = { ...initial(), ...p, aura: usable ? aura : -1 }
+  if (!p.calendar && Array.isArray(p.history)) next.calendar = p.history.map((d) => d.date)
   for (const field of ['records', 'plays'] as const)
-    if (Array.isArray(next[field]) && [5, 10].includes(next[field].length))
-      next[field] = [...next[field], ...Array(15 - next[field].length).fill(0)]
+    if (Array.isArray(next[field]) && [5, 10, 15].includes(next[field].length))
+      next[field] = [...next[field], ...Array(20 - next[field].length).fill(0)]
   return next
 }

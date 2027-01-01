@@ -1,7 +1,7 @@
 {
   "name": "bitquest",
   "private": true,
-  "version": "1.6.0",
+  "version": "1.7.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -20,7 +20,8 @@
     "lucide-react": "^0.540.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
-    "three": "^0.188.0"
+    "three": "^0.188.0",
+    "three.quarks": "^0.18.0"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.4",

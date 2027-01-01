@@ -1,6 +1,6 @@
 import { ChevronRight, GraduationCap, Medal, Check } from 'lucide-react'
 import { useApp, Meter } from './context'
-import { ranks, rankIndex } from '../core/progress'
+import { ranks, rankIndex, thresholds } from '../core/progress'
 import { advice, report } from '../classroom/report'
 import { objective } from '../core/academy'
 export function ProgressLine() {
@@ -12,7 +12,7 @@ export function ProgressLine() {
         <span>
           <b>{ranks(l)[rankIndex(p.xp)]}</b>
           <small>
-            {p.completed}/55 {t('etapas', 'stages')} · {p.xp} XP
+            {p.completed}/75 {t('etapas', 'stages')} · {p.xp} XP
           </small>
         </span>
         <ChevronRight size={17} />
@@ -39,20 +39,24 @@ export function Passport() {
           <div key={rank} className={i <= current ? 'obtained' : ''}>
             <small>
               {i <= current ? <Check size={16} /> : null}
-              {i * 600} XP
+              {thresholds[i]} XP
             </small>
             <b>{rank}</b>
           </div>
         ))}
       </div>
       <p>
-        {current < 3
-          ? (current + 1) * 600 - p.xp + ' XP ' + t('para ser ', 'to reach ') + ranks(l)[current + 1]
+        {current < 7
+          ? thresholds[current + 1] -
+            p.xp +
+            ' XP ' +
+            t('para ser ', 'to reach ') +
+            ranks(l)[current + 1]
           : t('Rango máximo conseguido', 'Highest rank earned')}
       </p>
-      <Meter value={p.completed} max={55} />
+      <Meter value={p.completed} max={75} />
       <b>
-        {p.completed}/55 · {objective(l, p.completed)}
+        {p.completed}/75 · {objective(l, p.completed)}
       </b>
       {next !== objective(l, p.completed) && (
         <button className="link" onClick={() => go('review')}>

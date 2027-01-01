@@ -27,7 +27,7 @@ export default defineConfig({
           type: 'image/png',
         })),
       },
-      workbox: { globPatterns: ['**/*.{js,css,html,webp,woff2,svg,png}'] },
+      workbox: { globPatterns: ['**/*.{js,css,html,webp,woff2,svg,png,glb}'] },
     }),
   ],
   test: { include: ['src/**/*.test.ts'] },

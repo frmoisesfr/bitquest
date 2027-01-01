@@ -29,6 +29,7 @@ import './laboratory.css'
 import './update.css'
 import './learning.css'
 import './architecture.css'
+import './studio.css'
 import { connect, logout, writer, type Account, type Sync } from './classroom/cloud'
 import { StudentTasks } from './classroom/Groups'
 import { Classroom, Teacher } from './classroom/Classroom'
@@ -68,7 +69,7 @@ const icons = {
 }
 function route(completed: number) {
   const [raw, num] = location.hash.slice(1).split('/')
-  if (raw === 'world' && /^(?:[0-9]|10)$/.test(num) && Number(num) * 5 <= completed)
+  if (raw === 'world' && /^(?:[0-9]|1[0-4])$/.test(num) && Number(num) * 5 <= completed)
     return { page: 'world' as Page, world: Number(num) }
   return { page: (Object.hasOwn(icons, raw) || raw === 'welcome' ? raw : 'home') as Page, world: 0 }
 }

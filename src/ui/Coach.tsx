@@ -25,10 +25,18 @@ export function Coach() {
         '/' +
         s.recent.length +
         t(' aciertos. ', ' correct. ') +
-        (weak
-          ? t('Vamos a reforzarlo con tres ejercicios.', 'Let’s strengthen this with three exercises.')
-          : t('Es hora de repasarlo.', 'Time for a review.'))
-      : p.completed >= 55
+        (s.recent.length - n >= 2
+          ? t(
+              'Has fallado varias veces. Prueba las tres pistas y repite el ejercicio.',
+              'Several attempts missed. Try the three hints and practise again.',
+            )
+          : weak
+            ? t(
+                'Vamos a reforzarlo con tres ejercicios.',
+                'Let’s strengthen this with three exercises.',
+              )
+            : t('Es hora de repasarlo.', 'Time for a review.'))
+      : p.completed >= 75
         ? objective(l, p.completed)
         : fast
           ? t(
@@ -50,7 +58,7 @@ export function Coach() {
             ? start(reviewRun(recommend({}, undefined, p.completed)))
             : topic
               ? start(reviewRun(focusPlan(topic)))
-              : p.completed < 55
+              : p.completed < 75
                 ? start(runFor(p.completed))
                 : go('review')
         }
@@ -59,7 +67,7 @@ export function Coach() {
           ? t('Evaluación inicial', 'Initial assessment')
           : topic
             ? t('Practicar ahora', 'Practice now')
-            : p.completed >= 55
+            : p.completed >= 75
               ? t('Mi plan', 'My plan')
               : t('Avanzar', 'Move on')}
       </button>

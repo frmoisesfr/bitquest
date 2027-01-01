@@ -35,3 +35,7 @@ Mantén la separación entre las cuentas y el perfil individual. Comprueba cambi
 ## Actualización 1.6
 
 Conserva los índices 10 y 11 de los modos especiales. Los juegos 12 a 16 usan las posiciones 10 a 14 en el historial. Prueba los programas con 16 bytes y el límite de 64 instrucciones. Comprueba los grupos y las tareas en PGlite antes de migrar una instalación. Mantén activada la verificación JWT de ambas funciones.
+
+## Actualización 1.7
+
+Los juegos 17 a 21 usan las posiciones 15 a 19. Mantén la lectura de copias 1 a 4. Ejecuta las rutas de referencia de las 30 islas y comprueba las tres estrellas. Revisa las entregas y las restricciones por grupo en PGlite. La carpeta design contiene las fuentes de creación, ajenas a la ejecución en el navegador.

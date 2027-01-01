@@ -66,3 +66,9 @@ El intérprete de `machine.ts` admite ocho operaciones con aritmética módulo 2
 La segunda migración convierte cada clase anterior en un grupo. La clave externa compuesta liga la pertenencia al docente. Las operaciones de gestión comprueban titularidad. La vista del alumno devuelve únicamente sus resultados. El disparador de guardado acumula incrementos de aciertos por concepto y conserva el momento en que llegan a tres. La función recover canjea un código temporal de un solo uso mediante una operación reservada al servidor. Si el cambio de contraseña falla después del canje, el profesor debe generar otro código.
 
 Los informes CSV y PDF se crean en el navegador. El módulo PDF carga [jsPDF](licenses/jsPDF.txt) bajo demanda.
+
+## Programación y evaluación en 1.7
+
+El intérprete de src/core/program.ts limita el código a 90 líneas y 3500 caracteres. Guarda una traza de hasta 400 pasos. Evalúa enteros con una gramática propia sin ejecutar JavaScript del alumno. Los bloques y el texto comparten programa y las dos representaciones del tablero comparten posición y cristales recogidos. Las estrellas se guardan por máximo histórico. El formato de copia 4 lee también las versiones 1 a 3.
+
+La tercera migración incorpora bq.assessments y bq.papers con seguridad por fila. La operación bq_assess exige sesión y comprueba grupo, titularidad y matrícula en PostgreSQL. Las respuestas correctas quedan en el servidor. El bloqueo de fila y la clave alumno-actividad evitan entregas duplicadas.

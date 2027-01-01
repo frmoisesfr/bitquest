@@ -2,7 +2,7 @@ import { rpc } from './cloud'
 import { concepts, conceptName, type Concept } from '../core/concepts'
 import { trans, type Lang } from '../core/engine'
 import { day, shift } from '../core/review'
-import type { Report } from './report'
+import { advice, type Report } from './report'
 
 export type Task = {
   id: string
@@ -115,8 +115,19 @@ export function csv(data: string[][]) {
       .join('\r\n')
   )
 }
-export async function download(format: 'PDF' | 'CSV', g: Group, rows: Report[], l: Lang) {
+export async function download(
+  format: 'PDF' | 'CSV',
+  g: Group,
+  rows: Report[],
+  l: Lang,
+  mean = average(rows),
+) {
   const data = table(g, rows, l)
+  data[0].push(trans(l)('Recomendación', 'Recommendation'))
+  rows.forEach((r, i) => {
+    data[i + 1][7] = String(mean ?? '')
+    data[i + 1].push(advice(r, l))
+  })
   const file = 'BitQuest-' + day()
   if (format === 'CSV') {
     const a = document.createElement('a')

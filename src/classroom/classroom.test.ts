@@ -12,7 +12,7 @@ import { firstRound } from '../core/round'
 
 describe('curva de aprendizaje', () => {
   for (const lang of ['es', 'en'] as const)
-    it(lang + ' · objetivos y requisitos de los once mundos', () => {
+    it(lang + ' · objetivos y requisitos de los quince mundos', () => {
       const taught = new Set()
       worlds.forEach((_, world) => {
         const run: Run = { mode: 'lesson', game: -1, unit: 0, world }
@@ -36,7 +36,7 @@ describe('curva de aprendizaje', () => {
       expect(readBackup(backup({ ...old, saved: [saved] })).profile.saved[0]).toEqual(saved)
     })
   it('distingue el rango y la precisión reciente de la ruta', () => {
-    expect([0, 599, 600, 1200, 1800, 8000].map(rankIndex)).toEqual([0, 0, 1, 2, 3, 3])
+    expect([0, 599, 600, 1200, 1800, 8000].map(rankIndex)).toEqual([0, 0, 1, 2, 3, 7])
     const p = attempt(initial(), false, new Date(), {
       topic: 'ones',
       value: '010',
@@ -126,6 +126,7 @@ it('PostgreSQL · invitaciones, sesión, separación entre aulas y escrituras co
     const a = await join('uno', code),
       b = await join('dos', code)
     await db.exec(readFileSync('supabase/migrations/202701010002_groups.sql', 'utf8'))
+    await db.exec(readFileSync('supabase/migrations/202701010003_assessments.sql', 'utf8'))
     const later = await join('nuevo', await issue())
     await as(later)
     expect(await single('select jsonb_array_length(public.bq_workspace())')).toBe(1)
@@ -188,6 +189,46 @@ it('PostgreSQL · invitaciones, sesión, separación entre aulas y escrituras co
     )
     await as(b)
     expect(await single("select public.bq_workspace()->0->'tasks'")).toEqual([])
+    const assess = (action: string, args: object = {}) =>
+      single('select public.bq_assess($1,$2,$3)', [action, group, JSON.stringify(args)])
+    const exam = {
+      title: 'Exam',
+      exam: true,
+      due: '2099-12-01',
+      level: 2,
+      spec: [
+        { topic: 'assign', weight: 3 },
+        { topic: 'times', weight: 1 },
+      ],
+    }
+    await expect(assess('list')).rejects.toThrow()
+    await as(prof)
+    const id = await assess('create', exam)
+    await expect(
+      assess('create', { ...exam, spec: [{ topic: 'invalid', weight: 5 }] }),
+    ).rejects.toThrow()
+    await as(a)
+    await expect(assess('create', exam)).rejects.toThrow()
+    await expect(assess('archive', { id })).rejects.toThrow()
+    const qs = await assess('start', { id })
+    expect(await assess('start', { id })).toEqual(qs)
+    expect((await assess('list'))[0].results).toEqual({})
+    await expect(assess('submit', { id, answers: [] })).rejects.toThrow()
+    const answers = [qs[0][0] + qs[0][1], 0]
+    expect(await assess('submit', { id, answers })).toBe(7.5)
+    await expect(assess('submit', { id, answers })).rejects.toThrow()
+    await as(other)
+    await expect(assess('list')).rejects.toThrow()
+    await as(prof)
+    expect((await assess('list'))[0].results.uno.marks).toEqual([true, false])
+    await assess('remove', { alias: 'uno' })
+    await as(a)
+    await expect(assess('list')).rejects.toThrow()
+    await as(prof)
+    await manage('move', group, 'uno')
+    expect((await assess('list'))[0].results.uno.grade).toBe(7.5)
+    await assess('archive', { id })
+    expect(await assess('list')).toEqual([])
     await db.exec('reset role;set role service_role')
     expect(await single("select public.bq_redeem('uno',$1)", [ticket])).toBe(a)
     expect(await single("select public.bq_redeem('uno',$1)", [ticket])).toBeNull()

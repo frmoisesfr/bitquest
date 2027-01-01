@@ -1,3 +1,5 @@
+import { average, download, type Group } from './analytics'
+import type { Concept } from '../core/concepts'
 import { useState } from 'react'
 import { conceptName } from '../core/concepts'
 import { worlds } from '../core/academy'
@@ -7,7 +9,7 @@ import { day, shift } from '../core/review'
 import { advice, trend, type Report } from './report'
 import { Meter } from '../ui/context'
 
-export function Charts({ rows, l }: { rows: Report[]; l: Lang }) {
+export function Charts({ rows, l, group }: { rows: Report[]; l: Lang; group?: Group }) {
   const t = trans(l)
   const [selected, select] = useState('')
   const [query, filter] = useState('')
@@ -39,19 +41,23 @@ export function Charts({ rows, l }: { rows: Report[]; l: Lang }) {
             <button key={a.alias} onClick={() => select(a.alias)} aria-pressed={a === r}>
               <b>{a.alias}</b>{' '}
               <small>
-                {a.completed}/55 · {a.attempts ? accuracy(a.correct, a.attempts) + '%' : '—'}
+                {a.completed}/75 · {a.attempts ? accuracy(a.correct, a.attempts) + '%' : '—'}
               </small>
-              <Meter value={a.completed} max={55} />
+              <Meter value={a.completed} max={75} />
             </button>
           ))}
         </div>
       </div>
-      {r ? <Detail key={r.alias} r={r} l={l} /> : <p>{t('Sin coincidencias', 'No results')}</p>}
+      {r ? (
+        <Detail mean={average(rows)} group={group} key={r.alias} r={r} l={l} />
+      ) : (
+        <p>{t('Sin coincidencias', 'No results')}</p>
+      )}
     </section>
   )
 }
 
-function Detail({ r, l }: { r: Report; l: Lang }) {
+function Detail({ r, l, group, mean }: { r: Report; l: Lang; group?: Group; mean: number | null }) {
   const t = trans(l)
   const [index, select] = useState(6)
   const delta = trend(r.history)
@@ -69,14 +75,41 @@ function Detail({ r, l }: { r: Report; l: Lang }) {
   }
   return (
     <div className="studentData stack">
-      <h2>{r.alias}</h2>
+      <div className="classTools">
+        <h2>{r.alias}</h2>
+        {group && (
+          <button className="secondary" onClick={() => void download('PDF', group, [r], l, mean)}>
+            {t('Informe individual PDF', 'Individual PDF report')}
+          </button>
+        )}
+      </div>
+      {!!r.events?.length && (
+        <details>
+          <summary>
+            {t('Historial de ejercicios', 'Exercise history')} · {r.events.length}
+          </summary>
+          <div className="heat">
+            {r.events
+              .slice()
+              .reverse()
+              .map((e, i) => {
+                const [date, c, mark] = e.split(' ')
+                return (
+                  <p key={i}>
+                    {date} · {conceptName(c as Concept, l)} · {mark === '1' ? '✓' : t('Error', 'Miss')}
+                  </p>
+                )
+              })}
+          </div>
+        </details>
+      )}
       <small>
         {ranks(l)[rankIndex(r.xp)]} · {r.xp} XP · {t('Última actividad', 'Last activity')}{' '}
         {r.last || '—'}
       </small>
       <div className="stats">
         <div>
-          <b>{r.completed}/55</b>
+          <b>{r.completed}/75</b>
           <small>{t('Etapas', 'Stages')}</small>
         </div>
         <div>
@@ -91,8 +124,8 @@ function Detail({ r, l }: { r: Report; l: Lang }) {
         </div>
       </div>
       <p>
-        {worlds[Math.min(10, Math.floor(r.completed / 5))]} · {t('Etapas superadas', 'Stages passed')}{' '}
-        {Math.min(5, r.completed - Math.min(10, Math.floor(r.completed / 5)) * 5)}/5
+        {worlds[Math.min(14, Math.floor(r.completed / 5))]} · {t('Etapas superadas', 'Stages passed')}{' '}
+        {Math.min(5, r.completed - Math.min(14, Math.floor(r.completed / 5)) * 5)}/5
       </p>
       <div className="resultBox">
         <b>{t('Siguiente paso', 'Next step')}</b>

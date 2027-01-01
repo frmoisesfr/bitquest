@@ -431,7 +431,7 @@ export function Mastery() {
   const { ordered } = priority(p.journal)
   const learned = ordered.filter((c) => consolidated(p.journal[c])).length
   const [group, change] = useState(
-    ordered.length ? groupOf(ordered[0]) : Math.min(10, Math.floor(p.completed / 5)),
+    ordered.length ? groupOf(ordered[0]) : Math.min(14, Math.floor(p.completed / 5)),
   )
   return (
     <section className="card pad stack mastery">
@@ -479,10 +479,16 @@ export function Mastery() {
       <div>
         <div className="classTools">
           <h3>{worlds[group]}</h3>
-          {group >= 8 && (
-            <a className="link" href="#lab/cpu">
-              {t('Explorar la CPU 3D', 'Explore the 3D CPU')}
+          {group >= 11 ? (
+            <a className="link" href="#lab/code">
+              {t('Programar', 'Code')}
             </a>
+          ) : (
+            group >= 8 && (
+              <a className="link" href="#lab/cpu">
+                {t('Explorar la CPU 3D', 'Explore the 3D CPU')}
+              </a>
+            )
           )}
         </div>
         {inGroup(group).map((c) => (

@@ -11,6 +11,10 @@ export const bosses = [
   'Pulse',
   'Relay',
   'Opcode',
+  'Chaos',
+  'Mutator',
+  'Branch',
+  'Infinity',
 ]
 export const hues = [
   '#57ffad',
@@ -24,6 +28,10 @@ export const hues = [
   '#55e8fd',
   '#fbbe53',
   '#ac93ff',
+  '#30e6be',
+  '#ee83d6',
+  '#f4be5c',
+  '#68b9ff',
 ]
 export function traits(l: Lang) {
   const t = trans(l)
@@ -87,6 +95,10 @@ export function traits(l: Lang) {
     ['Clock', t('Tras ejecutar, vuelve a buscar.', 'After execution, fetch again.')],
     ['DMA', t('Al escribir, el acumulador se conserva.', 'A store preserves ACC.')],
     ['HALT', t('Sigue el valor del acumulador hasta STORE.', 'Track ACC until STORE.')],
+    ['?', t('Busca la diferencia.', 'Find the difference.')],
+    ['aux', t('Conserva el valor original.', 'Preserve the original value.')],
+    ['IF', t('Elige una sola rama.', 'Choose one branch.')],
+    ['∞', t('Comprueba cuándo detenerte.', 'Check when to stop.')],
   ]
 }
 export const trophies = (completed: number) => Math.floor(completed / 5)

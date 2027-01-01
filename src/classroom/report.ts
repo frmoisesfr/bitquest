@@ -5,6 +5,7 @@ import { trans, type Lang } from '../core/engine'
 import { objective } from '../core/academy'
 export type Report = {
   alias: string
+  events?: string[]
   completed: number
   xp: number
   attempts: number
@@ -24,6 +25,7 @@ export function report(p: Progress, alias: string, today = day()): Report {
   const { completed, xp, attempts, correct, last, history } = p
   return {
     alias,
+    events: p.events,
     completed,
     xp,
     attempts,
@@ -57,7 +59,7 @@ export function validReport(r: Report) {
     typeof r.alias !== 'string' ||
     !/^[a-zA-Z0-9_-]{3,18}$/.test(r.alias) ||
     !count(r.xp) ||
-    !count(r.completed, 55) ||
+    !count(r.completed, 75) ||
     !count(r.attempts) ||
     !count(r.correct, r.attempts) ||
     !(r.last === '' || date(r.last)) ||
@@ -71,6 +73,17 @@ export function validReport(r: Report) {
         count(a.correct, a.attempts) &&
         count(a.reviews, a.attempts),
     ) ||
+    (r.events !== undefined &&
+      (!Array.isArray(r.events) ||
+        r.events.length > 100 ||
+        !r.events.every(
+          (e) =>
+            typeof e === 'string' &&
+            e.split(' ').length === 3 &&
+            date(e.split(' ')[0]) &&
+            concepts.some((c) => c === e.split(' ')[1]) &&
+            /^[01]$/.test(e.split(' ')[2]),
+        ))) ||
     !Array.isArray(r.skills) ||
     r.skills.length > concepts.length ||
     new Set(r.skills.map((s) => s.id)).size !== r.skills.length ||

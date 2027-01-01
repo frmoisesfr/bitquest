@@ -1,3 +1,5 @@
+import { Studio } from './Studio'
+import { Bot, Code2 } from 'lucide-react'
 import { Computer } from './Computer'
 import { Workshop } from './Workshop'
 import { Cpu, Palette, Plus, Scale } from 'lucide-react'
@@ -39,6 +41,15 @@ export function Steps({ steps }: { steps: Step[] }) {
     </div>
   )
 }
+function readTab() {
+  return location.hash === '#lab/cpu'
+    ? 8
+    : location.hash === '#lab/bitbot'
+      ? 9
+      : location.hash === '#lab/code'
+        ? 10
+        : 0
+}
 export function Lab() {
   const { t, l } = useApp()
   const [a, A] = useState<Format>(2),
@@ -46,8 +57,13 @@ export function Lab() {
     [s, S] = useState('101101'),
     [width, W] = useState<7 | 8>(8)
   const [copy, setCopy] = useState<string | null>('')
-  const [tab, open] = useState(() => (location.hash === '#lab/cpu' ? 8 : 0)),
+  const [tab, open] = useState(readTab),
     [byte, change] = useState(45)
+  useEffect(() => {
+    const sync = () => open(readTab())
+    window.addEventListener('hashchange', sync)
+    return () => window.removeEventListener('hashchange', sync)
+  }, [])
   const [offset, choose] = useState(0)
   const [memory, store] = useState<number[]>(() => [66, 105, 116, ...Array(13).fill(0)])
   useEffect(() => {
@@ -63,6 +79,8 @@ export function Lab() {
     { label: t('Valores', 'Values'), Icon: Scale },
     { label: 'RGB', Icon: Palette },
     { label: 'CPU 3D', Icon: Cpu },
+    { label: 'BitBot', Icon: Bot },
+    { label: t('Programar', 'Code'), Icon: Code2 },
   ]
   function convertByte() {
     A(2)
@@ -87,7 +105,8 @@ export function Lab() {
       change(bytes[Math.max(0, bytes.length - 1 - offset)])
     }
     if (tab === 0 && ascii && result) change((a === 'ASCII' ? s : result).charCodeAt(0))
-    if (i === 8 || tab === 8) history.replaceState(null, '', i === 8 ? '#lab/cpu' : '#lab')
+    if (i >= 8 || tab >= 8)
+      history.replaceState(null, '', i >= 8 ? '#lab/' + ['cpu', 'bitbot', 'code'][i - 8] : '#lab')
     open(i)
   }
   function swap() {
@@ -131,6 +150,7 @@ export function Lab() {
         ))}
       </div>
       {tab === 8 && <Computer />}
+      {tab >= 9 && <Studio key={tab} bot={tab === 9} />}
       {tab >= 4 && tab < 8 && <Workshop tab={tab} />}
       {tab > 0 && tab < 4 && (
         <div className="narrow">

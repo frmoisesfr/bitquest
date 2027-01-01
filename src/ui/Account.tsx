@@ -1,4 +1,5 @@
 import { Passport } from './Learning'
+import { Milestones } from './Milestones'
 import { Calendar } from './Quests'
 import { Backup } from './Backup'
 import { Mastery } from './Review'
@@ -68,7 +69,7 @@ export function Profile() {
     [p.xp, 'XP'],
     [p.attempts ? accuracy(p.correct, p.attempts) + '%' : '—', t('Precisión', 'Accuracy')],
     [p.correct + '/' + p.attempts, t('Aciertos', 'Correct')],
-    [p.completed + '/55', t('Etapas', 'Stages')],
+    [p.completed + '/75', t('Etapas', 'Stages')],
     [p.bestStreak, t('Mejor racha', 'Best streak')],
     [p.history.reduce((total, d) => total + d.reviews, 0), t('Repasos recientes', 'Recent reviews')],
   ]
@@ -106,6 +107,7 @@ export function Profile() {
       <Passport />
       <Mastery />
       <Calendar />
+      <Milestones />
       <section className="card pad stack">
         <h2>
           <Trophy />

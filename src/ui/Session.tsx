@@ -1,3 +1,6 @@
+import { isCoding } from '../core/coding'
+import { CodeGame } from './CodeGames'
+import { HelpSteps } from './Milestones'
 import { HardwareGame } from './HardwareGame'
 import { isHardware } from '../core/machine'
 import { Bit, Duel } from './Adventure'
@@ -82,6 +85,14 @@ export function Session({ run: requested }: { run: Run }) {
   const [stage, stageSet] = useState<'intro' | 'playing' | 'end'>(
     !resume && (lesson || exam || timed || falling) ? 'intro' : 'playing',
   )
+  const [focused, focus] = useState(false)
+  useEffect(() => {
+    const esc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') focus(false)
+    }
+    if (focused) window.addEventListener('keydown', esc)
+    return () => window.removeEventListener('keydown', esc)
+  }, [focused])
   const [openingRank] = useState(() => rankIndex(p.xp))
   const [claimedOnOpen] = useState(p.journey.daily)
   const [firstWin] = useState(() => p.completed === world * 5 + 4)
@@ -215,6 +226,29 @@ export function Session({ run: requested }: { run: Run }) {
     if (p.sound) chime(right)
     if (!right) {
       let tip = q.hint
+      if (isCoding(q.topic)) {
+        const [a, b, c] = prompts[index].value.split(':').map(Number)
+        if (q.topic === 'assign' && +input === a)
+          tip = t(
+            'Has usado el valor anterior. Suma el incremento antes de guardar x.',
+            'You used the old value. Add the increment before saving x.',
+          )
+        if (q.topic === 'counter' && +input === b * ((c % 5) + 2))
+          tip = t(
+            'Has contado las vueltas. Falta sumar el valor inicial.',
+            'You counted the iterations. Remember to add the initial value.',
+          )
+        if (q.topic === 'operator' && +input === (a + b) * c)
+          tip = t(
+            'Has sumado primero. Multiplica los dos últimos números antes de sumar.',
+            'You added first. Multiply the last two numbers before adding.',
+          )
+        if (q.topic === 'compare' && a === b)
+          tip = t(
+            'Son iguales. Comprueba si el símbolo admite la igualdad.',
+            'The values match. Does the symbol allow equality?',
+          )
+      }
       if (q.bits) {
         const difference = Number(q.value) - parseInt(built, 2)
         tip =
@@ -354,7 +388,7 @@ export function Session({ run: requested }: { run: Run }) {
   }
   if (stage === 'end') {
     const pass = passed(run, score, count)
-    const advance = (exam || lesson) && pass && world * 5 + unit < 54
+    const advance = (exam || lesson) && pass && world * 5 + unit < 74
     return (
       <section className="narrow card pad stack text-center">
         {exam ? (
@@ -394,7 +428,7 @@ export function Session({ run: requested }: { run: Run }) {
           </div>
         </div>
         {rankIndex(p.xp) > openingRank && (
-          <b className="good">
+          <b className="good promotion">
             {t('Nuevo rango', 'New rank')} · {ranks(l)[rankIndex(p.xp)]}
           </b>
         )}
@@ -430,6 +464,11 @@ export function Session({ run: requested }: { run: Run }) {
           </small>
         )}
         {mode === 'review' && <ReviewSummary topics={run.topics} />}
+        {isCoding(q.topic) && (
+          <a href="#lab/code" className="link">
+            {t('Abrir el editor', 'Open editor')}
+          </a>
+        )}
         {isHardware(q.topic) && (
           <a href="#lab/cpu" className="link">
             {t('Experimentar en la CPU 3D', 'Experiment in the 3D CPU')}
@@ -510,7 +549,10 @@ export function Session({ run: requested }: { run: Run }) {
     )
   }
   return (
-    <div className="narrow">
+    <div className={focused ? 'narrow focusSession' : 'narrow'}>
+      <button type="button" className="link" aria-pressed={focused} onClick={() => focus(!focused)}>
+        {focused ? t('Salir de concentración', 'Exit focus') : t('Modo concentración', 'Focus mode')}
+      </button>
       <div className="flex items-center justify-between gap-4">
         <strong>{title}</strong>
         {survival && <Lives mistakes={marks.length - score} />}
@@ -557,7 +599,7 @@ export function Session({ run: requested }: { run: Run }) {
       >
         <div className="text-center">
           <span className="eyebrow">
-            {isAdvanced(q.topic) || isHardware(q.topic)
+            {isAdvanced(q.topic) || isHardware(q.topic) || isCoding(q.topic)
               ? conceptName(q.topic, l)
               : q.source
                 ? nameOf(q.source, l) + ' → ' + nameOf(q.target, l)
@@ -574,7 +616,10 @@ export function Session({ run: requested }: { run: Run }) {
             <Shower value={q.value} duration={duration} left={Math.min(duration, left)} />
           ) : (
             <div
-              className={'question ' + (isAdvanced(q.topic) || isHardware(q.topic) ? 'advancedQ' : '')}
+              className={
+                'question ' +
+                (isAdvanced(q.topic) || isHardware(q.topic) || isCoding(q.topic) ? 'advancedQ' : '')
+              }
               aria-live="polite"
             >
               {q.value}
@@ -583,7 +628,9 @@ export function Session({ run: requested }: { run: Run }) {
         </div>
         {game === 7 && <Decoder q={q} {...controller} />}
         {game === 9 && <Debug q={q} {...controller} />}
-        {isHardware(q.topic) && q.choices ? (
+        {game >= 17 ? (
+          <CodeGame q={q} value={prompts[index].value} game={game} {...controller} />
+        ) : (isHardware(q.topic) || isCoding(q.topic)) && q.choices ? (
           <HardwareGame q={q} {...controller} index={index} game={game} />
         ) : q.topic === 'wire' ? (
           <Circuit
@@ -731,12 +778,7 @@ export function Session({ run: requested }: { run: Run }) {
             {t('Mostrar solución', 'Show solution')}
           </button>
         )}
-        {!feedback && !timed && !falling && (
-          <details>
-            <summary>{t('Pista', 'Hint')}</summary>
-            <p>{q.hint}</p>
-          </details>
-        )}
+        {!feedback && !timed && !falling && <HelpSteps key={index} q={q} />}
         {ascii && <Reference />}
       </motion.form>
     </div>

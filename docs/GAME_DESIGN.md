@@ -73,3 +73,7 @@ Bit evoluciona al alcanzar 200, 600 y 1200 XP. Los accesorios se adquieren una s
 ## Rango y precisión en 1.5
 
 Aprendiz empieza en 0 XP. Explorador se alcanza con 600, Especialista con 1200 y Experto con 1800. El nivel sube cada 200 XP. Los rangos reflejan experiencia acumulada. La ruta exige superar los desafíos. Un concepto afianzado exige al menos cinco intentos, el 80 % de los últimos diez intentos disponibles y el tercer intervalo del repaso espaciado.
+
+## BitBot y la ruta de programación
+
+Cada isla se desbloquea al llegar a la meta con todos los cristales de la anterior. La primera estrella premia resolver el problema. La segunda admite hasta tres instrucciones sobre el objetivo. La tercera exige cumplirlo. Los cierres de bloque se excluyen del recuento. Los juegos nuevos trabajan orientación, asignación, condiciones encadenadas, contadores y corrección de sumas. Los ocho rangos empiezan en 0, 600, 1200, 1800, 2500, 3500, 5000 y 7500 XP. Bit evoluciona al alcanzar 200, 600, 1200, 2500 y 5000 XP.

@@ -71,3 +71,9 @@ La proyección ortográfica mantiene cada bloque de cubos alineado con su botón
 ## Navegación de 1.6
 
 Inicio, Academia, Juegos, Laboratorio y Mi progreso forman la navegación principal. En pantallas estrechas pasan a una barra inferior. El menú reúne los accesos complementarios. Los juegos admiten pulsaciones y teclado como alternativa al arrastre. Los estados de aprendizaje y las celdas del mapa docente se distinguen con texto o cifras además de color. En la CPU se puede avanzar paso a paso, ocultar los controles externos en vista ampliada y volver con Escape.
+
+## BitBot en 1.7
+
+El robot de piezas articuladas se crea con [el script de Blender](../design/bitbot.py) desde la raíz, en una escena de trabajo vacía. Se generó con el controlador local de [Blender MCP](https://github.com/ahujasid/mcp-for-blender). El [generador de islas](../design/BuildIslands.cs) usa los comandos del paquete [Unity MCP](https://github.com/CoplayDev/unity-mcp) en un proyecto de edición independiente de Unity 6. El navegador recibe solo los recursos GLB y los mapas JSON.
+
+Three.js mueve las articulaciones, la cámara y los accesorios. [three.quarks](https://github.com/Alchemist0823/three.quarks) produce las partículas. El dibujo continuo se detiene fuera de pantalla. Se limitan los píxeles y la emisión en móviles. Sin WebGL 2 queda disponible el tablero de casillas. Los bloques se pueden pulsar y reordenar con botones.

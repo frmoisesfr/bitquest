@@ -5,8 +5,16 @@
 1. Ejecuta `npm ci` y después `npm test`. Vitest recoge los archivos de `src/**/*.test.ts`.
 2. Ejecuta `npm run build` para revisar tipos y regenerar la PWA de producción.
 3. En macOS con Chrome en /Applications basta con `npm run e2e`. Para usar Chromium de Playwright instala `npx playwright install chromium` en entornos sin ese Chrome. La variable PW_CHANNEL permite seleccionar otro canal instalado.
-4. Para repetir la matriz completa, instala los otros motores con `npx playwright install firefox webkit` y ejecuta `PW_ALL=1 npm run e2e`. Cada motor ejecuta los mismos 51 casos.
+4. Para repetir la matriz completa, instala los otros motores con `npx playwright install firefox webkit` y ejecuta `PW_ALL=1 npm run e2e`. Cada motor ejecuta los mismos 58 casos.
 5. Playwright usa 127.0.0.1 en el puerto 4173 y reutiliza el servidor si ya existe. Comprueba que corresponde a este proyecto. Para investigar un fallo, abre su traza con `npx playwright show-trace ruta-al-archivo.zip`.
+
+## Verificación de 1.7
+
+- 378 pruebas unitarias e integradas. Las 30 rutas de Unity se ejecutan con un programa que cumple el presupuesto de tres estrellas en cada isla. Las pruebas incluyen las dos lenguas, el límite de ejecución, la migración de copias de 1.6 y las comprobaciones a 7 y 30 días.
+- La matriz de navegador cubre los 75 pasos del curso en dos tramos, los cinco juegos nuevos, los dos primeros niveles de BitBot, el depurador, el modo concentración, las pistas, la retención y la descarga de un certificado.
+- Nueve anchos en Chrome de 280 a 1920 píxeles, incluida una ventana horizontal de 860 × 360. Se comprobaron Inicio, Academia, Juegos, Mi progreso, Mi Bit, el aula y los laboratorios de CPU, BitBot y programación.
+- Pruebas con usuarios ficticios en Supabase y dos grupos. Se verificaron la recuperación de acceso, las prácticas, las exportaciones, la nota de un examen tanto en móvil simulado como en el panel, la baja reversible y el modo proyector. PGlite comprueba las restricciones de acceso y la nota ponderada.
+- La prueba sin conexión parte de una carga previa e incluye los 20 juegos, la CPU, el modelo GLB y el cambio de isla. Las pantallas móviles se emularon en navegador. Quedan pendientes las pruebas con teléfonos físicos y un estudio con alumnos.
 
 ## Verificación de 1.6
 

@@ -1,3 +1,4 @@
+import { coding, isCoding, curriculum, codingQuestion, codeGames, titles } from './coding'
 import { arcade, hardware, isHardware, course, machineQuestion } from './machine'
 import { electronicsQuestion, exerciseValue } from './electronics'
 import { day } from './review'
@@ -40,6 +41,7 @@ export const worlds = [
   'CPU Core',
   'Data Highway',
   'Assembly Quest',
+  ...titles,
 ]
 export const games = [
   'Bit Builder',
@@ -53,6 +55,7 @@ export const games = [
   'Circuit Master',
   'Debug Mode',
   ...arcade,
+  ...codeGames,
 ]
 export function gameName(id: number, l: Lang) {
   const t = trans(l)
@@ -75,10 +78,18 @@ export function syllabus(l: Lang) {
     t('Sigue una instrucción dentro de la CPU', 'Follow an instruction inside the CPU'),
     t('Comunica procesador y memoria', 'Connect CPU and memory'),
     t('Escribe y ejecuta programas', 'Write and run programs'),
+    t('Diseña una secuencia de pasos', 'Design a sequence of steps'),
+    t('Actualiza y combina variables', 'Update and combine variables'),
+    t('Toma decisiones con condiciones', 'Make decisions with tests'),
+    t('Repite hasta alcanzar una meta', 'Repeat until you reach a goal'),
   ]
 }
 export function lessons(l: Lang, w: number) {
   const t = trans(l)
+  if (w >= 11)
+    return curriculum(l)
+      .slice(4 * (w - 11), 4 * (w - 10))
+      .map(([title, , body, example]) => [title, body, example])
   if (w >= 8)
     return course(l)
       .slice(4 * (w - 8), 4 * (w - 7))
@@ -320,6 +331,10 @@ export const bossTopics: Concept[] = [
   'cycle',
   'write',
   'program',
+  'trace',
+  'swap',
+  'nested',
+  'while',
 ]
 const words = [
   ['OK', 'AI', 'PC', 'IP', 'IT', 'OS', 'HD', 'UI'],
@@ -333,6 +348,9 @@ function topicAt(run: Run, i: number, pick: (n: number) => number, legacy = fals
   if (run.mode === 'review') return run.topics[i]
   const { mode, game, world } = run
   if (mode === 'exam' && i === 4) return bossTopics[world]
+  if (mode === 'game' && game >= 17)
+    return (['route', 'assign', 'nested', 'counter', 'trace'] as const)[game - 17]
+  if (world >= 11) return coding[(world - 11) * 4 + (mode === 'lesson' ? run.unit : i % 4)]
   if (mode === 'game' && game >= 12)
     return (['cycle', 'bus', 'locate', 'assembly', 'parts'] as const)[game - 12]
   if (world >= 8) return hardware[(world - 8) * 4 + (mode === 'lesson' ? run.unit : i % 4)]
@@ -409,6 +427,10 @@ export function questionFor(prompt: Prompt, l: Lang): Question {
   const { topic, value, bits, choices, boss } = prompt
   const t = trans(l)
   const special = boss === undefined ? undefined : traits(l)[boss][1]
+  if (isCoding(topic)) {
+    const q = codingQuestion(topic, value, l)
+    return special ? { ...q, hint: special } : q
+  }
   if (isHardware(topic)) {
     const q = machineQuestion(topic, value, l)
     return special ? { ...q, hint: special } : q
@@ -455,6 +477,16 @@ function draw(run: Run, i: number, difficulty: number | Journal, random: () => n
     : Math.min(3, skill + (run.mode === 'game' && run.game === 1 ? Math.floor(i / 2) : 0))
   const special = run.mode === 'exam' && i === 4
   const boss = special ? run.world : undefined
+  if (isCoding(topic)) {
+    const n = run.mode === 'lesson' ? Math.min(i + 3, 9) : Math.min(9, 5 + 2 * level)
+    let a = pick(n) + 1,
+      b = pick(n) + 1,
+      c = pick(n) + 1
+    if (topic === 'types') c = 1 + (i % 3)
+    if (topic === 'compare' && i === 1) b = a
+    if (topic === 'nested') a = 1 + (i % 3) * 3 + pick(2)
+    return { topic, level, boss, value: [a, b, c].join(':') }
+  }
   if (isHardware(topic)) {
     let a = pick(16),
       b = pick(16),
@@ -570,7 +602,7 @@ export function generate(run: Run, i: number, difficulty: number, l: Lang, rando
   return questionFor(draw(run, i, difficulty, random), l)
 }
 export function matches(q: Question, input: string, l: Lang) {
-  if (isHardware(q.topic) && q.choices) return input === q.answer
+  if ((isHardware(q.topic) || isCoding(q.topic)) && q.choices) return input === q.answer
   if (q.topic === 'wire') return input === q.answer
   if (q.topic === 'signed') {
     if (!/^-?\d+$/.test(input))
@@ -586,7 +618,7 @@ export function matches(q: Question, input: string, l: Lang) {
 // A small, observable outcome for every stop on the map.
 export function objective(l: Lang, stage: number) {
   const t = trans(l)
-  if (stage >= 55)
+  if (stage >= 75)
     return t(
       'Ruta completa · Mantén tus habilidades con el repaso',
       'Course complete · Keep your skills fresh with review',
@@ -595,6 +627,7 @@ export function objective(l: Lang, stage: number) {
     u = stage % 5
   if (u === 4)
     return t('Reto final · 4 de 5 al primer intento', 'Final challenge · 4 out of 5 on your first try')
+  if (w >= 11) return curriculum(l)[(w - 11) * 4 + u][1]
   if (w >= 8) return course(l)[(w - 8) * 4 + u][1]
   return [
     [

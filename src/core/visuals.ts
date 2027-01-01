@@ -1,3 +1,4 @@
+import { curriculum } from './coding'
 import { course } from './machine'
 import { type Base, type Format, type Lang, encode, parse, trans, visible, explain } from './engine'
 
@@ -60,7 +61,7 @@ export function frames({ s, a, b, kind, lesson }: Example, l: Lang, width: 7 | 8
     seq.push({ cells, active, label, detail })
   }
   if (lesson !== undefined && lesson >= 8) {
-    const [, goal, , sample] = course(l)[lesson - 8]
+    const [, goal, , sample] = lesson >= 20 ? curriculum(l)[lesson - 20] : course(l)[lesson - 8]
     const steps = sample.split(' → ')
     return steps.map((detail, i) => ({
       label: goal,

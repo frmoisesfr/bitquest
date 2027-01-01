@@ -72,3 +72,12 @@ El árbol organiza 45 destrezas en cinco estados. Se comienza sin explorar. Un e
 1. En CPU Core, predice qué queda en ACC tras dos escrituras. Sigue PC e IR al buscar una instrucción. Distingue búsqueda, decodificación y ejecución.
 2. En Data Highway, diferencia la dirección de la celda de su valor. Carga el primer ejemplo de CPU 3D y detente después de STORE 2. Comprueba el 8 en RAM y en ACC.
 3. En Assembly Quest, sigue la cuenta atrás desde 3. Predice en qué vuelta se tomará JZ. Después prueba el ejemplo de desbordamiento y explica el resultado de sumar 1 a 255.
+
+## Ruta de 1.7
+
+1. En Algorithm Island pide al alumno que prediga el siguiente giro. Completa las dos primeras islas con el botón Paso.
+2. En Variable Valley cambia la entrada de un programa y compara la predicción con los valores de la traza.
+3. En Decision Forest ensaya los dos lados de una condición, incluido el caso de igualdad.
+4. En Loop Dimension sustituye órdenes repetidas por un bucle. Compara estrellas y comprueba que la casilla final siga siendo la misma.
+
+El tutor local identifica patrones de error con reglas. Ofrece tres pistas y prácticas focalizadas. Las misiones se ajustan según los aciertos recientes y el reto semanal depende de los días activos de la semana anterior. A los 7 y 30 días desde el primer intento se ofrecen comprobaciones de hasta cinco conceptos en Inicio. Si el perfil antiguo solo conserva la fecha más reciente, se usa como referencia. Las pruebas a 30 días sustituyen las de 7 aún pendientes para ese concepto. En Mi progreso se pueden consultar el calendario anual y los certificados de los mundos completados.
