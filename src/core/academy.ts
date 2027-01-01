@@ -313,7 +313,7 @@ const words = [
 ]
 
 /** Pick the operation before choosing the range, so mixed games use the right skill level. */
-function topicAt(run: Run, i: number, pick: (n: number) => number): Concept {
+function topicAt(run: Run, i: number, pick: (n: number) => number, legacy = false): Concept {
   if (run.mode === 'review') return run.topics[i]
   const { mode, game, world } = run
   if (mode === 'exam' && i === 4) return bossTopics[world]
@@ -351,7 +351,9 @@ function topicAt(run: Run, i: number, pick: (n: number) => number): Concept {
   const u = mode === 'lesson' ? run.unit : mode === 'game' && game === 0 ? 3 : i % 4
   if (w === 0) return foundations[u]
   if (w < 4) return u % 2 ? direction(bases[w], 2) : direction(2, bases[w])
-  if (mode === 'lesson') {
+  if (mode === 'lesson' || (!legacy && mode !== 'game')) {
+    if (w === 5 && mode === 'exam')
+      return (['oct-dec', 'dec-hex', 'bin-ascii', 'oct-hex'] as const)[i % 4]
     const units: Concept[] =
       w === 4
         ? ['ascii-dec', 'bin-ascii', 'ascii-hex', 'ascii-bin']
@@ -371,7 +373,9 @@ function topicAt(run: Run, i: number, pick: (n: number) => number): Concept {
 export function validTopic(run: Run, i: number, topic: Concept) {
   for (let source = 0; source < 4; source++)
     for (let destination = 0; destination < 3; destination++) {
-      if (topicAt(run, i, (n) => (n === 4 ? source : destination)) === topic) return true
+      // Existing 1.4 checkpoints may contain the older mixed questions.
+      for (const legacy of [false, true])
+        if (topicAt(run, i, (n) => (n === 4 ? source : destination), legacy) === topic) return true
     }
   return false
 }
@@ -420,9 +424,26 @@ function draw(run: Run, i: number, difficulty: number | Journal, random: () => n
   const pick = (n: number) => Math.floor(random() * n)
   const topic = topicAt(run, i, pick)
   const skill = typeof difficulty === 'number' ? difficulty : difficultyFor(difficulty[topic])
-  const level = Math.min(3, skill + (run.mode === 'game' && run.game === 1 ? Math.floor(i / 2) : 0))
+  const course = run.mode === 'lesson' || run.mode === 'exam'
+  const level = course
+    ? run.mode === 'exam'
+      ? 1
+      : 0
+    : Math.min(3, skill + (run.mode === 'game' && run.game === 1 ? Math.floor(i / 2) : 0))
   const special = run.mode === 'exam' && i === 4
   const boss = special ? run.world : undefined
+  if (topic === 'boolean' && run.mode === 'lesson')
+    return { topic, value: 'NOT '.repeat(i === 0 ? 1 : 2) + pick(2), level }
+  if (topic === 'signed' && run.mode === 'lesson') {
+    // Contrast positive and negative inputs before introducing a full byte.
+    const width = i === 2 ? 8 : 4
+    const magnitude = 1 + pick(2 ** (width - 1) - 1)
+    return {
+      topic,
+      level,
+      value: (i === 0 ? magnitude : 2 ** width - magnitude).toString(2).padStart(width, '0'),
+    }
+  }
   if (isAdvanced(topic))
     return { topic, value: exerciseValue(topic, level, pick, special), level, boss }
   if (special && run.world > 0) {
@@ -446,7 +467,7 @@ function draw(run: Run, i: number, difficulty: number | Journal, random: () => n
     return { topic, bits, level, value: String(1 + pick(2 ** bits - 1)) }
   }
   if (!isDirection(topic)) {
-    const n = special ? 8 : 3 + pick(4 + level)
+    const n = special ? 8 : run.mode === 'lesson' ? [4, 5, 6][i % 3] : 3 + pick(4 + level)
     const number = topic === 'weight' ? 1 << pick(n) : pick(special ? 64 : 2 ** n)
     const value = number.toString(2).padStart(n, '0')
     if (topic === 'weight') return { topic, value, level }
@@ -457,14 +478,28 @@ function draw(run: Run, i: number, difficulty: number | Journal, random: () => n
   const [a, b] = directions[topic]
   if (a === 'ASCII' || b === 'ASCII') {
     const word =
-      run.mode === 'lesson' && run.unit < 2
+      course && (run.mode === 'exam' ? i < 2 : run.unit < 2)
         ? String.fromCharCode(65 + pick(26))
-        : words[level][pick(words[level].length)]
+        : words[course ? 0 : level][pick(words[course ? 0 : level].length)]
     return { topic, value: a === 'ASCII' ? word : fromASCII(word, a), level }
   }
-  const size =
-    run.mode === 'lesson' ? (run.unit < 2 ? [4, 4, 3, 4, 7, 6][run.world] : 8) : [4, 6, 8, 10][level]
-  return { topic, value: encode(BigInt(1 + pick(2 ** size - 1)), a), level }
+  let low = 1,
+    size = [4, 6, 8, 10][level]
+  if (course) {
+    const unit = run.mode === 'exam' ? i : run.unit
+    const step = run.mode === 'exam' ? 2 : i % 3
+    if (run.world === 5) {
+      size = unit < 2 ? 6 : 8
+      low = 16
+    } else if (unit < 2) {
+      size = run.world === 2 ? 3 : 4
+      if (run.world === 3 && step > 0) low = 10
+    } else {
+      size = run.world === 2 ? [5, 6, 8][step] : [6, 7, 8][step]
+      low = 2 ** (size - 1)
+    }
+  }
+  return { topic, value: encode(BigInt(low + pick(2 ** size - low)), a), level }
 }
 
 export function nextPrompt(
@@ -506,4 +541,69 @@ export function matches(q: Question, input: string, l: Lang) {
   if (q.source === 'ASCII')
     return readCodes(input, q.target, l).join(',') === readCodes(q.answer, q.target, l).join(',')
   return parse(input, q.target, l) === parse(q.answer, q.target, l)
+}
+
+// A small, observable outcome for every stop on the map.
+export function objective(l: Lang, stage: number) {
+  const t = trans(l)
+  if (stage >= 40)
+    return t(
+      'Ruta completa · Mantén tus habilidades con el repaso',
+      'Course complete · Keep your skills fresh with review',
+    )
+  const w = Math.floor(stage / 5),
+    u = stage % 5
+  if (u === 4)
+    return t('Reto final · 4 de 5 al primer intento', 'Final challenge · 4 out of 5 on your first try')
+  return [
+    [
+      t('Cuenta todos los bits, incluidos los ceros', 'Count every bit, including zeros'),
+      t('Distingue los bits encendidos', 'Identify active bits'),
+      t('Calcula el peso de un bit', 'Find the weight of a bit'),
+      t('Construye un número con cuatro bits', 'Build a number using four bits'),
+    ],
+    [
+      t('Suma los pesos de hasta cuatro bits', 'Add the weights of up to four bits'),
+      t('Convierte a binario dividiendo entre dos', 'Convert to binary by dividing by two'),
+      t('Lee hasta ocho bits en decimal', 'Read up to eight bits as decimal'),
+      t('Escribe hasta 255 en binario', 'Write numbers up to 255 in binary'),
+    ],
+    ...[8, 16].map((base) => {
+      const n = base === 8 ? 3 : 4,
+        name = base === 8 ? 'octal' : 'hexadecimal'
+      return [
+        t('Lee un grupo de ' + n + ' bits en ' + name, 'Read ' + n + ' bits as ' + name),
+        t('Expande un dígito ' + name + ' en bits', 'Expand one ' + name + ' digit into bits'),
+        t('Agrupa desde la derecha de ' + n + ' en ' + n, 'Group from the right in sets of ' + n),
+        t('Reconstruye varios grupos de bits', 'Rebuild multiple groups of bits'),
+      ]
+    }),
+    [
+      t('Busca el código decimal de una letra', 'Find the decimal code for a letter'),
+      t('Descifra una letra desde un byte', 'Decode a letter from a byte'),
+      t('Escribe dos letras en hexadecimal', 'Encode two letters in hexadecimal'),
+      t('Escribe dos letras en binario', 'Encode two letters in binary'),
+    ],
+    [
+      t('Suma pesos en base ocho', 'Add base-eight place values'),
+      t('Convierte a base 16 mediante restos', 'Use remainders to convert to base 16'),
+      t('Pasa de octal a hexadecimal con bits', 'Use bits to go from octal to hex'),
+      t('Reagrupa el hexadecimal en octal', 'Regroup hexadecimal into octal'),
+    ],
+    [
+      t('Aplica una o dos negaciones', 'Apply one or two negations'),
+      t('Compara entradas con puertas lógicas', 'Compare inputs with logic gates'),
+      t('Completa una fila de la tabla', 'Complete a truth table row'),
+      t('Sigue la salida de una puerta a otra', 'Trace the output from gate to gate'),
+    ],
+    [
+      t('Convierte bytes a bits', 'Convert bytes into bits'),
+      t('Distingue 1000 de 1024 bytes', 'Distinguish 1000 from 1024 bytes'),
+      t('Calcula una dirección con desplazamiento', 'Compute an address with an offset'),
+      t(
+        'Lee números con y sin el bit de signo activo',
+        'Read numbers with and without the sign bit set',
+      ),
+    ],
+  ][w][u]
 }

@@ -61,3 +61,7 @@ Una victoria concede el bono habitual de 30 XP y habilita el aura del jefe. Un p
 El primer intento correcto de un ejercicio aporta una moneda, incluidos los aciertos históricos. Los reintentos conservan el primer resultado. El reto del día rota los conceptos según el calendario. Acertar cuatro de cinco suma diez monedas una vez al día. Completar las tres misiones diarias permite recoger cinco más. El reto semanal, de lunes a domingo, alterna tres días activos, 25 aciertos o 15 ejercicios de repaso. Su botón permite cobrar 25 monedas una vez por semana. Supervivencia consta de diez ejercicios y termina al tercer fallo inicial.
 
 Bit evoluciona al alcanzar 200, 600 y 1200 XP. Los accesorios se adquieren una sola vez y se pueden volver a equipar sin coste. Se admite un objeto de cada categoría y un aura. Las monedas solo tienen uso cosmético. Las 30 insignias mantienen los nueve objetivos históricos y añaden 21 sobre exploración, juegos, práctica y personalización.
+
+## Rango y precisión en 1.5
+
+Aprendiz empieza en 0 XP. Explorador se alcanza con 600, Especialista con 1200 y Experto con 1800. El nivel sube cada 200 XP. Los rangos reflejan experiencia acumulada. La ruta exige superar los desafíos. Un concepto afianzado exige al menos cinco intentos, el 80 % de los últimos diez intentos disponibles y el tercer intervalo del repaso espaciado.

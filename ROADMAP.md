@@ -31,6 +31,10 @@ La distribución conjunta 1.2.0 conservó el almacenamiento de 1.0.
 
 Se incorporaron Logic City y Memory Kingdom, cinco juegos nuevos, el inventario de Bit, misiones adaptativas y simuladores del laboratorio. El perfil conserva el progreso anterior. El sitio está preparado para GitHub Pages con ámbito propio.
 
+## Versión 1.5 · Aula
+
+Objetivos visibles, rangos, lecciones graduadas, manipulativos 3D y cuentas con seguimiento por grupo. El modo individual conserva su funcionamiento sin conexión.
+
 ## Próxima iteración
 
 1. **Piloto**. Probar con alumnado de ESO, Bachillerato y FP. Observar si pasan de contar bits a sumar pesos, si distinguen hexadecimal de ASCII y cuándo necesitan la pista. Ajustar ejemplos y umbrales según esos resultados.
@@ -39,11 +43,11 @@ Se incorporaron Logic City y Memory Kingdom, cinco juegos nuevos, el inventario 
 
 ## Fase institucional opcional
 
-Definir primero un piloto de grupos, asignaciones y seguimiento con datos ficticios. A continuación, incorporar un adaptador de sincronización, probar separación entre centros y conciliación sin conexión y diseñar informes, CSV, competiciones y Moodle. El [plan de arquitectura](docs/ARCHITECTURE.md) delimita estas funciones. La edición gratuita mantendrá el acceso a todo el contenido individual. No hay un calendario de pagos.
+Pilotar tareas y varias clases por docente. Valorar conciliación sin conexión, CSV y Moodle. El [plan de arquitectura](docs/ARCHITECTURE.md) delimita estas funciones. La edición gratuita mantendrá el acceso a todo el contenido individual. No hay un calendario de pagos.
 
 ## Líneas propuestas
 
-- **1.5**. CPU, registros, instrucciones y ciclo de ejecución.
-- **1.6**. Algoritmos, pseudocódigo y programación visual.
-- **1.7**. Piloto de aula con grupos y tareas.
-- **2.0**. Evaluar la sincronización voluntaria entre dispositivos.
+- **1.6**. CPU, registros, instrucciones y ciclo de ejecución.
+- **1.7**. Algoritmos, pseudocódigo y programación visual.
+- **1.8**. Tareas por grupo.
+- **2.0**. Evaluar la integración con centros.

@@ -1,3 +1,4 @@
+import { Passport } from './Learning'
 import { Calendar } from './Quests'
 import { Backup } from './Backup'
 import { Mastery } from './Review'
@@ -65,7 +66,7 @@ export function Profile() {
   const { p, t, go } = useApp()
   const stats = [
     [p.xp, 'XP'],
-    [accuracy(p.correct, p.attempts) + '%', t('Precisión', 'Accuracy')],
+    [p.attempts ? accuracy(p.correct, p.attempts) + '%' : '—', t('Precisión', 'Accuracy')],
     [p.correct + '/' + p.attempts, t('Aciertos', 'Correct')],
     [p.completed + '/40', t('Etapas', 'Stages')],
     [p.bestStreak, t('Mejor racha', 'Best streak')],
@@ -102,6 +103,7 @@ export function Profile() {
           )}
         </p>
       </section>
+      <Passport />
       <Mastery />
       <Calendar />
       <section className="card pad stack">
@@ -141,7 +143,7 @@ function Language() {
   )
 }
 export function Welcome() {
-  const { p, t, set, go } = useApp()
+  const { p, t, set, go, online } = useApp()
   const [name, change] = useState(p.name)
   return (
     <form
@@ -158,15 +160,17 @@ export function Welcome() {
       </div>
       <h2>{t('¡Hola! Soy Bit, tu guía.', 'Hi! I’m Bit, your guide.')}</h2>
       <Language />
-      <label>
-        {t('Tu nombre (opcional)', 'Your name (optional)')}
-        <input
-          maxLength={18}
-          value={name}
-          onChange={(e) => change(e.target.value)}
-          placeholder={t('Explorador', 'Explorer')}
-        />
-      </label>
+      {!online && (
+        <label>
+          {t('Tu nombre (opcional)', 'Your name (optional)')}
+          <input
+            maxLength={18}
+            value={name}
+            onChange={(e) => change(e.target.value)}
+            placeholder={t('Explorador', 'Explorer')}
+          />
+        </label>
+      )}
       <button className="primary">
         {t('Ir al inicio', 'Go home')}
         <ArrowRight size={18} />
@@ -175,7 +179,7 @@ export function Welcome() {
   )
 }
 export function Settings() {
-  const { p, t, set, go } = useApp()
+  const { p, t, set, go, online } = useApp()
   return (
     <div className="narrow card pad stack">
       <h2>{t('Idioma', 'Language')}</h2>
@@ -200,16 +204,18 @@ export function Settings() {
         </button>
       ))}
       <p>
-        {t(
-          'El progreso se guarda en este navegador. Borrar los datos del sitio también elimina tu historial.',
-          'Progress is saved in this browser. Clearing site data also deletes your history.',
-        )}
+        {online
+          ? t('Cuenta de aula · Guardado en línea', 'Class account · Online saving')
+          : t(
+              'El progreso se guarda en este navegador. Borrar los datos del sitio también elimina tu historial.',
+              'Progress is saved in this browser. Clearing site data also deletes your history.',
+            )}
       </p>
       <button className="secondary" onClick={() => go('welcome')}>
         {t('Bienvenida y nombre', 'Welcome and name')}
         <ArrowRight size={18} />
       </button>
-      <Backup />
+      {!online && <Backup />}
     </div>
   )
 }

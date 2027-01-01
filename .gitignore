@@ -10,3 +10,5 @@ dist-pages
 .env
 .env.*
 bitquest-*.json
+supabase/.temp
+supabase/.branches

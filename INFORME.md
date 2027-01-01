@@ -1,31 +1,21 @@
-# BitQuest 1.4.0 · Adventure Update
+# BitQuest 1.5 · Aula
 
-[Jugar en GitHub Pages](https://frmoisesfr.github.io/bitquest/) · [Repositorio](https://github.com/frmoisesfr/bitquest)
+[Aplicación publicada](https://frmoisesfr.github.io/bitquest/) · [Acceso al aula](https://frmoisesfr.github.io/bitquest/#classroom) · [Guía docente](docs/AULA.md)
 
-## Novedades
+## Recorrido del alumno
 
-| Área | Qué probar |
-| --- | --- |
-| Academia | Logic City y Memory Kingdom completan ocho mundos con 32 lecciones, 40 etapas y ocho jefes. Nexus y Glitch tienen habilidades y auras propias. |
-| Juegos | Practica velocidad en Binary Rain, busca parejas en Memory Bytes, descifra mensajes en Code Breaker, conecta puertas en Circuit Master y localiza errores en Debug Mode. |
-| Mi Bit | Combina colores, accesorios y efectos. Bit evoluciona con los XP y sugiere pistas según los errores pendientes. |
-| Retos | Gana monedas en el reto diario y semanal, completa misiones, prueba Supervivencia y consulta el calendario de actividad o las 30 insignias. |
-| Laboratorio | Explora circuitos, tablas de verdad, sumas con acarreo, desbordamiento, representación con signo, unidades y RGB. |
+Inicio muestra el objetivo actual, la etapa del mundo, el avance total y el rango. Los ejemplos guiados se pueden pausar y los interruptores permiten ver qué significan los ceros y los unos. Al terminar una ronda se identifica el concepto practicado, el error que conviene recuperar o el próximo objetivo. Mi progreso separa nivel, experiencia, rangos y consolidación.
 
-## Resultado de la verificación
+Se corrigieron los ejercicios de varios grupos que admitían un solo dígito, la lectura exclusivamente negativa en la lección de complemento a dos, la selección de direcciones aún sin enseñar en los desafíos y la omisión de dos mundos en el diagnóstico de perfiles antiguos. Las rondas de versiones anteriores siguen siendo válidas.
 
-- 214 de 214 pruebas unitarias aprobadas, incluida la comprobación exhaustiva de la suma para operandos de cuatro y ocho bits.
-- 123 de 123 pruebas de navegador aprobadas. Chrome, Firefox y WebKit ejecutaron 41 casos cada uno, incluido el recorrido de 136 preguntas de Academia.
-- Compilaciones local y de Pages verificadas. La PWA precarga 49 recursos. Se comprobó el ámbito de la caché bajo la ruta de publicación y la recarga sin conexión.
-- Migración local comprobada desde 1.0, 1.2 y 1.3. Se conservó una ronda en curso de 1.3, incluidos el ejercicio y la puntuación.
-- Se actualizó el generador de la PWA y se sustituyó la versión obsoleta de glob. La auditoría de npm informó de cero vulnerabilidades conocidas en la comprobación de esta entrega.
+## Docencia
 
-## Decisiones y límites
+El registro usa alias, contraseña e invitación. El docente ve su grupo, puede renovar el código, filtrar alumnos y comparar la actividad de la última semana con la precedente. Los gráficos distinguen volumen y precisión. Las sugerencias se calculan con reglas explícitas. Se admiten informes JSON locales para alumnos sin cuenta.
 
-Las preguntas y la personalización usan reglas locales. Los 31 conceptos tienen historial independiente. Se reconoce una moneda por acierto inicial, incluidos los anteriores. Los modos cronometrados se cierran al salir. Supervivencia tiene un máximo de diez ejercicios y termina tras tres errores. El editor usa tres entradas y dos puertas combinacionales.
+El proyecto de Supabase usa la modalidad gratuita. La web y sus recursos estáticos se sirven desde GitHub Pages. El aula requiere conexión y el perfil individual funciona sin red tras la primera carga. Los proyectos gratuitos pueden pausarse por inactividad. Revisa las [indicaciones de mantenimiento](docs/AULA.md) sobre el acceso público a la función de registro.
 
-El perfil se almacena en el navegador. Para cambiar del servidor local a la web se necesita exportar el JSON e importarlo desde Configuración. El progreso personal se mantiene fuera de GitHub. Las copias carecen de cifrado y deben mantenerse en privado.
+## Verificación y límites
 
-Quedan para un piloto la instalación en dispositivos físicos, la revisión con tecnologías de apoyo y el ajuste de los niveles con alumnado. Las pruebas de WebKit no cubren todos los comportamientos de Safari en dispositivos reales.
+Se comprobó el alta, inicio de sesión, guardado, restauración, panel y salida con cuentas ficticias independientes. Se verificaron la privacidad entre grupos y los conflictos de escritura en PostgreSQL de pruebas. El modelo de Three.js se probó con WebGL y con la alternativa sin aceleración. Se revisó la interfaz desde 320 hasta 1440 píxeles. Consulta los [resultados](docs/TESTING.md).
 
-Consulta [instalación](README.md), [pruebas](docs/TESTING.md), [reglas](docs/GAME_DESIGN.md), [diseño educativo](docs/EDUCATIONAL_DESIGN.md) y [recursos gráficos](docs/DESIGN_SYSTEM.md).
+Es una evaluación funcional y didáctica por simulación. Sigue pendiente medir la retención con alumnos reales y probar con teléfonos físicos y tecnologías de asistencia. Los informes son orientativos, con resultados calculados por el cliente. El historial conserva hasta 35 días activos. Hay un grupo por docente y no se usa un correo de recuperación.

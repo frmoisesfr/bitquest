@@ -1,14 +1,23 @@
-# BitQuest 1.4
+# BitQuest 1.5
 
 **Domina el lenguaje de las máquinas.**
 
-Aplicación educativa para practicar sistemas de numeración y ASCII. Funciona en español e inglés, sin cuenta, anuncios ni pagos. Está pensada para ESO, Bachillerato, FP y aprendizaje autónomo.
+Aplicación educativa para practicar sistemas de numeración y ASCII. Funciona en español e inglés, con modo individual sin conexión y aula opcional, sin anuncios ni pagos. Está pensada para ESO, Bachillerato, FP y aprendizaje autónomo.
 
 [Jugar a BitQuest](https://frmoisesfr.github.io/bitquest/) · [Abrir el laboratorio](https://frmoisesfr.github.io/bitquest/#lab) · [Ver los juegos](https://frmoisesfr.github.io/bitquest/#games)
 
 ![Inicio de BitQuest](docs/preview.webp)
 
-## Adventure Update
+## Empezar con el aula
+
+1. Abre [Mi aula](https://frmoisesfr.github.io/bitquest/#classroom) y selecciona **Registrarme**. El docente usa una invitación privada de un solo uso. Su panel muestra el código para el grupo.
+2. El alumno crea su propia cuenta con el código del grupo, un alias único de 3 a 18 caracteres y una contraseña de 10 caracteres o más. Guarda la contraseña. No se envían correos de recuperación.
+3. En **Inicio** lee el objetivo y pulsa **Comenzar**. Prueba los interruptores 3D y responde. **Mi progreso** separa la ruta, los rangos de experiencia y las habilidades afianzadas.
+4. El docente puede buscar por alias, actualizar el panel, elegir un día del gráfico y consultar la práctica sugerida. El código de grupo se puede renovar sin afectar a los alumnos inscritos.
+
+El modo de aula necesita conexión. Espera a ver **Guardado** antes de cambiar de equipo y cierra sesión en equipos compartidos. Cada sesión del aula utiliza su propio perfil. El avance individual previo sigue en el navegador. Consulta [Aula y privacidad](docs/AULA.md).
+
+## Contenido
 
 - **Academia**. Recorre ocho mundos, 32 lecciones con ejemplos animados y ocho desafíos. Logic City introduce lógica booleana y Memory Kingdom explora almacenamiento, direcciones y complemento a dos.
 - **Juegos**. Se suman Binary Rain, Memory Bytes, Code Breaker, Circuit Master y Debug Mode. Puedes abrir cualquiera de los diez juegos desde la primera sesión.
@@ -19,9 +28,9 @@ Aplicación educativa para practicar sistemas de numeración y ASCII. Funciona e
 
 ## Conservar tu progreso
 
-El perfil se almacena en el navegador. Si cambias de dispositivo, perfil o dirección web, abre la instalación anterior y entra en **Configuración → Copia de seguridad → Exportar**. Abre la nueva aplicación y pulsa **Importar**. Revisa el resumen antes de confirmar. La restauración sustituye el perfil de destino. El archivo JSON incluye el nombre opcional y se guarda sin cifrar. Mantenlo en privado y fuera del repositorio.
+El perfil individual se almacena en el navegador. Si cambias de dispositivo, perfil o dirección web, abre la instalación anterior y entra en **Configuración → Copia de seguridad → Exportar**. Abre la nueva aplicación y pulsa **Importar**. Revisa el resumen antes de confirmar. La restauración sustituye el perfil de destino. El archivo JSON incluye el nombre opcional y se guarda sin cifrar. Mantenlo en privado y fuera del repositorio.
 
-La versión 1.4 acepta las copias de 1.3. Si actualizas en el mismo origen, conserva los datos del sitio y vuelve a cargar la página tras la actualización del servicio sin conexión. El progreso de las versiones 1.0 y 1.2 se migra localmente. Para trasladarlo a otro origen, abre primero la nueva versión en el origen anterior y exporta la copia.
+La versión 1.5 acepta las copias de 1.3 y 1.4. Si actualizas en el mismo origen, conserva los datos del sitio y vuelve a cargar la página tras la actualización del servicio sin conexión. El progreso de las versiones 1.0 y 1.2 se migra localmente. Para trasladarlo a otro origen, abre primero la nueva versión en el origen anterior y exporta la copia.
 
 ## Primera sesión
 
@@ -30,7 +39,7 @@ La versión 1.4 acepta las copias de 1.3. Si actualizas en el mismo origen, cons
 3. En **Juegos** puedes practicar desde el principio. En **Laboratorio** prueba a convertir `101101` a decimal o `Bit` de ASCII a hexadecimal.
 4. Abre el avatar y selecciona **Bienvenida e idioma** para elegir tu nombre e idioma. Esta pantalla también está en `/#welcome`. En **Configuración** puedes cambiar el tema, los sonidos y las animaciones.
 
-Se abre directamente el panel para facilitar el uso en clase. El progreso está vinculado a este navegador y origen. Cambiar de puerto, equipo o perfil crea un almacén independiente. Al recargar una ronda vuelves al panel. Puedes recuperar el ejercicio y la puntuación. El texto que estuvieras escribiendo se descarta. Time Attack y Binary Rain son cronometrados y terminan al salir. El reto diario caduca al cambiar de día. Usa una pestaña por alumno y perfiles distintos en equipos compartidos.
+Se abre directamente el panel para facilitar el uso en clase. El progreso sin cuenta está vinculado a este navegador y origen. Cambiar de puerto, equipo o perfil crea un almacén independiente. Al recargar una ronda vuelves al panel. Puedes recuperar el ejercicio y la puntuación. El texto que estuvieras escribiendo se descarta. Time Attack y Binary Rain son cronometrados y terminan al salir. El reto diario caduca al cambiar de día. Usa una pestaña por alumno y perfiles distintos en equipos compartidos.
 
 ## Instalación y desarrollo
 
@@ -71,4 +80,4 @@ Playwright usa Chrome si está instalado en /Applications en macOS. En otros ent
 - [Pruebas, resultados y límites](docs/TESTING.md)
 - [Hoja de ruta](ROADMAP.md) y [guía de mantenimiento](AGENTS.md)
 
-El conversor general trabaja con enteros sin signo y ASCII de 0 a 127. La herramienta Valores explica enteros con signo de 4 y 8 bits. La entrada del laboratorio se limita a 256 caracteres para mantener legibles los desarrollos. El perfil es individual y local. La sincronización, la gestión docente y Moodle se reservan para otra fase.
+El conversor general trabaja con enteros sin signo y ASCII de 0 a 127. La herramienta Valores explica enteros con signo de 4 y 8 bits. La entrada del laboratorio se limita a 256 caracteres para mantener legibles los desarrollos. Los informes son formativos. La integración con Moodle queda para otra fase.

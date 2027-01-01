@@ -117,7 +117,7 @@ function Week() {
           >
             <span className="barColumn">
               <span
-                style={{ height: d.attempts ? Math.max(3, (100 * d.attempts) / max) : 0 + '%' }}
+                style={{ height: (d.attempts ? Math.max(3, (100 * d.attempts) / max) : 0) + '%' }}
                 className="barTotal"
               >
                 <span style={{ height: d.attempts ? (100 * d.correct) / d.attempts + '%' : '0%' }} />

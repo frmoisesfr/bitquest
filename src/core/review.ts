@@ -137,7 +137,7 @@ export function recommend(journal: Journal, today = day(), completed = 0): Revie
   const { ordered, due } = priority(journal, today)
   if (!ordered.length) {
     // No invented performance for users of versions before 1.3.
-    const cleared = Math.min(6, Math.floor(completed / 5))
+    const cleared = Math.min(8, Math.floor(completed / 5))
     if (!cleared) return { kind: 'diagnostic', topics: [...foundations] }
     const topics = Array.from({ length: cleared }, (_, w) => inGroup(w)[0])
     for (const id of concepts)

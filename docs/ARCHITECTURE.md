@@ -28,15 +28,13 @@ Si la lectura falla o se rechaza la escritura, la interfaz advierte que el progr
 
 El worker generado por vite-plugin-pwa almacena el paquete estático, imágenes y fuentes. La disponibilidad sin red requiere una primera descarga correcta y depende de que el dispositivo conserve la caché. Los datos del alumno se guardan por separado. El renderizado del laboratorio limita el tamaño de entrada por el número de filas que producen las divisiones y las potencias.
 
-## Integración futura de Supabase y BitQuest Pro
+## Aula optativa de 1.5
 
-El código actual no tiene clientes de nube ni dependencias institucionales. Se propone conservar la escritura local inmediata de ProgressStore y añadir una cola persistente en IndexedDB con un puerto asíncrono de sincronización. Una escritura remota no debe bloquear el siguiente ejercicio. Cada evento llevaría identificador único, versión, actividad, objetivo, orden local y resultado. Registrar solo los datos necesarios y evitar capturar texto libre del laboratorio.
+El cliente asíncrono de src/classroom/cloud.ts utiliza Supabase Auth y RPC. Las peticiones llevan el identificador de sesión de la pestaña. Una cola serializa instantáneas y conserva la más reciente mientras existe una escritura en vuelo. PostgreSQL comprueba la revisión esperada. Si dos dispositivos compiten, el cliente muestra el conflicto y permite cargar la versión guardada. No fusiona resultados. El perfil individual y sus copias permanecen independientes.
 
-1. **Identidad y grupos**. Implementar un adaptador de Supabase para autenticación optativa, centros, grupos, pertenencias y roles. Activar aislamiento por centro y grupo mediante políticas de acceso por fila, y probar accesos cruzados. Mantener las credenciales privilegiadas exclusivamente en el servidor.
-2. **Actividades**. Modelar una asignación con grupo, mundo, objetivos, versión de contenido, dificultad, vencimiento y criterios de evaluación. Relacionarla con sesiones e intentos. Deduplicar eventos en el servidor por identificador y reconstruir totales al sincronizar. Definir explícitamente cómo importar un perfil local previo.
-3. **Seguimiento**. Derivar informes por alumno y objetivo, precisión al primer intento, evolución y necesidades de repaso. Generar CSV solo para grupos autorizados, escapando celdas que puedan interpretarse como fórmulas. Usar alias y participación voluntaria en competiciones. Validar las puntuaciones en servidor para competiciones oficiales.
-4. **Moodle**. Aislar el lanzamiento LTI y el retorno de calificaciones en un conector de servidor. Vincular identidades a matrículas y actividades con autorización del centro. Probar reintentos, baja de usuarios y revocación de permisos en un entorno de prueba.
-5. **Separación comercial**. Reservar un módulo docente con rutas, permisos y adaptadores propios para BitQuest Pro. Cargarlo solo cuando esté disponible. La Academia, juegos, laboratorio y almacenamiento local siguen independientes de cuentas, licencias y conectividad. Revisar privacidad de menores, retención y eliminación antes de usar datos reales.
+El esquema bq se mantiene fuera de la API de tablas. Las funciones de alcance limitado resuelven auth.uid() en el servidor. El docente recibe resúmenes de su grupo. La contraseña se gestiona en Auth y el registro se valida en una función de servidor y en una transacción con un disparador diferido. La interfaz valida las instantáneas y comprueba por separado cada resumen recibido. Véase [Aula](AULA.md).
+
+El archivo bitScene.ts se carga de forma diferida. Three.js representa con cubos las unidades y los pesos de un registro. El dibujo se actualiza al cambiar el valor o el tamaño, con una transición corta que respeta el movimiento reducido. Al desmontar la escena se liberan el contexto, los materiales y las geometrías.
 
 ## Extensiones de 1.2
 

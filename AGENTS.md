@@ -27,3 +27,7 @@
 - Los índices 0 a 9 identifican los juegos. Los modos 10 y 11 son el reto diario y Supervivencia. Conserva los índices antiguos al ampliar el catálogo. El saldo se deduce de los aciertos y premios menos los objetos adquiridos.
 - En los cambios de lógica verifica las ocho combinaciones de entrada y respeta los circuitos equivalentes. Las sumas de cuatro y ocho bits tienen pruebas exhaustivas.
 - Mantén la importación del formato 1 de 1.3. Comprueba los dos destinos con `npm run build` y `npm run build:pages`. Revisa la ruta base, la caché y el manifiesto. Nunca incluyas copias de perfiles en el repositorio ni en la rama publicada.
+
+## Actualización 1.5
+
+Mantén la separación entre las cuentas y el perfil individual. Comprueba cambios de permisos en PostgreSQL aislado. No uses datos reales en pruebas. Verifica los modos con y sin WebGL. Nunca publiques invitaciones, códigos de grupo, informes, archivos de sesión ni claves privadas.

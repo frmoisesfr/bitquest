@@ -1,3 +1,5 @@
+import { ProgressLine } from './Learning'
+import { objective } from '../core/academy'
 import { goals } from '../core/journey'
 import { MissionsPrize, Challenges } from './Quests'
 import { SavedRounds, ReviewLink } from './Review'
@@ -35,11 +37,11 @@ function Hero() {
         {t('Mundo', 'World')} {w + 1}
       </div>
       <h2>{worlds[w]}</h2>
-      <p>{syllabus(l)[w]}</p>
+      <p>{objective(l, p.completed)}</p>
       <div className="heroProgress">
         <Meter max={5} value={done} />
         <span>
-          {done}/5 {t('lecciones', 'lessons')}
+          {done}/5 {t('etapas', 'stages')}
         </span>
       </div>
       <div className="heroChoices">
@@ -145,6 +147,7 @@ export function Dashboard() {
   return (
     <div className="dashboard">
       <Hero />
+      <ProgressLine />
       <SavedRounds />
       <div className="middle">
         <section className="flex flex-col">

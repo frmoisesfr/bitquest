@@ -1,0 +1,290 @@
+.learningLine,
+.learningLine button,
+.classTools,
+.syncLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.learningLine {
+  margin-top: -12px;
+  padding: 8px 18px;
+  flex-wrap: wrap;
+}
+.learningLine button {
+  text-align: left;
+  min-height: 44px;
+}
+.learningLine svg,
+.goal {
+  color: var(--link);
+}
+.learningLine small,
+.rankSteps small {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.syncLine {
+  flex-wrap: wrap;
+  color: var(--sub);
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+.syncLine button {
+  min-height: 40px;
+}
+.rankSteps,
+.switches {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.rankSteps > div,
+.bitModel,
+.classWeek button,
+.roster button {
+  background: var(--overlay);
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+}
+.rankSteps .obtained {
+  background: var(--soft);
+  color: var(--good);
+}
+.bitModel {
+  margin-inline: auto;
+  width: min(100%, 410px);
+  text-align: center;
+}
+.bitModel canvas {
+  width: 100%;
+  aspect-ratio: 5/2;
+  height: auto;
+}
+.bitModel output {
+  display: block;
+  color: var(--good);
+  font-weight: 750;
+  margin-top: 12px;
+}
+.switches {
+  margin-top: 8px;
+}
+.switches button {
+  background: var(--panel);
+  border-radius: 10px;
+  min-height: 46px;
+  font-size: 16px;
+}
+.switches button[aria-pressed='true'] {
+  background: #475ee0;
+  color: white;
+}
+.switches button[aria-pressed='true'] small {
+  color: white;
+}
+.classroom input {
+  font-size: 16px;
+  width: 100%;
+  min-width: 0;
+  margin-top: 6px;
+}
+.classroom label {
+  display: block;
+  font-weight: 700;
+}
+.classroom input[type='file'] {
+  padding: 8px 0;
+  white-space: normal;
+}
+.classroom summary {
+  color: var(--link);
+  font-weight: 750;
+}
+.classroom details[open] > * {
+  margin-top: 12px;
+}
+.teacher {
+  max-width: 1120px;
+  padding: clamp(12px, 3vw, 40px);
+  margin: auto;
+}
+.classTools {
+  flex-wrap: wrap;
+}
+.teacher h1 {
+  font-size: clamp(20px, 3vw, 28px);
+  margin-right: auto;
+  white-space: normal;
+}
+.teacher > .classTools {
+  margin-bottom: 22px;
+}
+.classChart {
+  display: grid;
+  grid-template-columns: minmax(170px, 28%) minmax(0, 1fr);
+  gap: clamp(14px, 3vw, 34px);
+  align-items: start;
+}
+.roster,
+.studentData {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.roster > div {
+  max-height: 70vh;
+  overflow: auto;
+  display: grid;
+  gap: 7px;
+  margin-top: 12px;
+}
+.roster button {
+  text-align: left;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.roster small {
+  display: block;
+  margin: 4px 0;
+}
+.roster button[aria-pressed='true'],
+.classWeek button[aria-pressed='true'] {
+  background: var(--soft);
+  border-color: var(--accent);
+}
+.classWeek {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.classWeek button {
+  padding: 6px 0;
+  border-radius: 8px;
+  font-size: 12px;
+}
+.classWeek button > div {
+  height: 94px;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  margin: 6px 0;
+}
+.classWeek i {
+  display: flex;
+  align-items: end;
+  width: 65%;
+  background: var(--err);
+  border-radius: 5px;
+}
+.classWeek i i {
+  background: var(--good);
+  width: 100%;
+}
+.studentData .track {
+  margin-top: 6px;
+}
+.studentData .stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.studentData .stats b {
+  font-size: clamp(16px, 3vw, 24px);
+}
+.studentData .stats > div {
+  padding: 10px 2px;
+}
+.studentData .stats small {
+  font-size: 12px;
+}
+.hero.living p {
+  max-width: 55%;
+}
+@media (max-width: 750px) {
+  .rankSteps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .classChart {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .roster > div {
+    max-height: 164px;
+  }
+  .classroom .pad {
+    padding: 16px;
+  }
+  .hero.living p {
+    max-width: 56%;
+  }
+}
+@media (max-width: 500px) {
+  .learningLine {
+    flex-wrap: nowrap;
+    gap: 4px;
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+  .learningLine button {
+    gap: 6px;
+  }
+  .learningLine small {
+    font-size: 11px;
+  }
+  .learningLine button svg {
+    width: 19px;
+  }
+  .learningLine button:first-child svg:last-child {
+    display: none;
+  }
+  .bitModel {
+    padding: 10px;
+  }
+  .switches button small {
+    display: block;
+    font-size: 12px;
+  }
+  .rankSteps > div {
+    font-size: 13px;
+    padding: 9px;
+  }
+}
+.skip:not(:focus) {
+  clip-path: inset(100%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  padding: 0;
+}
+.bitModel output {
+  font-size: clamp(15px, 3vw, 19px);
+}
+.hero.living h2 {
+  max-width: 60%;
+  overflow-wrap: anywhere;
+}
+.teacher h1 {
+  order: 0;
+}
+.studentData > small {
+  overflow-wrap: normal;
+}
+@media (max-width: 700px) {
+  .hero.living .bitSpot {
+    left: 63%;
+    width: 34%;
+    height: 60%;
+    top: 12%;
+  }
+  .bitTalk {
+    top: 0;
+    right: 60%;
+  }
+  .hero.living h2 {
+    max-width: 62%;
+  }
+  .roster > div {
+    max-height: 182px;
+  }
+}

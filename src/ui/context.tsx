@@ -10,12 +10,14 @@ export type Page =
   | 'achievements'
   | 'review'
   | 'profile'
+  | 'classroom'
   | 'bit'
   | 'settings'
   | 'welcome'
   | 'world'
   | 'session'
 export type State = {
+  online: boolean
   p: Progress
   set: Dispatch<SetStateAction<Progress>>
   go: (page: Page, id?: number) => void

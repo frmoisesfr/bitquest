@@ -1,4 +1,7 @@
 import { Bit, Duel } from './Adventure'
+import { objective } from '../core/academy'
+import { BitModel } from './BitModel'
+import { ranks, rankIndex } from '../core/progress'
 import { Player } from './Player'
 import { demo } from '../core/visuals'
 import { bosses } from '../core/guardians'
@@ -77,6 +80,7 @@ export function Session({ run: requested }: { run: Run }) {
   const [stage, stageSet] = useState<'intro' | 'playing' | 'end'>(
     !resume && (lesson || exam || timed || falling) ? 'intro' : 'playing',
   )
+  const [openingRank] = useState(() => rankIndex(p.xp))
   const [claimedOnOpen] = useState(p.journey.daily)
   const [firstWin] = useState(() => p.completed === world * 5 + 4)
   const index = prompts.length - 1
@@ -315,8 +319,12 @@ export function Session({ run: requested }: { run: Run }) {
           </div>
         </div>
         {exam && <Duel world={world} />}
+        {lesson && <b className="goal">{objective(l, world * 5 + unit)}</b>}
         <p className="reading">{body}</p>
         {lesson && <Player example={demo(world, unit)} auto />}
+        {lesson && (world === 0 || (world === 1 && unit < 2)) && (
+          <BitModel unit={world === 0 ? unit : 4} />
+        )}
         {example && (
           <div className="resultBox">
             <strong>{t('Ejemplo resuelto', 'Worked example')}</strong>
@@ -377,6 +385,25 @@ export function Session({ run: requested }: { run: Run }) {
             <small>XP</small>
           </div>
         </div>
+        {rankIndex(p.xp) > openingRank && (
+          <b className="good">
+            {t('Nuevo rango', 'New rank')} · {ranks(l)[rankIndex(p.xp)]}
+          </b>
+        )}
+        {(lesson || exam) && (
+          <div className="resultBox">
+            <b>
+              {t('Has practicado', 'You practiced')} ·{' '}
+              {lesson ? lessons(l, world)[unit][0] : worlds[world]}
+            </b>
+            <p>
+              {misses.length
+                ? t('Antes de seguir, refuerza ', 'Before moving on, review ') +
+                  conceptName(misses[0].topic, l)
+                : t('Siguiente objetivo', 'Next goal') + ' · ' + objective(l, world * 5 + unit + 1)}
+            </p>
+          </div>
+        )}
         {game === 10 && (
           <p className="good">
             {score >= 4
@@ -485,6 +512,7 @@ export function Session({ run: requested }: { run: Run }) {
           </strong>
         )}
       </div>
+      {lesson && <small className="goal">{objective(l, world * 5 + unit)}</small>}
       {mode === 'review' && (
         <div className="studyLabel">
           <span>{conceptName(q.topic, l)}</span>

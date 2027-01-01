@@ -143,6 +143,16 @@ export const passed = (run: Run, score: number, total: number) =>
   run.mode !== 'exam' || score >= Math.ceil(total * 0.8)
 export const bonus = (run: Run, score: number, total: number) =>
   run.mode === 'exam' && passed(run, score, total) ? 30 : run.mode === 'lesson' ? 10 : 0
+export function ranks(l: Lang) {
+  const t = trans(l)
+  return [
+    t('Aprendiz', 'Learner'),
+    t('Explorador', 'Explorer'),
+    t('Especialista', 'Specialist'),
+    t('Experto', 'Expert'),
+  ]
+}
+export const rankIndex = (xp: number) => Math.min(3, Math.floor(xp / 600))
 export const level = (p: Progress) => Math.floor(p.xp / 200) + 1
 export const accuracy = (ok: number, n: number) => (n ? Math.round((ok * 100) / n) : 0)
 export function badges(p: Progress) {

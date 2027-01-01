@@ -5,8 +5,22 @@
 1. Ejecuta `npm ci` y después `npm test`. Vitest recoge los archivos de `src/**/*.test.ts`.
 2. Ejecuta `npm run build` para revisar tipos y regenerar la PWA de producción.
 3. En macOS con Chrome en /Applications basta con `npm run e2e`. Para usar Chromium de Playwright instala `npx playwright install chromium` en entornos sin ese Chrome. La variable PW_CHANNEL permite seleccionar otro canal instalado.
-4. Para repetir la matriz completa, instala los otros motores con `npx playwright install firefox webkit` y ejecuta `PW_ALL=1 npm run e2e`. Cada motor ejecuta los mismos 41 casos.
+4. Para repetir la matriz completa, instala los otros motores con `npx playwright install firefox webkit` y ejecuta `PW_ALL=1 npm run e2e`. Cada motor ejecuta los mismos 43 casos.
 5. Playwright usa 127.0.0.1 en el puerto 4173 y reutiliza el servidor si ya existe. Comprueba que corresponde a este proyecto. Para investigar un fallo, abre su traza con `npx playwright show-trace ruta-al-archivo.zip`.
+
+## Resultado de 1.5
+
+| Verificación | Resultado |
+| --- | --- |
+| Vitest | 219 pruebas superadas, incluidas las transacciones en PostgreSQL mediante PGlite |
+| Compilaciones | TypeScript y Vite correctos en la raíz y en /bitquest/, con 51 entradas de precaché |
+| Playwright | 129 pruebas superadas, 43 por motor en Chrome, Firefox y WebKit |
+| Aula real | Registro por invitación, inicio de sesión, respuesta, sincronización entre navegadores, recuperación tras recargar, consulta del profesor y cierre de sesión |
+| Presentación | Inicio, registro y perfil a 320, 360, 390, 430, 700, 768, 1024 y 1440 píxeles |
+
+Se usaron cuentas de prueba y contextos aislados. Los cuatro procedimientos privados rechazaron consultas sin sesión. La prueba local de PostgreSQL cubre grupos distintos, reutilización de invitación, códigos renovados y escrituras concurrentes. El disparador comprueba los metadatos al confirmar la transacción, después del alta de Auth. La navegación recupera los cambios de ruta que llegan durante el arranque sin red.
+
+Las escenas se verificaron con WebGL en Chrome y con alternativa accesible al desactivarlo. Vite avisa del tamaño del módulo 3D de carga diferida, de unos 131 kB comprimidos. Las pruebas de emulación no sustituyen un piloto en móviles reales.
 
 ## Resultado de 1.4
 

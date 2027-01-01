@@ -87,7 +87,7 @@ function validateRun(r: Run, completed: number) {
       kind === 'focus'
         ? topics.length === 3 && new Set(topics).size === 1
         : kind === 'diagnostic'
-          ? topics.length >= 4 && topics.length <= 6
+          ? topics.length >= 4 && topics.length <= 8
           : kind === 'mistakes'
             ? topics.length >= 3 && topics.length <= 6
             : (kind === 'scheduled' || kind === 'extra') && topics.length === 5,
@@ -131,7 +131,7 @@ function validateRound(item: Checkpoint, p: Progress) {
     check(prompt.boss === (run.mode === 'exam' && i === 4 ? run.world : undefined))
   })
 }
-function validate(p: Progress) {
+export function validate(p: Progress) {
   fields(p, Object.keys(initial()))
   check(typeof p.name === 'string' && p.name.length <= 18 && ['es', 'en'].includes(p.lang))
   check([p.light, p.motion, p.sound].every((v) => typeof v === 'boolean'))

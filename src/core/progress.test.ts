@@ -73,6 +73,6 @@ it('Master Quest combina las cuatro bases y texto en el examen', () => {
   const questions = Array.from({ length: 5 }, (_, i) =>
     generate({ ...exam, world: 5 }, i, 0, 'es', () => 0.5),
   )
-  expect(questions.map((q) => q.source)).toEqual([2, 10, 16, 8, 16])
+  expect(questions.map((q) => q.source)).toEqual([8, 10, 2, 8, 16])
   expect(questions[2].target).toBe('ASCII')
 })

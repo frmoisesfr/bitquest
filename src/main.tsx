@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
+  GraduationCap,
   Bot,
   ArrowLeft,
   ChartNoAxesColumn,
@@ -26,6 +27,10 @@ import { Review } from './ui/Review'
 import { priority } from './core/review'
 import './laboratory.css'
 import './update.css'
+import './learning.css'
+import { connect, logout, writer, type Account, type Sync } from './classroom/cloud'
+import { Classroom, Teacher } from './classroom/Classroom'
+import { ranks, rankIndex } from './core/progress'
 import { Wardrobe } from './ui/Quests'
 import { trans } from './core/engine'
 import { worlds, type Run } from './core/academy'
@@ -47,6 +52,7 @@ function load() {
   }
 }
 const icons = {
+  classroom: GraduationCap,
   home: House,
   academy: Map,
   review: Telescope,
@@ -63,11 +69,14 @@ function route(completed: number) {
     return { page: 'world' as Page, world: Number(num) }
   return { page: (Object.hasOwn(icons, raw) || raw === 'welcome' ? raw : 'home') as Page, world: 0 }
 }
-function App() {
-  const [p, set] = useState(load),
+function App({ account }: { account: Account | null }) {
+  const [sync, status] = useState<Sync>('saved')
+  const [push] = useState(() => (account ? writer(account, status) : null))
+  const [p, set] = useState(() => account?.profile ?? load()),
     [saved, save] = useState(storageOK)
   const incoming = useRef<Progress | null>(null)
   const [external, showExternal] = useState(false)
+  const initialHash = useRef<string | null>(location.hash)
   const [screen, navigate] = useState(() => route(p.completed)),
     [run, play] = useState<Run | null>(null)
   const [round, roundSet] = useState(0),
@@ -79,6 +88,7 @@ function App() {
   const menuRef = useRef<HTMLDivElement>(null),
     sideRef = useRef<HTMLElement>(null)
   const titles = {
+    classroom: t('Mi aula', 'Classroom'),
     home: t('Inicio', 'Home'),
     academy: t('Academia', 'Academy'),
     review: t('Repaso', 'Review'),
@@ -110,6 +120,10 @@ function App() {
   useEffect(() => {
     document.documentElement.lang = p.lang
     document.documentElement.className = (p.light ? 'light' : 'dark') + (p.motion ? '' : ' still')
+    if (push) {
+      if (p !== account?.profile) void push(p)
+      return
+    }
     if (incoming.current === p) return
     if (storageOK)
       try {
@@ -120,6 +134,7 @@ function App() {
       }
   }, [p])
   useEffect(() => {
+    if (account) return
     // Other tabs may restore a backup or answer the same saved question. Read
     // the latest snapshot once and leave stale rounds before they can score again.
     function onStorage(event: StorageEvent) {
@@ -150,6 +165,9 @@ function App() {
       show(false)
     }
     window.addEventListener('hashchange', sync)
+    // An offline launch may receive a new fragment between the first render and this subscription.
+    if (initialHash.current !== null && location.hash !== initialHash.current) sync()
+    initialHash.current = null
     return () => window.removeEventListener('hashchange', sync)
   }, [p.completed])
   useEffect(() => {
@@ -197,6 +215,7 @@ function App() {
     navigate({ page: to, world: id })
   }
   function restore(profile: Progress) {
+    if (account) throw Error('classroom')
     const next = refresh(profile)
     localStore.save(next)
     storageOK = true
@@ -212,6 +231,7 @@ function App() {
   const due = priority(p.journal).due.length
   const name = p.name || t('explorador', 'explorer')
   const content = {
+    classroom: <Classroom account={account} sync={sync} />,
     home: <Dashboard />,
     academy: <Worlds />,
     review: <Review />,
@@ -249,7 +269,7 @@ function App() {
       reducedMotion={p.motion ? 'never' : 'always'}
       transition={{ duration: p.motion ? 0.22 : 0 }}
     >
-      <Context.Provider value={{ p, set, go, start, world, restore }}>
+      <Context.Provider value={{ p, set, go, start, world, restore, online: !!account }}>
         <a
           href="#main"
           className="skip"
@@ -290,16 +310,7 @@ function App() {
                   <strong>
                     {t('Nivel', 'Level')} {level(p)}
                   </strong>
-                  <small>
-                    {
-                      [
-                        t('Aprendiz', 'Learner'),
-                        t('Explorador', 'Explorer'),
-                        t('Especialista', 'Specialist'),
-                        t('Experto', 'Expert'),
-                      ][Math.min(3, Math.floor((level(p) - 1) / 3))]
-                    }
-                  </small>
+                  <small>{ranks(p.lang)[rankIndex(p.xp)]}</small>
                 </span>
               </span>
               <Meter value={p.xp % 200} max={200} />
@@ -375,6 +386,7 @@ function App() {
                   </button>
                   {drop && (
                     <div className="card dropdown">
+                      <button onClick={() => go('classroom')}>{titles.classroom}</button>
                       <button onClick={() => go('profile')}>{titles.profile}</button>
                       <button onClick={() => go('welcome')}>
                         {t('Bienvenida e idioma', 'Welcome and language')}
@@ -385,6 +397,29 @@ function App() {
                 </div>
               </div>
             </header>
+            {account && (
+              <div className="syncLine" role="status">
+                <button className="link" onClick={() => go('classroom')}>
+                  {account.alias} · {titles.classroom}
+                </button>
+                {sync === 'saved' ? (
+                  t('Guardado', 'Saved')
+                ) : sync === 'saving' ? (
+                  t('Guardando…', 'Saving…')
+                ) : sync === 'conflict' ? (
+                  <button onClick={() => location.reload()}>
+                    {t(
+                      'Cambios en otro dispositivo. Recargar su versión',
+                      'Changes on another device. Load its version',
+                    )}
+                  </button>
+                ) : (
+                  <button onClick={() => push?.(p)}>
+                    {t('Sin guardar · Reintentar', 'Unsaved · Retry')}
+                  </button>
+                )}
+              </div>
+            )}
             {external && (
               <div role="status" className="externalUpdate">
                 <span>
@@ -423,4 +458,19 @@ function App() {
     </MotionConfig>
   )
 }
-createRoot(document.getElementById('root')!).render(<App />)
+const root = createRoot(document.getElementById('root')!)
+connect()
+  .then((account) =>
+    root.render(account?.code ? <Teacher account={account} /> : <App account={account} />),
+  )
+  .catch(() => {
+    root.render(
+      <div className="teacher card pad stack">
+        <p>Sin conexión al aula · Classroom unavailable</p>
+        <button className="primary" onClick={() => location.reload()}>
+          Reintentar · Retry
+        </button>
+        <button onClick={logout}>Cerrar sesión · Sign out</button>
+      </div>,
+    )
+  })

@@ -54,3 +54,11 @@ Las nueve destrezas nuevas comprenden los ocho objetivos de los dos mundos y el 
 2. En Suma observa 7 + 1 con cuatro bits. El registro contiene 1000, que representa 8 sin signo o −8 con signo. Compara el desbordamiento con el caso 15 + 1 sin signo. Repite con ocho bits.
 3. En Valores convierte 1 KiB a KB y después 1,5 KiB a bytes. Se usa KB como etiqueta para 1000 bytes y KiB para 1024 bytes.
 4. En RGB introduce FF8000 y predice el resultado de subir el azul al máximo. Cada canal usa ocho bits.
+
+## Revisión de la curva en 1.5
+
+El objetivo visible en Inicio se conserva al abrir la lección. El alumno cuenta todas las posiciones de 0101, después identifica los bits activos y, por último, comprueba los pesos sumando cubos. El ejercicio de longitud crece de cuatro a seis bits. La lectura de un byte avanza de seis a ocho bits. Octal y hexadecimal exigen varios grupos en las unidades avanzadas. La lectura con signo contrasta un positivo, un negativo corto y otro de ocho bits.
+
+Los desafíos usan direcciones que se han trabajado. Master Quest recupera un mensaje binario antes de resolver el puente entre bases. Los juegos mixtos permiten explorar contenidos posteriores y no abren etapas. Los resultados separan práctica y dominio. Antes de avanzar se identifica el error prioritario y se ofrece una ronda de recuperación.
+
+El análisis corresponde a recorridos simulados. Para el piloto conviene observar cuándo se confunde longitud con valor, cuántos intentos requiere la primera agrupación y qué alumno conserva el método en un ejemplo nuevo una semana después.
