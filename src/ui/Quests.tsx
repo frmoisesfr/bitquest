@@ -166,6 +166,8 @@ export function Wardrobe() {
     t('Bit estelar', 'Stellar Bit'),
     t('Bit cuántico', 'Quantum Bit'),
     t('Bit cósmico', 'Cosmic Bit'),
+    t('Bit solar', 'Solar Bit'),
+    t('Bit infinito', 'Infinite Bit'),
   ]
   const icons = [
     Palette,
@@ -179,6 +181,9 @@ export function Wardrobe() {
     Palette,
     Palette,
     Crown,
+    Palette,
+    WandSparkles,
+    Sparkles,
   ]
   return (
     <div className="closet">
@@ -192,12 +197,33 @@ export function Wardrobe() {
             {coins(p)}
           </strong>
         </div>
-        <div className="showcase">
+        <div className={'showcase room' + p.room}>
           <Robot>
             <Bit pose="idle" />
           </Robot>
         </div>
         <h2>{names[stage]}</h2>
+        <label>
+          {t('Mi laboratorio', 'My lab')}{' '}
+          <select
+            value={p.room}
+            onChange={(e) => {
+              const room = +e.target.value
+              set((o) => ({ ...o, room }))
+            }}
+          >
+            {[
+              t('Órbita', 'Orbit'),
+              t('Volcán', 'Volcano'),
+              t('Océano', 'Ocean'),
+              t('Neón', 'Neon'),
+            ].map((r, i) => (
+              <option value={i} key={r}>
+                {r}
+              </option>
+            ))}
+          </select>
+        </label>
         <div className="phaseBar">
           {phases.map((xp, i) => (
             <div key={i} className={p.xp >= xp ? 'lit' : ''}>

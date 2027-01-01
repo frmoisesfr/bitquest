@@ -59,7 +59,7 @@ export function validReport(r: Report) {
     typeof r.alias !== 'string' ||
     !/^[a-zA-Z0-9_-]{3,18}$/.test(r.alias) ||
     !count(r.xp) ||
-    !count(r.completed, 75) ||
+    !count(r.completed, 100) ||
     !count(r.attempts) ||
     !count(r.correct, r.attempts) ||
     !(r.last === '' || date(r.last)) ||

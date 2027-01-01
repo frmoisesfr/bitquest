@@ -4,11 +4,13 @@ import { evolution } from '../core/journey'
 import type { island, Island, Pose } from './island'
 type Scene = Awaited<ReturnType<typeof island>>
 export function Robot({
+  top = false,
   map,
   pose,
   delay,
   children,
 }: {
+  top?: boolean
   map?: Island
   pose?: Pose
   delay?: number
@@ -19,17 +21,20 @@ export function Robot({
     api = useRef<Scene>(undefined)
   const [ready, show] = useState(false)
   const stage = evolution(p.xp),
+    motion = p.motion && !p.battery,
     gear = p.journey.equipped.join(',')
   useEffect(() => {
     show(false)
     let live = true
     const el = ref.current!
-    const lost = () => show(false)
+    const lost = () => {
+      if (live) show(false)
+    }
     el.addEventListener('webglcontextlost', lost)
     import('./island')
       .then(async ({ island }) => {
         if (!live) return
-        const scene = await island(el, map, p.motion, gear ? gear.split(',').map(Number) : [], stage)
+        const scene = await island(el, map, motion, gear ? gear.split(',').map(Number) : [], stage, top)
         if (!live) {
           scene.dispose()
           return
@@ -46,13 +51,13 @@ export function Robot({
       api.current?.dispose()
       api.current = undefined
     }
-  }, [map, p.motion, gear, stage])
+  }, [map, motion, gear, stage, top])
   useEffect(() => {
     if (ready && pose) api.current?.update(pose, delay)
-  }, [ready, pose, delay, map, gear, stage, p.motion])
+  }, [ready, pose, delay, map, gear, stage, motion])
   return (
     <span className={'robotScene ' + (ready ? 'loaded' : '')}>
-      <canvas key={JSON.stringify([map, gear, stage, p.motion])} ref={ref} aria-hidden="true" />
+      <canvas key={JSON.stringify([map, gear, stage, motion, top])} ref={ref} aria-hidden="true" />
       {children}
     </span>
   )

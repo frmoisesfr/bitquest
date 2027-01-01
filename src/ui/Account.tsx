@@ -1,4 +1,5 @@
 import { Passport } from './Learning'
+import { Portfolio } from './Portfolio'
 import { Milestones } from './Milestones'
 import { Calendar } from './Quests'
 import { Backup } from './Backup'
@@ -39,10 +40,24 @@ export function Achievements() {
         {list.map(({ title, desc, earned }, i) => {
           const Icon = [Star, Target, Flame, Orbit, Medal, Timer, Rocket, Trophy, Award][i % 9]
           return (
-            <section className={'card badge ' + (earned ? 'earned' : '')} key={title}>
+            <section
+              data-rarity={i >= 80 ? 3 : i >= 45 ? 2 : i >= 15 ? 1 : 0}
+              className={'card badge ' + (earned ? 'earned' : '')}
+              key={title}
+            >
               <Icon size={42} />
               <h3>{title}</h3>
               <p>{desc}</p>
+              <small>
+                {
+                  [
+                    t('Común', 'Common'),
+                    t('Especial', 'Special'),
+                    t('Épica', 'Epic'),
+                    t('Legendaria', 'Legendary'),
+                  ][i >= 80 ? 3 : i >= 45 ? 2 : i >= 15 ? 1 : 0]
+                }
+              </small>
               <small className="flex items-center gap-2">
                 {earned ? (
                   <>
@@ -69,7 +84,7 @@ export function Profile() {
     [p.xp, 'XP'],
     [p.attempts ? accuracy(p.correct, p.attempts) + '%' : '—', t('Precisión', 'Accuracy')],
     [p.correct + '/' + p.attempts, t('Aciertos', 'Correct')],
-    [p.completed + '/75', t('Etapas', 'Stages')],
+    [p.completed + '/100', t('Etapas', 'Stages')],
     [p.bestStreak, t('Mejor racha', 'Best streak')],
     [p.history.reduce((total, d) => total + d.reviews, 0), t('Repasos recientes', 'Recent reviews')],
   ]
@@ -105,6 +120,7 @@ export function Profile() {
         </p>
       </section>
       <Passport />
+      <Portfolio />
       <Mastery />
       <Calendar />
       <Milestones />
@@ -192,6 +208,7 @@ export function Settings() {
       <Language />
       {(
         [
+          { key: 'battery', label: t('Ahorro de batería', 'Battery saver'), Icon: Zap },
           { key: 'light', label: t('Modo claro', 'Light mode'), Icon: Moon },
           { key: 'sound', label: t('Sonidos', 'Sound effects'), Icon: Volume2 },
           { key: 'motion', label: t('Animaciones', 'Animations'), Icon: Zap },

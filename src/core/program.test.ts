@@ -1,6 +1,7 @@
 import { it, expect } from 'vitest'
 import { starTargets, instructionCount, execute, examplesFor } from './program'
 import maps from './islands.json'
+import { islands, design, initialBoard, validBoard } from './isle'
 import { readFileSync } from 'node:fs'
 const paths = [...readFileSync('design/BuildIslands.cs', 'utf8').matchAll(/"([NSEW]+)"/g)].map(
   (v) => v[1],
@@ -84,3 +85,32 @@ for (const s of [
   'PRINT missing',
 ])
   it('rechaza ' + s, () => expect(() => execute(s, 'es')).toThrow())
+
+it('50 islas distintas y un tablero editable', () => {
+  expect(new Set(islands.map((v) => JSON.stringify(v.map))).size).toBe(50)
+  expect(validBoard(initialBoard)).toBe(true)
+  expect(design(initialBoard).target).toBe(24)
+  expect(validBoard(initialBoard.replace('G', 'P'))).toBe(false)
+})
+islands.forEach(({ map, solution }, i) =>
+  it('BitBot avanzado ' + (31 + i), () => {
+    const trace = execute(solution.join('\n'), 'en', '', map)
+    expect(trace.frames.at(-1)?.win).toBe(true)
+    expect(instructionCount(trace.op)).toBeLessThanOrEqual(starTargets[i + 30])
+  }),
+)
+it('sensores y activación en español', () => {
+  const first = islands[10].map
+  expect(execute('SI HAY PLATAFORMA\nESPERAR\nFIN SI\nAVANZAR', 'es', '', first).frames.at(-1)?.x).toBe(
+    1,
+  )
+  const second = islands[30].map
+  expect(
+    execute(
+      'SI HAY PUERTA\nCAMBIAR ROBOT\nAVANZAR\nCAMBIAR ROBOT\nFIN SI\nSI PUERTA ABIERTA\nAVANZAR\nFIN SI',
+      'es',
+      '',
+      second,
+    ).frames.at(-1)?.x,
+  ).toBe(1)
+})

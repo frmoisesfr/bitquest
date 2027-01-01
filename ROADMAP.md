@@ -53,7 +53,10 @@ Medir el uso de tareas y varias clases por docente. Valorar conciliación sin co
 
 BitBot, pseudocódigo bilingüe, cuatro mundos, cinco juegos, tutor con tres pistas, pruebas de retención, certificados de práctica y exámenes autocorregidos. La proyección permite explicar un concepto sin mostrar el listado de clase.
 
+## Versión 1.8 · Python y proyectos de aula
+
+Cinco mundos de programación con prácticas de transferencia, Python local con trazas, 80 islas de BitBot, perfil con vitrina, entrega de código, casos de prueba, rúbricas, comentarios privados, informes trimestrales y certificados internos verificables.
+
 ## Líneas propuestas
 
-- **1.8**. Evaluación de proyectos de programación.
 - **2.0**. Evaluar la integración con centros.

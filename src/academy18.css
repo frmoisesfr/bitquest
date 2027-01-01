@@ -1,0 +1,286 @@
+.launchpad {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.launchpad a {
+  min-width: 0;
+  padding: 13px clamp(8px, 1vw, 17px);
+}
+.launchpad small {
+  display: block;
+  margin-left: 0;
+}
+.pyLink b {
+  display: grid;
+  place-items: center;
+  min-width: 37px;
+  height: 37px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #2c68d9 55%, #ffd646 56%);
+  color: white;
+  text-shadow: 0 1px 5px #1c2149;
+  font: 800 17px monospace;
+}
+.launchpad a:last-child {
+  background: radial-gradient(ellipse at 2% 110%, #6654ff36, transparent 65%), var(--panel);
+  border-color: #a893f247;
+}
+.launchpad a:last-child svg:first-child {
+  background: linear-gradient(145deg, #a488ff, #5135c5);
+}
+@media (max-width: 680px) {
+  .launchpad a {
+    display: grid;
+    place-items: center;
+    gap: 6px;
+    text-align: center;
+    padding: 11px 1px;
+    font-size: clamp(0.65rem, 3vw, 0.83rem);
+  }
+  .launchpad small,
+  .launchpad svg:last-child {
+    display: none;
+  }
+}
+.varChip,
+.miniCode .hot {
+  background: #45c2b21a;
+  padding: 8px 11px;
+  color: var(--good);
+  box-shadow: inset 0 0 0 1px #54d4bd44;
+  border-radius: 10px;
+}
+.pythonLab,
+.projectHub {
+  container: studio / inline-size;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.pyGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.pythonLab .classAct,
+.projectHub .classAct {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.pythonLab :is(.classAct, .classTools) > *,
+.projectHub .classAct > *,
+.pyGrid > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.pythonLab .classAct input,
+.pythonLab .classAct select,
+.projectHub .classAct label {
+  width: 140px;
+  flex: 1 1 124px;
+}
+.pythonLab textarea,
+.projectHub textarea {
+  display: block;
+  background: var(--overlay);
+  padding: 12px;
+  border: 1px solid #878ab36b;
+  color: inherit;
+  width: 100%;
+  border-radius: 12px;
+  min-height: 74px;
+  font: 1rem/1.5 monospace;
+  resize: vertical;
+}
+.pyMount,
+.projectHub pre,
+.pythonLab pre {
+  background: #11172b;
+  color: #b1fee5;
+  border: 1px solid #6784cd52;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.pyMount .cm-editor {
+  font-size: 16px;
+  min-height: 236px;
+  max-height: 52vh;
+  background: linear-gradient(120deg, #121c32, #101325);
+  padding: 10px 0;
+}
+.pyMount .cm-editor .cm-gutters {
+  background: transparent;
+}
+.pyMount .cm-editor .cm-content {
+  font-family: ui-monospace, Menlo, monospace;
+}
+.pyMount .cm-scroller {
+  overflow: auto;
+}
+.pythonLab pre,
+.projectHub pre {
+  white-space: pre-wrap;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  padding: 16px;
+  margin-block: 8px;
+  max-height: 320px;
+  line-height: 1.55;
+}
+.pyOut {
+  min-height: 104px;
+}
+.keyRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin: 9px 0;
+}
+.keyRow button.secondary {
+  padding: 0;
+  min-height: 40px;
+  flex: 1 0 35px;
+  font: 700 17px monospace;
+}
+.projectHub {
+  padding-block: 18px;
+  border-block: 1px solid #929cb330;
+}
+.projectHub :is(summary, p, label, form) {
+  padding-block: 7px;
+  white-space: pre-wrap;
+}
+.projectHub details {
+  background: var(--overlay);
+  padding: 12px;
+  border-radius: 13px;
+  min-width: 0;
+}
+.projectHub :is(select, input, textarea, .secondary, .primary),
+.classroom :is(details input, select) {
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+}
+.projectHub progress {
+  max-width: 55%;
+  accent-color: #00bfa3;
+}
+.projectHub time {
+  color: var(--link);
+}
+.projectHub code,
+.projectHub pre,
+.pythonLab code {
+  word-break: break-word;
+}
+.projectHub summary {
+  cursor: pointer;
+}
+@container studio (width < 700px) {
+  .pyGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pythonLab .classAct > * {
+    flex: auto;
+  }
+  .projectHub :is(label, select) {
+    display: block;
+    width: 100%;
+  }
+}
+@media (max-width: 740px) {
+  .pyGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) and (min-width: 640px) {
+  .pythonLab > .pyGrid,
+  .studio .studioGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pyMount .cm-editor {
+    min-height: 130px;
+  }
+  .island .robotScene {
+    height: 56vh;
+  }
+}
+.builder {
+  display: grid;
+  grid-template-columns: minmax(0, 310px);
+  gap: 8px;
+  justify-content: center;
+}
+.builder > div {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+.builder button:not(.link) {
+  border-radius: 9px;
+  background: var(--overlay);
+  border: 1px solid #638be050;
+  color: var(--link);
+  aspect-ratio: 1;
+  font-size: 17px;
+  font-weight: 800;
+}
+.personal {
+  display: grid;
+  place-items: center;
+  height: 225px;
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 120%, #4748b9, #121834);
+}
+.personal .robotScene {
+  width: 100%;
+  height: 218px;
+}
+.room1:is(.personal, .showcase, .island) {
+  background:
+    radial-gradient(ellipse at 12% 110%, #ff7b32, #b3304324 43%, transparent 60%),
+    linear-gradient(32deg, #681336, #1e1533 70%);
+}
+.room2:is(.personal, .showcase, .island) {
+  background:
+    repeating-radial-gradient(ellipse at 75% -45%, transparent 25px, #40cdeb14 40px, transparent 70px),
+    linear-gradient(#077990, #0c1541);
+}
+.room3:is(.personal, .showcase, .island) {
+  background:
+    linear-gradient(90deg, #cf66ee17 1px, transparent 1px) 0 0/24px 24px,
+    linear-gradient(#cb72de19 1px, transparent 1px) 0 0/24px 24px,
+    linear-gradient(125deg, #160f42, #6d2390);
+}
+.badge.earned[data-rarity='3'] {
+  border-color: #ffc458;
+  background-image: linear-gradient(135deg, #e6971a25, transparent);
+}
+.badge.earned[data-rarity='2'] {
+  border-color: #986afa;
+}
+.badge.earned[data-rarity='1'] {
+  border-color: #21ccb4;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.still) .badge.earned svg:first-child {
+    animation: award18 3s ease-in-out infinite alternate;
+  }
+}
+@keyframes award18 {
+  to {
+    transform: translateY(-3px) rotate(6deg);
+    filter: drop-shadow(0 3px 6px #d39146a6);
+  }
+}
+.advancedQ {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.classroom :is(details, .classTools) {
+  overflow-wrap: anywhere;
+}

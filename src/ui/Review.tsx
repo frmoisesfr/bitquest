@@ -431,7 +431,7 @@ export function Mastery() {
   const { ordered } = priority(p.journal)
   const learned = ordered.filter((c) => consolidated(p.journal[c])).length
   const [group, change] = useState(
-    ordered.length ? groupOf(ordered[0]) : Math.min(14, Math.floor(p.completed / 5)),
+    ordered.length ? groupOf(ordered[0]) : Math.min(19, Math.floor(p.completed / 5)),
   )
   return (
     <section className="card pad stack mastery">

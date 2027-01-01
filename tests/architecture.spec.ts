@@ -32,7 +32,7 @@ for (const name of [...arcade, ...codeGames])
     await round(page, 6)
     await expect(page.getByText('100%')).toBeVisible()
   })
-test('continúa el curso de 1.5 hasta completar 75 etapas', async ({ page }) => {
+test('continúa el curso de 1.5 hasta completar 100 etapas', async ({ page }) => {
   test.setTimeout(195000)
   await page.goto('/')
   await page.locator('.hero').waitFor()
@@ -47,15 +47,15 @@ test('continúa el curso de 1.5 hasta completar 75 etapas', async ({ page }) => 
   })
   await page.reload()
   await page.locator('.hero .primary').first().click({ timeout: 5000 })
-  for (let i = 40; i < 75; i++) {
+  for (let i = 40; i < 100; i++) {
     const u = i % 5
     await click(page, u === 4 ? 'Empezar reto' : 'Practicar')
     await round(page, u === 4 ? 5 : 3)
-    if (i < 74)
+    if (i < 99)
       await click(page, u === 4 ? 'Siguiente mundo' : u === 3 ? 'Desafío final' : 'Siguiente lección')
   }
   await click(page, 'Mi progreso')
-  await expect(page.locator('.stats')).toContainText('75/75')
+  await expect(page.locator('.stats')).toContainText('100/100')
 })
 test('laboratorio móvil y pasos de CPU', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 })

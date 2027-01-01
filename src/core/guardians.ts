@@ -15,6 +15,11 @@ export const bosses = [
   'Mutator',
   'Branch',
   'Infinity',
+  'Lambda',
+  'Vector',
+  'Glyph',
+  'Pivot',
+  'Monty',
 ]
 export const hues = [
   '#57ffad',
@@ -32,6 +37,11 @@ export const hues = [
   '#ee83d6',
   '#f4be5c',
   '#68b9ff',
+  '#48e9bc',
+  '#f9b252',
+  '#cd95ff',
+  '#4ecbfa',
+  '#ffd443',
 ]
 export function traits(l: Lang) {
   const t = trans(l)
@@ -99,6 +109,11 @@ export function traits(l: Lang) {
     ['aux', t('Conserva el valor original.', 'Preserve the original value.')],
     ['IF', t('Elige una sola rama.', 'Choose one branch.')],
     ['∞', t('Comprueba cuándo detenerte.', 'Check when to stop.')],
+    ['f(g)', t('Resuelve primero la función interior.', 'Evaluate the inner function first.')],
+    ['Σ', t('Suma cada celda una vez.', 'Add each cell once.')],
+    ['Aa', t('Distingue las mayúsculas.', 'Respect case.')],
+    ['⇆', t('Sigue el mayor en cada par.', 'Follow the larger value in each pair.')],
+    ['+=', t('Parte del marcador inicial.', 'Start from the initial score.')],
   ]
 }
 export const trophies = (completed: number) => Math.floor(completed / 5)

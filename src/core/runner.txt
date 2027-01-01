@@ -1,0 +1,63 @@
+// Classic worker in an opaque sandbox. Only packaged runtime files are provided.
+self.onmessage = async ({data:{files,source,inputs,debug}})=>{
+ const send=self.postMessage.bind(self)
+ self.onmessage=null
+ try{
+ const get=url=>{const key=String(url).split('/').pop();if(!Object.hasOwn(files,key))throw Error('Offline');return files[key]}
+ const scripts=self.importScripts.bind(self)
+ self.fetch=async url=>new Response(get(url),{headers:{'Content-Type':String(url).endsWith('.wasm')?'application/wasm':'application/octet-stream'}})
+ self.importScripts=url=>scripts(URL.createObjectURL(new Blob([get(url)],{type:'text/javascript'})))
+ importScripts('pyodide.js')
+ const py=await loadPyodide({indexURL:'https://python.invalid/',jsglobals:Object.create(null),fullStdLib:false})
+ send({ready:true})
+ const data=py.toPy({source,inputs,debug})
+ py.globals.set('_request',data)
+ const raw=py.runPython(String.raw`
+import sys, io, contextlib, json, traceback
+def _run(src, data, debug):
+    output = io.StringIO()
+    steps = []
+    error = ''
+    env = {'__name__':'__main__'}
+    oldin = sys.stdin
+    sys.stdin = io.StringIO(data)
+    count = 0
+    class Writer:
+        def write(self, text):
+            if output.tell() + len(text)>8000: raise RuntimeError('output > 8000')
+            return output.write(text)
+        def flush(self): pass
+    def trace(frame, event, arg):
+        nonlocal count
+        if frame.f_code.co_filename != 'main.py': return None
+        if event == 'line':
+            count += 1
+            if count > 50000: raise RuntimeError('> 50000 steps')
+            if debug and len(steps)<300:
+                # Reading f_locals during an inlined comprehension can write back a
+                # temporary loop variable in CPython 3.12. The module already has env.
+                scope = env if frame.f_code.co_name == '<module>' else frame.f_locals
+                vals = {k:repr(v)[:90] for k,v in list(scope.items())[:20] if not k.startswith('_') and type(v) in (str,int,float,list,tuple,bool,dict)}
+                steps.append([frame.f_lineno,vals,output.tell()])
+        return trace
+    try:
+        with contextlib.redirect_stdout(Writer()), contextlib.redirect_stderr(Writer()):
+            compiled=compile(src,'main.py','exec')
+            sys.settrace(trace)
+            exec(compiled,env)
+    except BaseException as ex:
+        sys.settrace(None)
+        line = getattr(ex,'lineno',None)
+        for f in traceback.extract_tb(ex.__traceback__):
+            if f.filename == 'main.py':line=f.lineno
+        error = ('L'+str(line)+' · ' if line else '')+type(ex).__name__+' · '+str(ex)[:230]
+    finally:
+        sys.settrace(None)
+        sys.stdin=oldin
+    if debug: steps.append([0,{k:repr(v)[:90] for k,v in list(env.items())[:20] if not k.startswith('_') and type(v) in (int,float,list,dict,str,bool,tuple)},output.tell()])
+    return {'output':output.getvalue(),'error':error,'steps':steps,'count':count}
+json.dumps([_run(_request['source'], data, _request['debug']) for data in _request['inputs']])
+`)
+ send({raw})
+ }catch(e){send({failure:String(e).slice(0,350)})}
+}

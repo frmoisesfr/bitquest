@@ -1,4 +1,5 @@
 import { Retention } from './Milestones'
+import { Plan } from './Portfolio'
 import { Coach } from './Coach'
 import { ProgressLine } from './Learning'
 import { objective } from '../core/academy'
@@ -28,7 +29,7 @@ import { Meter, runFor, useApp } from './context'
 
 function Hero() {
   const { t, l, p, start, go } = useApp()
-  const id = Math.min(p.completed, 74),
+  const id = Math.min(p.completed, 99),
     w = Math.floor(id / 5),
     done = p.completed - 5 * w
   return (
@@ -84,6 +85,11 @@ export function Games({ all = false }: { all?: boolean }) {
     t('Controla el semáforo', 'Control the lights'),
     t('Calcula cada vuelta', 'Trace each iteration'),
     t('Repara la línea', 'Repair the line'),
+    t('Ordena el podio', 'Sort the podium'),
+    t('Localiza la celda', 'Find the cell'),
+    t('Encadena funciones', 'Chain functions'),
+    t('Detecta intercambios', 'Spot swaps'),
+    t('Predice la salida', 'Predict the output'),
   ]
   return (
     <>
@@ -164,10 +170,16 @@ export function Dashboard() {
       <Hero />
       <ProgressLine />
       <div className="launchpad">
+        <a href="#lab/python" className="card pyLink">
+          <b>Py</b>
+          <span>
+            Python<small>{t('Editor y proyectos', 'Editor & projects')}</small>
+          </span>
+        </a>
         <a href="#lab/bitbot">
           <Gamepad2 />
           <span>
-            BitBot <small>3D · 30 {t('niveles', 'levels')}</small>
+            BitBot <small>3D · 80 {t('niveles', 'levels')}</small>
           </span>
           <ChevronRight />
         </a>
@@ -181,6 +193,7 @@ export function Dashboard() {
       </div>
       <SavedRounds />
       <Coach />
+      <Plan />
       <Retention />
       <div className="middle">
         <section className="flex flex-col">

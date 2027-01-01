@@ -10,14 +10,15 @@ import {
   Vector4,
   ConstantColor,
 } from 'three.quarks'
-export type Pose = { x: number; y: number; dir: number; taken: number[]; jump?: boolean; win?: boolean }
-export type Island = { size: number; walls: number[]; chips: number[]; target: number }
+import type { Island, Pose } from '../core/isle'
+export type { Island, Pose } from '../core/isle'
 export async function island(
   canvas: HTMLCanvasElement,
   map: Island | undefined,
   motion: boolean,
   gear: number[],
   stage: number,
+  top = false,
 ) {
   const small = matchMedia('(max-width:680px)').matches || navigator.hardwareConcurrency <= 4
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: !small })
@@ -32,13 +33,14 @@ export async function island(
   sun.position.set(-5, 9, 6)
   rim.position.set(6, 2, -5)
   scene.add(sun, rim, new T.HemisphereLight(0xdaecff, 0xa9a0ff, 1.9), model)
-  const suit = gear.find((id) => [0, 1, 2, 8, 9].includes(id)) ?? -1
+  const suit = gear.find((id) => [0, 1, 2, 8, 9, 11].includes(id)) ?? -1
   const palette: Record<number, number> = {
     0: 0x1ac4a9,
     1: 0xdd4aa7,
     2: 0xff9f28,
     8: 0xe32d51,
     9: 0x233359,
+    11: 0x50fad4,
   }
   model.traverse((o) => {
     if (o instanceof T.Mesh && o.material.name === 'Suit' && suit >= 0)
@@ -95,20 +97,43 @@ export async function island(
   if (gear.includes(3))
     mesh(head, new RoundedBoxGeometry(1.38, 0.13, 0.48, 2, 0.06), 0, 0.41, 0.53, 0x1a5dbe)
   if (gear.includes(5)) mesh(head, new T.ConeGeometry(0.73, 0.7, 9), 0, 0.76, 0, 0x742dc9)
+  if (stage >= 6)
+    mesh(model, new T.TorusGeometry(1.13, 0.038, 8, 50), 0, 0.76, 0, 0xffcb49, true).rotation.x = 1.65
+  if (stage >= 7)
+    for (const d of [-1, 1])
+      mesh(model, new T.TorusGeometry(0.36, 0.055, 8, 40), d * 0.36, 2.95, 0, 0x71ffd9, true)
+  if (gear.includes(12))
+    for (const d of [-1, 1]) mesh(head, new T.SphereGeometry(0.12), d * 0.6, 0.71, 0, 0x65ffcb, true)
   if (gear.includes(10))
     for (const d of [-1, 1])
       mesh(head, new T.ConeGeometry(0.16, 0.42, 5), d * 0.52, 0.66, 0, 0xff906e).rotation.z = -d * 0.28
   const n = map?.size ?? 1,
     offset = (n - 1) / 2
+  let gate: T.Mesh | undefined, lift: T.Mesh | undefined, helper: T.Group | undefined
+  const portals: T.Mesh[] = []
   const gems = new Map<number, T.Mesh>()
   let controls: OrbitControls | undefined
   if (map) {
-    camera.position.set(3.2, 8.5, 8)
+    camera.position.set(top ? 0 : 3.2, top ? 11 : 8.5, top ? 0.01 : 8)
+    if (map.helper !== undefined) {
+      helper = new T.Group()
+      scene.add(helper)
+      mesh(helper, new RoundedBoxGeometry(0.61, 0.53, 0.52, 3, 0.12), 0, 0.41, 0, 0xff983a)
+      mesh(helper, new RoundedBoxGeometry(0.43, 0.2, 0.08, 2, 0.04), 0, 0.44, 0.27, 0x243264)
+      mesh(helper, new T.CylinderGeometry(0.28, 0.2, 0.1), 0, 0.14, 0, 0x69fcfd, true)
+    }
+    const colors = [
+      [0x33417e, 0x283569],
+      [0x9c3c45, 0x642737],
+      [0x128299, 0x165773],
+      [0x572caa, 0x362077],
+    ][map.theme ?? 0]
     controls = new OrbitControls(camera, canvas)
     controls.enablePan = false
     controls.enableDamping = false
     controls.enableZoom = false
-    controls.minPolarAngle = 0.12
+    controls.enabled = !top
+    controls.minPolarAngle = top ? 0 : 0.12
     controls.maxPolarAngle = 1.04
     controls.minAzimuthAngle = -0.63
     controls.maxAzimuthAngle = 0.63
@@ -121,14 +146,26 @@ export async function island(
     for (let i = 0; i < n * n; i++) {
       const x = (i % n) - offset,
         z = Math.floor(i / n) - offset
-      mesh(
-        scene,
-        tile,
-        x,
-        -0.18,
-        z,
-        i === map.target ? 0x0fb69d : i === 0 ? 0x484ed9 : i % 2 ? 0x33417e : 0x283569,
-      )
+      mesh(scene, tile, x, -0.18, z, i === map.target ? 0x0fb69d : i === 0 ? 0x484ed9 : colors[i % 2])
+      if (map.door === i)
+        gate = mesh(scene, new RoundedBoxGeometry(0.94, 1, 0.25, 3, 0.06), x, 0.45, z, 0xff5038)
+      if (map.plate === i)
+        mesh(scene, new T.CylinderGeometry(0.34, 0.34, 0.16), x, 0.055, z, 0xffd441, true)
+      if (map.platform === i)
+        lift = mesh(
+          scene,
+          new RoundedBoxGeometry(0.87, 0.41, 0.87, 2, 0.09),
+          x,
+          -0.21,
+          z,
+          0x2ae7ee,
+          true,
+        )
+      if (map.portal?.includes(i)) {
+        const ring = mesh(scene, torus, x, 0.2, z, 0xd78aff, true)
+        ring.scale.setScalar(0.43)
+        portals.push(ring)
+      }
       if (map.walls.includes(i)) {
         mesh(scene, wall, x, 0.18, z, 0x773562)
         for (const dir of [-1, 1])
@@ -161,7 +198,11 @@ export async function island(
     startSpeed: new ConstantValue(map ? 0.95 : 1.75),
     startSize: new ConstantValue(map ? 0.065 : 0.075),
     startColor: new ConstantColor(
-      gear.includes(7) ? new Vector4(1, 0.82, 0.16, 1) : new Vector4(0.24, 0.91, 1, 1),
+      gear.includes(13)
+        ? new Vector4(0.96, 0.25, 1, 1)
+        : gear.includes(7)
+          ? new Vector4(1, 0.82, 0.16, 1)
+          : new Vector4(0.24, 0.91, 1, 1),
     ),
     emissionOverTime: new ConstantValue(small ? 14 : 35),
     material,
@@ -203,6 +244,25 @@ export async function island(
     right.rotation.z = pose.win || !map ? 1.55 + 0.37 * Math.sin(t * 6) : 0.15
     left.rotation.x = bootR.rotation.x = 0.58 * Math.sin(u * 2 * Math.PI)
     right.rotation.x = bootL.rotation.x = -left.rotation.x
+    if (gate) gate.position.y = pose.open ? -0.5 : 0.45
+    if (lift) lift.position.y = pose.raised ? 0.12 : -0.17
+    portals.forEach((o) => {
+      o.rotation.y = t * 1.6
+      o.position.y = 0.35 + 0.05 * Math.sin(t * 5)
+    })
+    if (helper && map?.helper !== undefined) {
+      const n2 = pose.buddy ?? map.helper
+      helper.position.set(
+        (n2 % n) - offset,
+        0.06 + 0.045 * Math.sin(t * 5),
+        Math.floor(n2 / n) - offset,
+      )
+      helper.rotation.y = Math.PI / 2 - ((pose.buddyDir ?? 0) * Math.PI) / 2
+    }
+    if (map && motion && !top) {
+      camera.zoom = pose.win ? 1 + 0.075 * Math.sin(Math.min(1, (now - at) / 1600) * Math.PI) : 1
+      camera.updateProjectionMatrix()
+    }
     gems.forEach((g, i) => {
       g.visible = !pose.taken.includes(i)
       g.rotation.y = t * 1.9

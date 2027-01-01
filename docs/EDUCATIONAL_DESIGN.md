@@ -67,7 +67,7 @@ El análisis corresponde a recorridos simulados. Para el piloto conviene observa
 
 Un perfil nuevo puede comenzar por cuatro preguntas sobre longitud, bits encendidos, peso y construcción. Los errores entran en el repaso. El diagnóstico no concede etapas. Bit combina la precisión reciente y las fechas de repaso. Ante errores pendientes propone tres ejercicios centrados en el concepto y, si el alumno mantiene al menos un 90 % en ocho o más intentos recientes sin temas pendientes, recomienda avanzar.
 
-El árbol organiza 45 destrezas en cinco estados. Se comienza sin explorar. Un error pendiente o menos del 60 % en al menos tres respuestas recientes pide refuerzo. El resto está en aprendizaje hasta alcanzar la consolidación, con cinco intentos, 80 % y repaso a siete días. El dominio avanzado exige ocho intentos, 90 % e intervalo de catorce días. El rango refleja experiencia acumulada.
+El árbol organiza 81 destrezas en cinco estados. Se comienza sin explorar. Un error pendiente o menos del 60 % en al menos tres respuestas recientes pide refuerzo. El resto está en aprendizaje hasta alcanzar la consolidación, con cinco intentos, 80 % y repaso a siete días. El dominio avanzado exige ocho intentos, 90 % e intervalo de catorce días. El rango refleja experiencia acumulada.
 
 1. En CPU Core, predice qué queda en ACC tras dos escrituras. Sigue PC e IR al buscar una instrucción. Distingue búsqueda, decodificación y ejecución.
 2. En Data Highway, diferencia la dirección de la celda de su valor. Carga el primer ejemplo de CPU 3D y detente después de STORE 2. Comprueba el 8 en RAM y en ACC.
@@ -81,3 +81,17 @@ El árbol organiza 45 destrezas en cinco estados. Se comienza sin explorar. Un e
 4. En Loop Dimension sustituye órdenes repetidas por un bucle. Compara estrellas y comprueba que la casilla final siga siendo la misma.
 
 El tutor local identifica patrones de error con reglas. Ofrece tres pistas y prácticas focalizadas. Las misiones se ajustan según los aciertos recientes y el reto semanal depende de los días activos de la semana anterior. A los 7 y 30 días desde el primer intento se ofrecen comprobaciones de hasta cinco conceptos en Inicio. Si el perfil antiguo solo conserva la fecha más reciente, se usa como referencia. Las pruebas a 30 días sustituyen las de 7 aún pendientes para ese concepto. En Mi progreso se pueden consultar el calendario anual y los certificados de los mundos completados.
+
+## Transferencia a Python en 1.8
+
+En los mundos 16 a 20, tras las prácticas de predicción, el alumno crea un programa de ejemplo con datos distintos. Primero predice el resultado, luego usa Paso para comparar variables y por último cambia un dato. La práctica adicional permite volver al editor sin alterar los requisitos del siguiente mundo.
+
+| Mundo | Práctica | Evidencia para el docente |
+| --- | --- | --- |
+| 16 | Calculadora | Explica los parámetros y predice una resta negativa. |
+| 17 | Inventario | Distingue añadir un elemento de modificar un índice. |
+| 18 | Texto | Explica por qué hay que normalizar las mayúsculas. |
+| 19 | Clasificación | Conserva los empates al ordenar. |
+| 20 | Cuestionario | Traza cómo cambia el marcador tras un error y un acierto. |
+
+La recomendación de práctica utiliza el historial reciente. El porcentaje estimado suaviza los aciertos recientes sumando uno al numerador y dos al denominador. Es una orientación para decidir qué repasar. El alumno puede consultar por separado su avance, experiencia, dominio por concepto, programas e itinerarios de práctica.

@@ -82,6 +82,11 @@ export function syllabus(l: Lang) {
     t('Actualiza y combina variables', 'Update and combine variables'),
     t('Toma decisiones con condiciones', 'Make decisions with tests'),
     t('Repite hasta alcanzar una meta', 'Repeat until you reach a goal'),
+    t('Combina funciones', 'Compose functions'),
+    t('Organiza listas', 'Organise lists'),
+    t('Procesa cadenas', 'Process strings'),
+    t('Busca y ordena', 'Search and sort'),
+    t('Programa en Python', 'Write Python programs'),
   ]
 }
 export function lessons(l: Lang, w: number) {
@@ -335,6 +340,11 @@ export const bossTopics: Concept[] = [
   'swap',
   'nested',
   'while',
+  'compose',
+  'inventory',
+  'count',
+  'bubble',
+  'quiz',
 ]
 const words = [
   ['OK', 'AI', 'PC', 'IP', 'IT', 'OS', 'HD', 'UI'],
@@ -349,7 +359,20 @@ function topicAt(run: Run, i: number, pick: (n: number) => number, legacy = fals
   const { mode, game, world } = run
   if (mode === 'exam' && i === 4) return bossTopics[world]
   if (mode === 'game' && game >= 17)
-    return (['route', 'assign', 'nested', 'counter', 'trace'] as const)[game - 17]
+    return (
+      [
+        'route',
+        'assign',
+        'nested',
+        'counter',
+        'trace',
+        'sort',
+        'index',
+        'compose',
+        'bubble',
+        'quiz',
+      ] as const
+    )[game - 17]
   if (world >= 11) return coding[(world - 11) * 4 + (mode === 'lesson' ? run.unit : i % 4)]
   if (mode === 'game' && game >= 12)
     return (['cycle', 'bus', 'locate', 'assembly', 'parts'] as const)[game - 12]
@@ -618,7 +641,7 @@ export function matches(q: Question, input: string, l: Lang) {
 // A small, observable outcome for every stop on the map.
 export function objective(l: Lang, stage: number) {
   const t = trans(l)
-  if (stage >= 75)
+  if (stage >= 100)
     return t(
       'Ruta completa · Mantén tus habilidades con el repaso',
       'Course complete · Keep your skills fresh with review',

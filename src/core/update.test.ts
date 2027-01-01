@@ -88,14 +88,14 @@ describe('continuidad de la aventura', () => {
     old.profile.records = [6, 6, 9, 6, 7]
     old.profile.plays = [1, 1, 1, 1, 1]
     const p = readBackup(JSON.stringify(old)).profile
-    expect(p.plays).toEqual([1, 1, 1, 1, 1, ...Array(15).fill(0)])
+    expect(p.plays).toEqual([1, 1, 1, 1, 1, ...Array(20).fill(0)])
     expect(p.aura).toBe(5)
-    expect(badges(p)).toHaveLength(65)
+    expect(badges(p)).toHaveLength(100)
     expect(badges(p)[6].earned && badges(p)[7].earned).toBe(true)
     expect(coins(p)).toBe(10)
     expect(migrate(p)).toEqual(p)
-    expect(worlds).toHaveLength(15)
-    expect(games).toHaveLength(20)
+    expect(worlds).toHaveLength(20)
+    expect(games).toHaveLength(25)
   })
   it('solo cobra una vez por objeto y permite combinar categorías', () => {
     const p = { ...initial(), attempts: 60, correct: 60 }

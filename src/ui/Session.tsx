@@ -388,7 +388,7 @@ export function Session({ run: requested }: { run: Run }) {
   }
   if (stage === 'end') {
     const pass = passed(run, score, count)
-    const advance = (exam || lesson) && pass && world * 5 + unit < 74
+    const advance = (exam || lesson) && pass && world * 5 + unit < 99
     return (
       <section className="narrow card pad stack text-center">
         {exam ? (
@@ -464,10 +464,16 @@ export function Session({ run: requested }: { run: Run }) {
           </small>
         )}
         {mode === 'review' && <ReviewSummary topics={run.topics} />}
-        {isCoding(q.topic) && (
-          <a href="#lab/code" className="link">
-            {t('Abrir el editor', 'Open editor')}
+        {(lesson || exam) && world >= 15 ? (
+          <a href={'#lab/python/' + (world + 1)} className="secondary">
+            {t('Practicar en Python', 'Practice in Python')} · {worlds[world]}
           </a>
+        ) : (
+          isCoding(q.topic) && (
+            <a href="#lab/code" className="link">
+              {t('Abrir el editor', 'Open editor')}
+            </a>
+          )
         )}
         {isHardware(q.topic) && (
           <a href="#lab/cpu" className="link">

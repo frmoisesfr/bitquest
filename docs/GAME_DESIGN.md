@@ -2,7 +2,7 @@
 
 ## Bucle de aprendizaje
 
-Inicio propone la siguiente etapa pendiente. Academia ofrece once mundos en orden y permite repetir cualquier etapa superada. El número de etapas completas determina el próximo acceso. Una lección incluye ejemplo y tres ejercicios. Para terminarla hay que resolver los tres, con reintentos si hacen falta. El desafío de cada mundo exige cuatro aciertos iniciales entre cinco. La práctica libre de ocho preguntas en cada mundo disponible permite entrenar sin cambiar la ruta.
+Inicio propone la siguiente etapa pendiente. Academia ofrece 20 mundos en orden y permite repetir cualquier etapa superada. El número de etapas completas determina el próximo acceso. Una lección incluye ejemplo y tres ejercicios. Para terminarla hay que resolver los tres, con reintentos si hacen falta. El desafío de cada mundo exige cuatro aciertos iniciales entre cinco. La práctica libre de ocho preguntas en cada mundo disponible permite entrenar sin cambiar la ruta.
 
 | Juego independiente | Dinámica | Duración |
 | --- | --- | --- |
@@ -21,8 +21,18 @@ Inicio propone la siguiente etapa pendiente. Academia ofrece once mundos en orde
 | RAM Rescue | Calcular la dirección y elegir una de 16 celdas | 6 direcciones |
 | Assembly Puzzle | Ordenar SET, ADD, STORE y HALT con fichas | 6 programas |
 | PC Builder | Encajar los componentes según su función | 6 piezas |
+| Robot Escape | Predecir la orientación del robot | 6 ejercicios |
+| Variable Factory | Seguir asignaciones | 6 ejercicios |
+| Logic Traffic | Evaluar decisiones | 6 ejercicios |
+| Loop Master | Calcular el contador | 6 ejercicios |
+| Bug Hunter | Detectar errores en sumas | 6 ejercicios |
+| Sort Racer | Comparar valores para ordenarlos | 6 ejercicios |
+| Array Explorer | Acceder a elementos | 6 ejercicios |
+| Function Builder | Calcular el valor devuelto | 6 ejercicios |
+| Code Detective | Seguir las variables | 6 ejercicios |
+| Python Challenge | Anticipar la salida | 6 ejercicios |
 
-Los quince juegos son accesibles desde el inicio. La versión de Master Quest en Academia se abre al completar el quinto mundo. Su desafío evalúa cinco preguntas. La partida independiente es más larga y permite entrenar antes de llegar al sexto planeta.
+Los 25 juegos son accesibles desde el inicio. La versión de Master Quest en Academia se abre al completar el quinto mundo. Su desafío evalúa cinco preguntas. La partida independiente es más larga y permite entrenar antes de llegar al sexto planeta.
 
 ## Recompensas
 
@@ -68,7 +78,7 @@ Una victoria concede el bono habitual de 30 XP y habilita el aura del jefe. Un p
 
 El primer intento correcto de un ejercicio aporta una moneda, incluidos los aciertos históricos. Los reintentos conservan el primer resultado. El reto del día rota los conceptos según el calendario. Acertar cuatro de cinco suma diez monedas una vez al día. Completar las tres misiones diarias permite recoger cinco más. El reto semanal, de lunes a domingo, alterna tres días activos, 25 aciertos o 15 ejercicios de repaso. Su botón permite cobrar 25 monedas una vez por semana. Supervivencia consta de diez ejercicios y termina al tercer fallo inicial.
 
-Bit evoluciona al alcanzar 200, 600 y 1200 XP. Los accesorios se adquieren una sola vez y se pueden volver a equipar sin coste. Se admite un objeto de cada categoría y un aura. Las monedas solo tienen uso cosmético. Las 30 insignias mantienen los nueve objetivos históricos y añaden 21 sobre exploración, juegos, práctica y personalización.
+Los accesorios se adquieren una sola vez y se pueden volver a equipar sin coste. Se admite un objeto de cada categoría y un aura. Las monedas solo tienen uso cosmético. Hay 100 insignias con cuatro niveles de rareza.
 
 ## Rango y precisión en 1.5
 
@@ -76,4 +86,4 @@ Aprendiz empieza en 0 XP. Explorador se alcanza con 600, Especialista con 1200 y
 
 ## BitBot y la ruta de programación
 
-Cada isla se desbloquea al llegar a la meta con todos los cristales de la anterior. La primera estrella premia resolver el problema. La segunda admite hasta tres instrucciones sobre el objetivo. La tercera exige cumplirlo. Los cierres de bloque se excluyen del recuento. Los juegos nuevos trabajan orientación, asignación, condiciones encadenadas, contadores y corrección de sumas. Los ocho rangos empiezan en 0, 600, 1200, 1800, 2500, 3500, 5000 y 7500 XP. Bit evoluciona al alcanzar 200, 600, 1200, 2500 y 5000 XP.
+Cada isla se desbloquea al llegar a la meta con todos los cristales de la anterior. La primera estrella premia resolver el problema. La segunda admite hasta tres instrucciones sobre el objetivo. La tercera exige cumplirlo. Los cierres de bloque se excluyen del recuento. Los juegos nuevos trabajan orientación, asignación, condiciones encadenadas, contadores y corrección de sumas. Los doce rangos empiezan en 0, 600, 1200, 1800, 2500, 3500, 5000, 7500, 9000, 11000, 13500 y 16000 XP. Bit evoluciona al alcanzar 200, 600, 1200, 2500, 5000, 8500 y 13000 XP. Las 80 islas permiten obtener 240 estrellas. Diseñar una isla propia no altera el desbloqueo de la ruta.

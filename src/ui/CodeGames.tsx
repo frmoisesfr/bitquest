@@ -97,6 +97,47 @@ export function CodeGame({
           </span>
         </div>
       )}
+      {game >= 22 && (
+        <div className="iterations miniCode">
+          {game === 22 &&
+            [a, b, c].map((v, i) => (
+              <span key={i} style={{ borderBottom: 'solid ' + v * 4 + 'px #6270ff' }}>
+                {v}
+              </span>
+            ))}
+          {game === 23 &&
+            [a, b, c].map((v, i) => (
+              <span key={i} className={c % 3 === i ? 'hot' : ''}>
+                [{i}] → {v}
+              </span>
+            ))}
+          {game === 24 && (
+            <>
+              <span>{a}</span> → <span>+1</span> → <span>×2</span>
+            </>
+          )}
+          {game === 25 && (
+            <>
+              <span>
+                {a} ⇆ {b}
+              </span>{' '}
+              →{' '}
+              <span>
+                max({a},{b}) ⇆ {c}
+              </span>
+            </>
+          )}
+          {game === 26 && (
+            <>
+              <span>{a}</span>
+              {Array.from({ length: c }, (_, i) => (
+                <span key={i}>+{b}</span>
+              ))}
+            </>
+          )}
+          <b> → {input || '?'}</b>
+        </div>
+      )}
       <div className="hardwareChoices">
         {choices.map((v) => (
           <button

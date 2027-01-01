@@ -69,7 +69,7 @@ export function HomeBit() {
     window.addEventListener('keydown', dismiss)
     return () => window.removeEventListener('keydown', dismiss)
   }, [tip])
-  const w = Math.min(trophies(p.completed), 14)
+  const w = Math.min(trophies(p.completed), 19)
   const missed = priority(p.journal).mistakes[0]
   const tips = [
     t('¡Hola! Soy Bit. Pulsa otra vez para ver una pista.', 'Hi, I’m Bit. Tap again for a hint.'),
@@ -126,7 +126,7 @@ export function Relics() {
           <Sparkles />
           {t('Auras de Bit', 'Bit’s auras')}
         </h2>
-        <strong>{count} / 15</strong>
+        <strong>{count} / 20</strong>
       </div>
       <p>
         {t(
@@ -202,7 +202,7 @@ function Trails({ mobile = false }: { mobile?: boolean }) {
   return (
     <svg
       className={mobile ? 'trails vertical' : 'trails horizontal'}
-      viewBox={mobile ? '0 0 1000 1760' : '0 0 1000 880'}
+      viewBox={mobile ? '0 0 1000 2200' : '0 0 1000 1100'}
       preserveAspectRatio="none"
       aria-hidden="true"
     >
@@ -219,7 +219,7 @@ function Trails({ mobile = false }: { mobile?: boolean }) {
 }
 export function Galaxy() {
   const { p, t, go, start, l } = useApp()
-  const current = Math.min(14, trophies(p.completed))
+  const current = Math.min(19, trophies(p.completed))
   const [index, select] = useState(current)
   const info = useRef<HTMLDivElement>(null)
   function inspect(i: number) {
@@ -236,7 +236,7 @@ export function Galaxy() {
           {t('Mapa estelar', 'Star map')}
         </h2>
         <button className="link" onClick={() => go('achievements')}>
-          <Sparkles size={16} /> {trophies(p.completed)}/15 auras
+          <Sparkles size={16} /> {trophies(p.completed)}/20 auras
           <ChevronRight />
         </button>
       </div>

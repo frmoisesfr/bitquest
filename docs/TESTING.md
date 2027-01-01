@@ -5,8 +5,18 @@
 1. Ejecuta `npm ci` y después `npm test`. Vitest recoge los archivos de `src/**/*.test.ts`.
 2. Ejecuta `npm run build` para revisar tipos y regenerar la PWA de producción.
 3. En macOS con Chrome en /Applications basta con `npm run e2e`. Para usar Chromium de Playwright instala `npx playwright install chromium` en entornos sin ese Chrome. La variable PW_CHANNEL permite seleccionar otro canal instalado.
-4. Para repetir la matriz completa, instala los otros motores con `npx playwright install firefox webkit` y ejecuta `PW_ALL=1 npm run e2e`. Cada motor ejecuta los mismos 58 casos.
+4. Para repetir la matriz completa, instala los otros motores con `npx playwright install firefox webkit` y ejecuta `PW_ALL=1 npm run e2e`. Cada motor ejecuta los mismos 66 casos.
 5. Playwright usa 127.0.0.1 en el puerto 4173 y reutiliza el servidor si ya existe. Comprueba que corresponde a este proyecto. Para investigar un fallo, abre su traza con `npx playwright show-trace ruta-al-archivo.zip`.
+
+## Verificación de 1.8
+
+- Vitest reúne 491 casos en ocho archivos. Incluye la migración de un perfil con 75 etapas y 30 islas, los recorridos de referencia de las 80 islas y las reglas de acceso de los proyectos en PGlite.
+- Playwright ejecuta 66 casos por motor en Chrome, Firefox y WebKit. Cubre la ruta hasta 100 etapas, la transición del último nivel de BitBot, el editor de islas, la consola, los cinco proyectos guiados de Python y la recarga sin conexión. La comprobación de listas ordenadas detectó y permitió corregir un aviso del trazado de variables.
+- Se revisaron 12 vistas en Chrome con anchos de 280, 320, 390, 600, 768, 860, 1115, 1410 y 1920 px, incluida una ventana de 860 × 360. Se comprobó el ancho del documento y se seleccionaron capturas para revisar los controles.
+- Con un profesor y dos alumnos ficticios en Supabase se comprobaron alta, grupos, recuperación, tareas, examen, informes y proyección. Un alumno entregó el programa del doble y superó el caso público. Desde el panel se ejecutaron dos casos, se guardó una nota de 9,5 y se comprobó su comentario en el móvil simulado. También se verificó la descarga del certificado y la entrada y salida de la clasificación. Se retiraron las tres cuentas temporales.
+- Ambas compilaciones precargan 100 recursos. Bajo /bitquest/ se revisaron el ámbito, el manifiesto, los 25 juegos, el cambio de isla, la CPU 3D, la tabla de verdad y la ejecución de Python con y sin conexión. El intérprete requiere una primera ejecución con conexión.
+- En un origen temporal de Chrome se instaló la versión publicada de 1.7 y se actualizó el servicio en segundo plano a 1.8. Se conservaron las 75 etapas y 8750 XP del perfil de prueba, el último récord y las 90 estrellas. Se verificó la recarga sin conexión tras la actualización.
+- Queda pendiente comprobar teléfonos físicos y medir la retención del aprendizaje con alumnos reales.
 
 ## Verificación de 1.7
 

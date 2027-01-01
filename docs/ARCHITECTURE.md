@@ -72,3 +72,13 @@ Los informes CSV y PDF se crean en el navegador. El módulo PDF carga [jsPDF](li
 El intérprete de src/core/program.ts limita el código a 90 líneas y 3500 caracteres. Guarda una traza de hasta 400 pasos. Evalúa enteros con una gramática propia sin ejecutar JavaScript del alumno. Los bloques y el texto comparten programa y las dos representaciones del tablero comparten posición y cristales recogidos. Las estrellas se guardan por máximo histórico. El formato de copia 4 lee también las versiones 1 a 3.
 
 La tercera migración incorpora bq.assessments y bq.papers con seguridad por fila. La operación bq_assess exige sesión y comprueba grupo, titularidad y matrícula en PostgreSQL. Las respuestas correctas quedan en el servidor. El bloqueo de fila y la clave alumno-actividad evitan entregas duplicadas.
+
+## Proyectos y ejecución de Python en 1.8
+
+El formato 5 amplía los resultados a 25 juegos y las estrellas a 80 islas. Conserva hasta 12 programas de 6000 caracteres con nombre y entradas, la isla diseñada y el último borrador de BitBot. La copia individual contiene el código. Los informes docentes reciben un resumen separado.
+
+CodeMirror se carga al abrir el editor. Vite distribuye [Pyodide 0.27.7](https://github.com/pyodide/pyodide/tree/0.27.7) y CPython 3.12.7 en python-0277. Consulta los [avisos de distribución](../public/NOTICE.txt). El intérprete queda fuera de la precarga general. El primer uso descarga sus cinco recursos en el propio origen y el service worker los guarda en una caché específica.
+
+Cada ejecución usa un trabajador desechable dentro de un marco de origen opaco con acceso de red deshabilitado. Recibe código y entradas. Los valores esperados se comparan fuera del trabajador. Hay un límite de arranque de 30 segundos, otro de ejecución de 8 segundos por lote y umbrales de 50 000 pasos y 8000 caracteres de salida por caso. El modo paso reproduce hasta 300 líneas trazadas y un estado final. La consola vuelve a ejecutar el programa. No garantiza un entorno de examen ni limita estrictamente la memoria.
+
+La cuarta migración define las operaciones de proyectos por grupo y los certificados. La nota de un proyecto procede del docente. Los exámenes numéricos conservan la corrección del servidor. El acceso a las pruebas privadas se comprueba en la base de datos. El seguimiento del panel usa un intervalo voluntario de 30 segundos.

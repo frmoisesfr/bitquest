@@ -6,7 +6,9 @@ import { day, localDate, shift, reviewRun, focusPlan } from '../core/review'
 import { thresholds, rankIndex, ranks } from '../core/progress'
 export function HelpSteps({ q }: { q: Question }) {
   const { t, l, p } = useApp()
-  const [level, set] = useState(1)
+  const [level, set] = useState(
+    p.journal[q.topic]?.recent.slice(-3).filter((ok) => !ok).length === 3 ? 3 : 1,
+  )
   const group = groupOf(q.topic),
     skill = p.journal[q.topic]
   const sample = (seed: number) => generate(reviewRun(focusPlan(q.topic)), 0, 0, l, () => seed)
@@ -16,7 +18,7 @@ export function HelpSteps({ q }: { q: Question }) {
     ? t('Identifica la base de origen y el destino.', 'Identify the source and target bases.')
     : t('Identifica qué cambia en este paso.', 'Identify what changes in this step.')
   return (
-    <details>
+    <details open={level === 3 || undefined}>
       <summary>
         {t('Pista', 'Hint')} · {level}/3
       </summary>
@@ -157,7 +159,7 @@ export function Milestones() {
         </button>
       ))}
       <small>
-        BitBot · {p.stars.filter(Boolean).length}/30 · {p.stars.reduce((s, n) => s + n, 0)}/90 ★ ·{' '}
+        BitBot · {p.stars.filter(Boolean).length}/80 · {p.stars.reduce((s, n) => s + n, 0)}/240 ★ ·{' '}
         {ranks(l)[current]} · {thresholds[current]} XP
       </small>
     </section>

@@ -77,3 +77,7 @@ Inicio, Academia, Juegos, Laboratorio y Mi progreso forman la navegación princi
 El robot de piezas articuladas se crea con [el script de Blender](../design/bitbot.py) desde la raíz, en una escena de trabajo vacía. Se generó con el controlador local de [Blender MCP](https://github.com/ahujasid/mcp-for-blender). El [generador de islas](../design/BuildIslands.cs) usa los comandos del paquete [Unity MCP](https://github.com/CoplayDev/unity-mcp) en un proyecto de edición independiente de Unity 6. El navegador recibe solo los recursos GLB y los mapas JSON.
 
 Three.js mueve las articulaciones, la cámara y los accesorios. [three.quarks](https://github.com/Alchemist0823/three.quarks) produce las partículas. El dibujo continuo se detiene fuera de pantalla. Se limitan los píxeles y la emisión en móviles. Sin WebGL 2 queda disponible el tablero de casillas. Los bloques se pueden pulsar y reordenar con botones.
+
+## Editor y escena de 1.8
+
+En pantallas estrechas los controles de Python, la entrada y la consola se apilan. El teclado de símbolos complementa el teclado táctil. Las escenas incluyen vista cenital, accesorios adicionales y ahorro de batería. Las islas 31 a 80 se definen en src/core/isle.ts y conservan la alternativa de tablero sin WebGL. El código de cada uno de los cinco mundos nuevos tiene su propio enlace de práctica.

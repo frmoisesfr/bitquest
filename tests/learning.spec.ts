@@ -11,7 +11,7 @@ test('aula · informe, panel y perfil en 320 px', async ({ page }) => {
   const download = page.waitForEvent('download')
   await click(page, 'Descargar informe')
   const path = await (await download).path()
-  await page.locator('summary').click()
+  await page.locator('summary').filter({ hasText: 'Abrir informes' }).click()
   const file = page.locator('input[type=file]')
   await file.setInputFiles(path!)
   await expect(page.locator('.studentData h2')).toHaveText(alias)

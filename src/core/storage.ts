@@ -35,7 +35,7 @@ function validatePrompt(p: Prompt) {
       value.length <= 44 &&
       count(level, 3),
   )
-  if (boss !== undefined) check(count(boss, 14) && bossTopics[boss] === topic)
+  if (boss !== undefined) check(count(boss, 19) && bossTopics[boss] === topic)
   if (topic === 'build')
     check(
       bits !== undefined &&
@@ -69,9 +69,9 @@ function validateRun(r: Run, completed: number) {
     check(r.stamp && date(r.stamp))
   }
   fields(r, mode === 'review' ? [...keys, 'kind', 'topics'] : keys)
-  check(count(world, 14) && !isTimed(r) && !rain(r))
+  check(count(world, 19) && !isTimed(r) && !rain(r))
   if (mode === 'game') {
-    check(count(game, 21) && world === 0 && unit === 0)
+    check(count(game, 26) && world === 0 && unit === 0)
     return
   }
   check(game === -1)
@@ -89,7 +89,7 @@ function validateRun(r: Run, completed: number) {
         : kind === 'week' || kind === 'month'
           ? topics.length >= 1 && topics.length <= 5
           : kind === 'diagnostic'
-            ? topics.length >= 4 && topics.length <= 15
+            ? topics.length >= 4 && topics.length <= 20
             : kind === 'mistakes'
               ? topics.length >= 3 && topics.length <= 6
               : (kind === 'scheduled' || kind === 'extra') && topics.length === 5,
@@ -135,20 +135,45 @@ function validateRound(item: Checkpoint, p: Progress) {
 }
 export function validate(p: Progress) {
   fields(p, Object.keys(initial()))
+  check(
+    Array.isArray(p.projects) &&
+      p.projects.length <= 12 &&
+      count(p.draft, Math.max(0, p.projects.length - 1)),
+  )
+  for (const item of p.projects) {
+    fields(item, ['name', 'source', 'input'])
+    check(
+      typeof item.name === 'string' &&
+        item.name.length <= 48 &&
+        typeof item.source === 'string' &&
+        item.source.length <= 6000 &&
+        typeof item.input === 'string' &&
+        item.input.length <= 500,
+    )
+  }
+  check(
+    count(p.room, 3) &&
+      typeof p.battery === 'boolean' &&
+      typeof p.board === 'string' &&
+      (!p.board || /^[.#GDTKSMP]{25}$/.test(p.board)) &&
+      typeof p.botDraft === 'string' &&
+      p.botDraft.length <= 3500 &&
+      (p.botLevel === -1 || count(p.botLevel, 80)),
+  )
   check(typeof p.name === 'string' && p.name.length <= 18 && ['es', 'en'].includes(p.lang))
   check([p.light, p.motion, p.sound].every((v) => typeof v === 'boolean'))
   check(
     [p.xp, p.streak, p.bestStreak, p.attempts, p.perfect].every((n) => count(n)) &&
       count(p.correct, p.attempts) &&
-      count(p.completed, 75),
+      count(p.completed, 100),
   )
   check(p.aura === -1 || (count(p.aura) && p.aura < Math.floor(p.completed / 5)))
   check(p.last === '' || date(p.last))
   fields(p.today, ['xp', 'correct', 'lessons'])
   check([p.today.xp, p.today.correct, p.today.lessons].every((n) => count(n)))
   for (const a of [p.records, p.plays])
-    check(Array.isArray(a) && a.length === 20 && a.every((n) => count(n)))
-  check(Array.isArray(p.stars) && p.stars.length === 30 && p.stars.every((s) => count(s, 3)))
+    check(Array.isArray(a) && a.length === 25 && a.every((n) => count(n)))
+  check(Array.isArray(p.stars) && p.stars.length === 80 && p.stars.every((s) => count(s, 3)))
   check(
     Array.isArray(p.calendar) &&
       p.calendar.length <= 366 &&
@@ -167,7 +192,7 @@ export function validate(p: Progress) {
   )
   check(
     Array.isArray(p.retention) &&
-      p.retention.length <= 122 &&
+      p.retention.length <= 162 &&
       p.retention.every(
         (item) =>
           typeof item === 'string' && concepts.some((c) => item === c + '-7' || item === c + '-30'),
@@ -235,19 +260,19 @@ export function validate(p: Progress) {
   return p
 }
 export function backup(p: Progress) {
-  return JSON.stringify({ format: 'BitQuest', version: 4, date: day(), profile: validate(p) }, null, 2)
+  return JSON.stringify({ format: 'BitQuest', version: 5, date: day(), profile: validate(p) }, null, 2)
 }
 export function readBackup(raw: string): { date: string; profile: Progress } {
   check(raw.length <= maxBytes)
   const data = JSON.parse(raw)
   fields(data, ['format', 'version', 'date', 'profile'])
-  check(data.format === 'BitQuest' && [1, 2, 3, 4].includes(data.version) && date(data.date))
+  check(data.format === 'BitQuest' && [1, 2, 3, 4, 5].includes(data.version) && date(data.date))
   return {
     date: data.date,
     profile: validate(
       data.version === 1
         ? legacy(data.profile)
-        : data.version <= 3
+        : data.version <= 4
           ? migrate(data.profile)
           : data.profile,
     ),
@@ -263,7 +288,7 @@ function legacy(p: Progress) {
       p.saved &&
       p.today &&
       p.recent &&
-      count(p.completed, 75),
+      count(p.completed, 100),
   )
   return migrate(p)
 }
@@ -272,7 +297,7 @@ export const localStore: ProgressStore = {
     const raw = localStorage.getItem(storageKey)
     if (raw === null) return initial()
     const p = JSON.parse(raw)
-    check(p?.recent && p.records && p.plays && p.today && count(p.completed, 75))
+    check(p?.recent && p.records && p.plays && p.today && count(p.completed, 100))
     return refresh(validate(migrate(p)))
   },
   save(p) {

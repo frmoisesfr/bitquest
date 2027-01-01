@@ -1,3 +1,5 @@
+import { Suspense, lazy } from 'react'
+const Python = lazy(() => import('./Python'))
 import { Studio } from './Studio'
 import { Bot, Code2 } from 'lucide-react'
 import { Computer } from './Computer'
@@ -48,7 +50,9 @@ function readTab() {
       ? 9
       : location.hash === '#lab/code'
         ? 10
-        : 0
+        : /^#lab\/python(?:\/1[6-9]|\/20)?$/.test(location.hash)
+          ? 11
+          : 0
 }
 export function Lab() {
   const { t, l } = useApp()
@@ -81,6 +85,7 @@ export function Lab() {
     { label: 'CPU 3D', Icon: Cpu },
     { label: 'BitBot', Icon: Bot },
     { label: t('Programar', 'Code'), Icon: Code2 },
+    { label: 'Python', Icon: Code2 },
   ]
   function convertByte() {
     A(2)
@@ -106,7 +111,11 @@ export function Lab() {
     }
     if (tab === 0 && ascii && result) change((a === 'ASCII' ? s : result).charCodeAt(0))
     if (i >= 8 || tab >= 8)
-      history.replaceState(null, '', i >= 8 ? '#lab/' + ['cpu', 'bitbot', 'code'][i - 8] : '#lab')
+      history.replaceState(
+        null,
+        '',
+        i >= 8 ? '#lab/' + ['cpu', 'bitbot', 'code', 'python'][i - 8] : '#lab',
+      )
     open(i)
   }
   function swap() {
@@ -150,7 +159,12 @@ export function Lab() {
         ))}
       </div>
       {tab === 8 && <Computer />}
-      {tab >= 9 && <Studio key={tab} bot={tab === 9} />}
+      {tab === 11 && (
+        <Suspense fallback={<p>Python…</p>}>
+          <Python />
+        </Suspense>
+      )}
+      {tab >= 9 && tab <= 10 && <Studio key={tab} bot={tab === 9} />}
       {tab >= 4 && tab < 8 && <Workshop tab={tab} />}
       {tab > 0 && tab < 4 && (
         <div className="narrow">

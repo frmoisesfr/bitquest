@@ -30,6 +30,7 @@ import './update.css'
 import './learning.css'
 import './architecture.css'
 import './studio.css'
+import './academy18.css'
 import { connect, logout, writer, type Account, type Sync } from './classroom/cloud'
 import { StudentTasks } from './classroom/Groups'
 import { Classroom, Teacher } from './classroom/Classroom'
@@ -69,7 +70,7 @@ const icons = {
 }
 function route(completed: number) {
   const [raw, num] = location.hash.slice(1).split('/')
-  if (raw === 'world' && /^(?:[0-9]|1[0-4])$/.test(num) && Number(num) * 5 <= completed)
+  if (raw === 'world' && /^(?:[0-9]|1[0-9])$/.test(num) && Number(num) * 5 <= completed)
     return { page: 'world' as Page, world: Number(num) }
   return { page: (Object.hasOwn(icons, raw) || raw === 'welcome' ? raw : 'home') as Page, world: 0 }
 }
@@ -123,7 +124,8 @@ function App({ account }: { account: Account | null }) {
         : page
   useEffect(() => {
     document.documentElement.lang = p.lang
-    document.documentElement.className = (p.light ? 'light' : 'dark') + (p.motion ? '' : ' still')
+    document.documentElement.className =
+      (p.light ? 'light' : 'dark') + (p.motion && !p.battery ? '' : ' still')
     if (push) {
       if (p !== account?.profile) void push(p)
       return
@@ -275,7 +277,7 @@ function App({ account }: { account: Account | null }) {
   }
   return (
     <MotionConfig
-      reducedMotion={p.motion ? 'never' : 'always'}
+      reducedMotion={p.motion && !p.battery ? 'never' : 'always'}
       transition={{ duration: p.motion ? 0.22 : 0 }}
     >
       <Context.Provider value={{ p, set, go, start, world, restore, online: !!account }}>

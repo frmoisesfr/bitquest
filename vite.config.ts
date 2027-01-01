@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
@@ -10,6 +11,47 @@ export default defineConfig({
   },
   plugins: [
     react(),
+    {
+      name: 'python-runtime',
+      apply: 'build',
+      buildStart() {
+        for (const file of [
+          'pyodide.js',
+          'pyodide.asm.js',
+          'pyodide.asm.wasm',
+          'python_stdlib.zip',
+          'pyodide-lock.json',
+        ])
+          this.emitFile({
+            type: 'asset',
+            fileName: 'python-0277/' + file,
+            source: readFileSync('node_modules/pyodide/' + file),
+          })
+      },
+    },
+    {
+      name: 'python-local',
+      configureServer(server) {
+        server.middlewares.use((req, res, next) => {
+          const file = req.url?.split('/')[2]
+          if (
+            req.url?.startsWith('/python-0277/') &&
+            file &&
+            [
+              'pyodide.js',
+              'pyodide.asm.js',
+              'pyodide.asm.wasm',
+              'python_stdlib.zip',
+              'pyodide-lock.json',
+            ].includes(file)
+          ) {
+            res.end(readFileSync('node_modules/pyodide/' + file))
+            return
+          }
+          next()
+        })
+      },
+    },
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
@@ -27,7 +69,17 @@ export default defineConfig({
           type: 'image/png',
         })),
       },
-      workbox: { globPatterns: ['**/*.{js,css,html,webp,woff2,svg,png,glb}'] },
+      workbox: {
+        globIgnores: ['**/python-0277/**'],
+        runtimeCaching: [
+          {
+            urlPattern: /\/python-0277\/[^/]+$/,
+            handler: 'CacheFirst',
+            options: { cacheName: 'bq-python-0277', cacheableResponse: { statuses: [200] } },
+          },
+        ],
+        globPatterns: ['**/*.{js,css,html,webp,woff2,svg,png,glb}'],
+      },
     }),
   ],
   test: { include: ['src/**/*.test.ts'] },

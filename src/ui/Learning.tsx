@@ -12,7 +12,7 @@ export function ProgressLine() {
         <span>
           <b>{ranks(l)[rankIndex(p.xp)]}</b>
           <small>
-            {p.completed}/75 {t('etapas', 'stages')} · {p.xp} XP
+            {p.completed}/100 {t('etapas', 'stages')} · {p.xp} XP
           </small>
         </span>
         <ChevronRight size={17} />
@@ -54,9 +54,9 @@ export function Passport() {
             ranks(l)[current + 1]
           : t('Rango máximo conseguido', 'Highest rank earned')}
       </p>
-      <Meter value={p.completed} max={75} />
+      <Meter value={p.completed} max={100} />
       <b>
-        {p.completed}/75 · {objective(l, p.completed)}
+        {p.completed}/100 · {objective(l, p.completed)}
       </b>
       {next !== objective(l, p.completed) && (
         <button className="link" onClick={() => go('review')}>

@@ -80,7 +80,7 @@ export function Backup() {
             {localDate(copy.date).toLocaleDateString(l === 'es' ? 'es-ES' : 'en-GB')}
           </strong>
           <p>
-            {copy.profile.xp} XP · {copy.profile.completed}/75 {t('etapas', 'stages')} ·{' '}
+            {copy.profile.xp} XP · {copy.profile.completed}/100 {t('etapas', 'stages')} ·{' '}
             {copy.profile.saved.length} {t('en pausa', 'paused')}
           </p>
           <p>

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Verify } from './Projects'
 import { StudentTasks } from './Groups'
 export { Teacher } from './Groups'
 import { useApp } from '../ui/context'
@@ -202,6 +203,7 @@ export function Classroom({ account, sync }: { account: Account | null; sync: st
           </p>
         )}
       </section>
+      <Verify l={l} />
       {account && <StudentTasks alias={account.alias} sync={sync} />}
       <section className="card pad stack">
         <h2>{t('Informe portátil', 'Portable report')}</h2>

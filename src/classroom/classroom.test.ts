@@ -127,6 +127,7 @@ it('PostgreSQL · invitaciones, sesión, separación entre aulas y escrituras co
       b = await join('dos', code)
     await db.exec(readFileSync('supabase/migrations/202701010002_groups.sql', 'utf8'))
     await db.exec(readFileSync('supabase/migrations/202701010003_assessments.sql', 'utf8'))
+    await db.exec(readFileSync('supabase/migrations/202701010004_studio.sql', 'utf8'))
     const later = await join('nuevo', await issue())
     await as(later)
     expect(await single('select jsonb_array_length(public.bq_workspace())')).toBe(1)
@@ -228,6 +229,49 @@ it('PostgreSQL · invitaciones, sesión, separación entre aulas y escrituras co
     await manage('move', group, 'uno')
     expect((await assess('list'))[0].results.uno.grade).toBe(7.5)
     await assess('archive', { id })
+    const studio = (action: string, args: object = {}) =>
+      single('select public.bq_studio($1,$2,$3)', [action, group, JSON.stringify(args)])
+    const demo = {
+      title: 'Sum',
+      brief: 'Add',
+      due: '2099-01-01',
+      level: 1,
+      tries: 1,
+      rubric: 'Accuracy',
+      samples: [{ input: '1', out: '2' }],
+      hidden: [{ input: '9', out: '10' }],
+    }
+    const pid = await studio('create', demo)
+    const token = await studio('award', { alias: 'uno', score: 85, track: 2 })
+    await as(other)
+    await expect(studio('list')).rejects.toThrow()
+    await as(b)
+    await expect(studio('list')).rejects.toThrow()
+    await as(a)
+    expect((await studio('list')).projects[0].hidden).toEqual([])
+    await expect(studio('create', demo)).rejects.toThrow()
+    await expect(studio('grade', { id: pid, grade: 10 })).rejects.toThrow()
+    await studio('rank', { join: true })
+    expect((await studio('list')).ranking[0].alias).toBe('uno')
+    await studio('submit', { id: pid, source: 'print(2)' })
+    await expect(studio('submit', { id: pid, source: 'print(3)' })).rejects.toThrow()
+    await as(prof)
+    expect((await studio('list')).projects[0].hidden).toEqual(demo.hidden)
+    await studio('grade', { id: pid, grade: 8.5, alias: 'uno', attempt: 1, feedback: 'OK' })
+    await as(a)
+    expect((await studio('list')).projects[0].work[0]).toMatchObject({
+      alias: 'uno',
+      grade: 8.5,
+      feedback: 'OK',
+    })
+    await db.exec('reset role;set role anon')
+    expect((await single('select public.bq_verify($1)', [token])).alias).toBe('uno')
+    await expect(studio('list')).rejects.toThrow()
+    await as(prof)
+    await studio('revoke', { alias: 'uno', token })
+    expect(await single('select public.bq_verify($1)', [token])).toBeNull()
+    await studio('archive', { id: pid })
+    expect((await studio('list')).projects).toHaveLength(0)
     expect(await assess('list')).toEqual([])
     await db.exec('reset role;set role service_role')
     expect(await single("select public.bq_redeem('uno',$1)", [ticket])).toBe(a)

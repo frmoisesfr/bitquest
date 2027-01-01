@@ -14,6 +14,9 @@ export const items = [
   { kind: 'skin', cost: 21, es: 'Rubí', en: 'Ruby' },
   { kind: 'skin', cost: 26, es: 'Grafito', en: 'Graphite' },
   { kind: 'hat', cost: 36, es: 'Orejas de zorro', en: 'Fox ears' },
+  { kind: 'skin', cost: 30, es: 'Aurora', en: 'Aurora' },
+  { kind: 'hat', cost: 40, es: 'Antenas', en: 'Antennae' },
+  { kind: 'trail', cost: 45, es: 'Nebulosa', en: 'Nebula' },
 ] as const
 export type Journey = {
   owned: number[]
@@ -39,7 +42,7 @@ export function freshJourney(): Journey {
     survival: 0,
   }
 }
-export const phases = [0, 200, 600, 1200, 2500, 5000]
+export const phases = [0, 200, 600, 1200, 2500, 5000, 8500, 13000]
 export const evolution = (xp: number) => phases.filter((n) => xp >= n).length - 1
 export const coins = (p: Progress) =>
   p.correct + p.journey.bonus - p.journey.owned.reduce((sum, id) => sum + items[id].cost, 0)

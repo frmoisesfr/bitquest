@@ -39,3 +39,7 @@ Conserva los índices 10 y 11 de los modos especiales. Los juegos 12 a 16 usan l
 ## Actualización 1.7
 
 Los juegos 17 a 21 usan las posiciones 15 a 19. Mantén la lectura de copias 1 a 4. Ejecuta las rutas de referencia de las 30 islas y comprueba las tres estrellas. Revisa las entregas y las restricciones por grupo en PGlite. La carpeta design contiene las fuentes de creación, ajenas a la ejecución en el navegador.
+
+## Actualización 1.8
+
+Las posiciones 20 a 24 del historial corresponden a los juegos 22 a 26. Conserva los formatos 1 a 5 y los índices de las 80 islas. Verifica los proyectos en los tres motores de navegador. El intérprete usa su propia caché versionada. Al cambiar Pyodide, sincroniza Vite, el cargador y las licencias. Mantén los casos privados fuera de la respuesta al alumno y nunca incluyas credenciales o datos reales en un programa de prueba.

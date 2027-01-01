@@ -101,9 +101,9 @@ describe('calendario y dificultad por concepto', () => {
     expect(old).toMatchObject({ journal: {}, history: [], saved: [], xp: 345 })
     expect(recommend(old.journal, start, old.completed).topics).toHaveLength(6)
     expect(recommend({}, start, 0).topics).toEqual(foundations)
-    expect(concepts).toHaveLength(61)
+    expect(concepts).toHaveLength(81)
     expect(
-      Array.from({ length: 15 }, (_, i) => inGroup(i))
+      Array.from({ length: 20 }, (_, i) => inGroup(i))
         .flat()
         .sort(),
     ).toEqual([...concepts].sort())
@@ -179,7 +179,7 @@ describe('copia local', () => {
     'nombre demasiado largo': (p) => (p.name = 'a'.repeat(19)),
     'aura bloqueada': (p) => (p.aura = 1),
     'XP negativo': (p) => (p.xp = -1),
-    'etapa inexistente': (p) => (p.completed = 76),
+    'etapa inexistente': (p) => (p.completed = 101),
     'historial inválido': (p) => (p.history[0].date = '2026-02-30'),
     'fecha de repaso inválida': (p) => (p.journal.build!.due = 'never'),
     'estado incoherente': (p) => (p.saved[0].marks = []),
@@ -199,7 +199,7 @@ describe('copia local', () => {
     })
   it('rechaza versiones desconocidas y ficheros demasiado grandes', () => {
     const data = JSON.parse(backup(initial()))
-    expect(() => readBackup(JSON.stringify({ ...data, version: 5 }))).toThrow()
+    expect(() => readBackup(JSON.stringify({ ...data, version: 6 }))).toThrow()
     expect(() => readBackup(' '.repeat(524289))).toThrow()
   })
 })
@@ -212,7 +212,7 @@ it('migra una copia 1.6 con historial y reanuda las pruebas de retención sin pe
   for (const field of ['records', 'plays']) data.profile[field].length = 15
   let p = readBackup(JSON.stringify(data)).profile
   expect(p.calendar).toEqual([start])
-  expect(p.records).toHaveLength(20)
+  expect(p.records).toHaveLength(25)
   for (const kind of ['week', 'month'] as const) {
     const run = reviewRun({ kind, topics: [sample.topic] })
     const round = firstRound(run, p.journal)
@@ -224,4 +224,21 @@ it('migra una copia 1.6 con historial y reanuda las pruebas de retención sin pe
     expect(p.saved).toHaveLength(0)
   }
   expect(readBackup(backup(p)).profile.retention).toEqual(['bin-dec-7', 'bin-dec-30'])
+})
+it('restaura una ruta 1.7 con todas sus estrellas y récords en la versión 1.8', () => {
+  const data = JSON.parse(backup(initial()))
+  data.version = 4
+  for (const key of ['board', 'botLevel', 'botDraft', 'room', 'battery', 'projects', 'draft'])
+    delete data.profile[key]
+  Object.assign(data.profile, {
+    completed: 75,
+    stars: Array(30).fill(3),
+    records: Array(20).fill(6),
+    plays: Array(20).fill(2),
+  })
+  const q = readBackup(JSON.stringify(data)).profile
+  expect(q.stars).toEqual([...Array(30).fill(3), ...Array(50).fill(0)])
+  expect(q.records).toEqual([...Array(20).fill(6), ...Array(5).fill(0)])
+  expect(q.completed).toBe(75)
+  expect(readBackup(backup(q)).profile).toEqual(q)
 })

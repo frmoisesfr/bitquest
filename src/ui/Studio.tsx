@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useMemo, useEffect, useState } from 'react'
 import { Bot, Code2, ChevronLeft, ChevronRight, RotateCcw, Play, Pause, Star } from 'lucide-react'
 import { useApp } from './context'
-import maps from '../core/islands.json'
+import { islands, design, validBoard, initialBoard } from '../core/isle'
+import base from '../core/islands.json'
 import { starTargets, instructionCount, execute, examplesFor, type Frame } from '../core/program'
 import { Robot } from './Robot'
 import type { Island } from './island'
+const maps: Island[] = [...base, ...islands.map((v) => v.map)]
 type Trace = ReturnType<typeof execute>
 const origin: Frame = { x: 0, y: 0, taken: [], line: -1, vars: {}, output: '', note: '', dir: 0 }
 function Flat({ map, f }: { map: Island; f: Frame }) {
@@ -14,13 +16,27 @@ function Flat({ map, f }: { map: Island; f: Frame }) {
         <b key={i} className={map.walls.includes(i) ? 'wall' : map.target === i ? 'finish' : ''}>
           {f.y * map.size + f.x === i
             ? '🤖' + ['→', '↓', '←', '↑'][f.dir]
-            : map.walls.includes(i)
-              ? '×'
-              : map.chips.includes(i) && !f.taken.includes(i)
-                ? '◆'
-                : map.target === i
-                  ? '◎'
-                  : '·'}
+            : f.buddy === i
+              ? '🛸'
+              : map.door === i
+                ? f.open
+                  ? '✓'
+                  : 'D'
+                : map.plate === i
+                  ? 'S'
+                  : map.portal?.includes(i)
+                    ? 'P'
+                    : map.platform === i
+                      ? f.raised
+                        ? '↑'
+                        : 'M'
+                      : map.walls.includes(i)
+                        ? '×'
+                        : map.chips.includes(i) && !f.taken.includes(i)
+                          ? '◆'
+                          : map.target === i
+                            ? '◎'
+                            : '·'}
         </b>
       ))}
     </span>
@@ -67,14 +83,24 @@ function Flow({ trace, line, move }: { trace: Trace; line: number; move: (n: num
 export function Studio({ bot }: { bot: boolean }) {
   const { t, p, l, set } = useApp()
   const available = Math.min(
-    29,
-    p.stars.findIndex((s) => !s) === -1 ? 29 : p.stars.findIndex((s) => !s),
+    79,
+    p.stars.findIndex((s) => !s) === -1 ? 79 : p.stars.findIndex((s) => !s),
   )
-  const [level, choose] = useState(available)
-  const map = bot ? maps[level] : undefined
+  const [level, choose] = useState(
+    p.botLevel >= 0 && (p.botLevel === 80 || p.botLevel <= available) && !p.stars[p.botLevel]
+      ? p.botLevel
+      : available,
+  )
+  const [tile, paint] = useState('#'),
+    [top, view] = useState(false)
+  const board = p.board || initialBoard
+  const custom = useMemo(() => design(board), [board])
+  const map = bot ? (level === 80 ? custom : maps[level]) : undefined
   const samples = examplesFor(l),
     moveWord = t('AVANZAR', 'MOVE')
-  const [source, write] = useState(bot ? (level === 0 ? moveWord : '') : samples[0]),
+  const [source, write] = useState(
+      bot ? (p.botLevel === level ? p.botDraft : level === 0 ? moveWord : '') : samples[0],
+    ),
     [input, read] = useState('6')
   const [trace, load] = useState<Trace>(),
     [index, select] = useState(0),
@@ -83,10 +109,11 @@ export function Studio({ bot }: { bot: boolean }) {
     [delay, rate] = useState(620),
     [drag, pick] = useState(-1),
     [blocks, toggle] = useState(bot)
-  const f = trace?.frames[index] ?? origin,
+  const f =
+      trace?.frames[index] ?? (map?.helper !== undefined ? { ...origin, buddy: map.helper } : origin),
     last = (trace?.frames.length ?? 1) - 1
   const lines = source ? source.split('\n') : []
-  const par = starTargets[level]
+  const par = starTargets[level] ?? 90
   const budget = trace ? instructionCount(trace.op) : 0
   const win = !!(bot && f.win && index === last)
   const stars = win ? 1 + Number(budget <= par + 3) + Number(budget <= par) : 0
@@ -100,7 +127,7 @@ export function Studio({ bot }: { bot: boolean }) {
     return () => clearTimeout(id)
   }, [running, index, last, delay])
   useEffect(() => {
-    if (stars > p.stars[level])
+    if (level < 80 && stars > p.stars[level])
       set((old) => {
         const next = old.stars.slice()
         next[level] = Math.max(next[level], stars)
@@ -116,6 +143,7 @@ export function Studio({ bot }: { bot: boolean }) {
   function edit(s: string) {
     reset()
     write(s)
+    if (bot) set((o) => ({ ...o, botDraft: s.slice(0, 3500), botLevel: level }))
   }
   function go(n: number) {
     play(false)
@@ -123,10 +151,21 @@ export function Studio({ bot }: { bot: boolean }) {
   }
   function change(i: number) {
     choose(i)
-    edit('')
+    reset()
+    write(i === 0 ? moveWord : '')
+    set((o) => ({ ...o, botLevel: i, botDraft: i === 0 ? moveWord : '' }))
     toggle(true)
   }
   function run(auto: boolean) {
+    if (level === 80 && !validBoard(board)) {
+      warn(
+        t(
+          'Indica una meta, dos portales o ninguno y un interruptor para la puerta.',
+          'Set a goal, use paired portals and provide a switch for the door.',
+        ),
+      )
+      return
+    }
     if (trace && index < last) {
       if (auto) play(true)
       else go(index + 1)
@@ -161,6 +200,15 @@ export function Studio({ bot }: { bot: boolean }) {
     t('SI HAY CRISTAL', 'IF GEM'),
     t('SINO', 'ELSE'),
     t('FIN SI', 'ENDIF'),
+    ...(level >= 30
+      ? [
+          t('ESPERAR', 'WAIT'),
+          t('CAMBIAR ROBOT', 'SWITCH'),
+          t('SI HAY PUERTA', 'IF DOOR'),
+          t('SI PUERTA ABIERTA', 'IF OPEN'),
+          t('SI HAY PLATAFORMA', 'IF PLATFORM'),
+        ]
+      : []),
   ]
   function add(token: string, i = lines.length) {
     if (lines.length >= 90) return
@@ -191,9 +239,10 @@ export function Studio({ bot }: { bot: boolean }) {
               value={level}
               onChange={(e) => change(+e.target.value)}
             >
+              <option value={80}>{t('Mi isla', 'My island')}</option>
               {p.stars.map((s, i) => (
                 <option key={i} value={i} disabled={i > available}>
-                  {i + 1} / 30 · {i > available ? '🔒' : '★'.repeat(s) + '☆'.repeat(3 - s)}
+                  {i + 1} / 80 · {i > available ? '🔒' : '★'.repeat(s) + '☆'.repeat(3 - s)}
                 </option>
               ))}
             </select>
@@ -218,16 +267,85 @@ export function Studio({ bot }: { bot: boolean }) {
           </label>
         )}
       </div>
+      {bot && (
+        <div className="classAct">
+          <button className="link" onClick={() => change(level === 80 ? available : 80)}>
+            {level === 80 ? t('Volver a la ruta', 'Back to track') : t('Diseñar isla', 'Design island')}
+          </button>
+          <button className="secondary" aria-pressed={top} onClick={() => view(!top)}>
+            {top ? t('Vista 3D', '3D view') : t('Vista cenital', 'Top view')}
+          </button>
+        </div>
+      )}
+      {bot && level === 80 && (
+        <div className="builder">
+          <select value={tile} aria-label={t('Pieza', 'Tile')} onChange={(e) => paint(e.target.value)}>
+            {Array.from('.#GTSDPMK', (v, i) => (
+              <option key={v} value={v}>
+                {v} ·{' '}
+                {
+                  [
+                    t('Camino', 'Path'),
+                    t('Muro', 'Wall'),
+                    t('Cristal', 'Gem'),
+                    t('Meta', 'Goal'),
+                    t('Interruptor', 'Switch'),
+                    t('Puerta', 'Door'),
+                    t('Portal', 'Portal'),
+                    t('Plataforma', 'Platform'),
+                    t('Robot auxiliar', 'Helper robot'),
+                  ][i]
+                }
+              </option>
+            ))}
+          </select>
+          <div>
+            {Array.from(board, (v, i) => (
+              <button
+                key={i}
+                disabled={!i}
+                aria-label={i + ' ' + v}
+                onClick={() => {
+                  const cells = Array.from(board, (c) => (c === tile && 'TSDMK'.includes(c) ? '.' : c))
+                  cells[i] = tile
+                  reset()
+                  set((o) => ({ ...o, board: cells.join('') }))
+                }}
+              >
+                {i ? v : '🤖'}
+              </button>
+            ))}
+          </div>
+          <button
+            className="link"
+            onClick={() => {
+              reset()
+              set((o) => ({ ...o, board: '' }))
+            }}
+          >
+            {t('Restablecer diseño', 'Reset design')}
+          </button>
+        </div>
+      )}
       {map && (
         <div className="studioGoal">
           <strong>
-            {level < 5
-              ? t('Rumbo a la base', 'Head for the base')
-              : level < 10
-                ? t('Recoge los cristales', 'Collect the crystals')
-                : level < 20
-                  ? t('Acorta con bucles', 'Shorten with loops')
-                  : t('Salta los obstáculos', 'Jump over obstacles')}
+            {level === 80
+              ? t('Mi isla', 'My island')
+              : level >= 30
+                ? [
+                    t('Órbita', 'Orbit'),
+                    t('Volcán', 'Volcano'),
+                    t('Océano', 'Ocean'),
+                    t('Neón', 'Neon'),
+                  ][map.theme ?? 0]
+                : level < 5
+                  ? t('Rumbo a la base', 'Head for the base')
+                  : level < 10
+                    ? t('Recoge los cristales', 'Collect the crystals')
+                    : level < 20
+                      ? t('Acorta con bucles', 'Shorten with loops')
+                      : t('Salta los obstáculos', 'Jump over obstacles')}
           </strong>
           <p>
             {t(
@@ -246,6 +364,14 @@ export function Studio({ bot }: { bot: boolean }) {
                 ' Para ahorrar bloques, coloca las acciones entre REPETIR y FIN REPETIR.',
                 'Save blocks by placing the actions between REPEAT and ENDREPEAT.',
               )}
+            {map.plate !== undefined && t(' Pisa S para abrir D.', ' Step on S to open D.')}
+            {map.platform !== undefined && t(' ESPERAR sube o baja M.', ' WAIT raises or lowers M.')}
+            {!!map.portal?.length && t(' P enlaza dos casillas.', ' P links two tiles.')}
+            {map.helper !== undefined &&
+              t(
+                ' CAMBIAR ROBOT activa el auxiliar. Regresa al principal para terminar.',
+                ' SWITCH controls the helper. Return to the main robot to finish.',
+              )}
             {level >= 20 && t(' SALTAR avanza dos celdas.', ' JUMP moves two tiles.')}
           </p>
           <small>
@@ -261,11 +387,12 @@ export function Studio({ bot }: { bot: boolean }) {
       <div className="studioGrid">
         <div className="stack controlsCode">
           {map && (
-            <div className="island">
-              <Robot map={map} pose={f} delay={delay * 0.8}>
+            <div className={'island room' + (map.theme ?? p.room)}>
+              <Robot top={top} map={map} pose={f} delay={delay * 0.8}>
                 <Flat map={map} f={f} />
               </Robot>
               <small>
+                {f.secondary ? t('Auxiliar · ', 'Helper · ') : ''}
                 {f.x}, {f.y} · {['→', '↓', '←', '↑'][f.dir]} ·{' '}
                 {t('Arrastra para girar', 'Drag to orbit')}
               </small>
@@ -343,14 +470,15 @@ export function Studio({ bot }: { bot: boolean }) {
             <div className="studioWin" role="status">
               <strong>
                 {t('¡Misión cumplida!', 'Mission complete!')}{' '}
-                {Array.from({ length: stars }, (_, i) => (
-                  <Star key={i} fill="currentColor" size={18} />
-                ))}
+                {level < 80 &&
+                  Array.from({ length: stars }, (_, i) => (
+                    <Star key={i} fill="currentColor" size={18} />
+                  ))}
               </strong>
               <small>
                 {budget} {t('instrucciones', 'instructions')}
               </small>
-              {level < 29 && (
+              {level < 79 && (
                 <button className="primary" onClick={() => change(level + 1)}>
                   {t('Siguiente nivel', 'Next level')}
                 </button>

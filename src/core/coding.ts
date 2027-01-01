@@ -17,18 +17,63 @@ export const coding = [
   'counter',
   'sum',
   'while',
+  'function',
+  'params',
+  'scope',
+  'compose',
+  'index',
+  'append',
+  'update',
+  'inventory',
+  'textlen',
+  'concat',
+  'slice',
+  'count',
+  'linear',
+  'binary',
+  'sort',
+  'bubble',
+  'print',
+  'indent',
+  'range',
+  'quiz',
 ] as const
 export type Coding = (typeof coding)[number]
 export const isCoding = (s: string): s is Coding => coding.some((k) => k === s)
-export const titles = ['Algorithm Island', 'Variable Valley', 'Decision Forest', 'Loop Dimension']
+export const titles = [
+  'Algorithm Island',
+  'Variable Valley',
+  'Decision Forest',
+  'Loop Dimension',
+  'Function Factory',
+  'Array Galaxy',
+  'String Universe',
+  'Algorithm Arena',
+  'Python Planet',
+]
 export const codeGames = [
   'Robot Escape',
   'Variable Factory',
   'Logic Traffic',
   'Loop Master',
   'Bug Hunter',
+  'Sort Racer',
+  'Array Explorer',
+  'Function Builder',
+  'Code Detective',
+  'Python Challenge',
 ]
-export const stageBoss = ['Chaos', 'Mutator', 'Branch', 'Infinity']
+export const stageBoss = [
+  'Chaos',
+  'Mutator',
+  'Branch',
+  'Infinity',
+  'Lambda',
+  'Vector',
+  'Glyph',
+  'Pivot',
+  'Monty',
+]
 export function curriculum(l: Lang) {
   const t = trans(l)
   return [
@@ -176,6 +221,180 @@ export function curriculum(l: Lang) {
       ),
       'x < 3 → 0 → 1 → 2 → 3 ■',
     ],
+    [
+      t('Funciones', 'Functions'),
+      t('Calcula el retorno', 'Find the return value'),
+      t(
+        'Sustituye el parámetro por la entrada. return entrega el resultado a quien llamó.',
+        'Replace the parameter with the input. return sends the result to the caller.',
+      ),
+      'doble(3) → 2 × 3 → 6',
+    ],
+    [
+      t('Argumentos', 'Arguments'),
+      t('Suma dos argumentos', 'Add two arguments'),
+      t(
+        'El orden de la llamada da valor a cada parámetro.',
+        'Call order assigns each parameter a value.',
+      ),
+      'f(2,3) → 2 + 3 → 5',
+    ],
+    [
+      t('Ámbito local', 'Local scope'),
+      t('Encuentra la variable exterior', 'Find the outer variable'),
+      t(
+        'Un parámetro local con el mismo nombre no cambia la variable externa.',
+        'A local parameter with the same name leaves the outer variable intact.',
+      ),
+      'x=7 → f(2) → x=7',
+    ],
+    [
+      t('Composición', 'Composition'),
+      t('Encadena funciones', 'Chain functions'),
+      t(
+        'Empieza por la llamada interior y pasa su resultado a la exterior.',
+        'Evaluate the inner call first and pass its result to the outer call.',
+      ),
+      'doble(inc(3)) → doble(4) → 8',
+    ],
+    [
+      t('Índices', 'Indices'),
+      t('Lee una posición', 'Read an index'),
+      t('El primer índice es cero. El tercero es dos.', 'The first index is zero. The third is two.'),
+      '[5,3,7] → v[1] → 3',
+    ],
+    [
+      t('Añadir', 'Append'),
+      t('Calcula la longitud final', 'Find the final length'),
+      t(
+        'append añade un elemento al final. len cuenta elementos.',
+        'append adds one element at the end. len counts elements.',
+      ),
+      '[2] → append(4) → len = 2',
+    ],
+    [
+      t('Actualizar listas', 'List updates'),
+      t('Reemplaza un elemento', 'Replace one element'),
+      t(
+        'Escribir en una posición sustituye solo esa celda.',
+        'Writing at an index replaces just that cell.',
+      ),
+      '[3,7] → v[0]=4 → [4,7]',
+    ],
+    [
+      t('Inventario', 'Inventory'),
+      t('Suma las existencias', 'Total the stock'),
+      t(
+        'Recorre la lista y acumula cada cantidad una vez.',
+        'Visit the list and accumulate each quantity once.',
+      ),
+      '[2,3,4] → 2+3+4 → 9',
+    ],
+    [
+      t('Caracteres', 'Characters'),
+      t('Mide el texto', 'Measure the text'),
+      t(
+        'len cuenta también los espacios, pero excluye las comillas delimitadoras.',
+        'len includes spaces and excludes the enclosing quotes.',
+      ),
+      "'AB C' → A·B·␣·C → 4",
+    ],
+    [
+      t('Concatenar', 'Concatenation'),
+      t('Une dos textos y mide', 'Join two strings and measure'),
+      t(
+        'El operador + entre cadenas une sin añadir espacios.',
+        'The + operator joins strings with no extra space.',
+      ),
+      "'AB' + 'C' → 'ABC' → 3",
+    ],
+    [
+      t('Subcadenas', 'Slices'),
+      t('Mide un fragmento', 'Measure a slice'),
+      t(
+        'El inicio se incluye y el final se excluye. Si no hay inicio, se toma cero.',
+        'The start is included and the end excluded. An omitted start means zero.',
+      ),
+      "'ABC'[:2] → 'AB' → 2",
+    ],
+    [
+      t('Analizar texto', 'Text analysis'),
+      t('Cuenta apariciones', 'Count occurrences'),
+      t('count distingue mayúsculas de minúsculas.', 'count is case sensitive.'),
+      "'AaA' → count('A') → 2",
+    ],
+    [
+      t('Búsqueda lineal', 'Linear search'),
+      t('Cuenta comparaciones hasta encontrar', 'Count comparisons until found'),
+      t(
+        'Busca de izquierda a derecha. Detente en la primera coincidencia.',
+        'Search left to right. Stop at the first match.',
+      ),
+      '[2,4,8] → 2≠4 → 4=4 → 2',
+    ],
+    [
+      t('Búsqueda binaria', 'Binary search'),
+      t('Lee el primer pivote', 'Find the first pivot'),
+      t(
+        'En una lista ordenada de tres, mira el centro y descarta la mitad imposible.',
+        'In a sorted list of three, inspect the middle and discard the impossible half.',
+      ),
+      '[2,4,8] → v[1] → 4',
+    ],
+    [
+      t('Ordenación', 'Sorting'),
+      t('Busca la segunda puntuación menor', 'Find the second smallest score'),
+      t(
+        'Coloca primero el mínimo y después el menor de los elementos restantes. Conserva duplicados.',
+        'Place the minimum first, then the smallest remaining element. Keep duplicates.',
+      ),
+      '[8,2,4] → [2,4,8] → 4',
+    ],
+    [
+      t('Burbuja', 'Bubble sort'),
+      t('Cuenta los intercambios de una pasada', 'Count swaps during one pass'),
+      t(
+        'Compara pares vecinos de izquierda a derecha. Intercambia solo si están desordenados.',
+        'Compare neighbours left to right. Swap only if out of order.',
+      ),
+      '[3,1,2] → [1,3,2] → [1,2,3] → 2',
+    ],
+    [
+      t('Salida de Python', 'Python output'),
+      t('Predice la salida', 'Predict the output'),
+      t(
+        'print muestra el resultado. int convierte dígitos en un entero.',
+        'print displays a result. int converts digits into an integer.',
+      ),
+      "int('3') → 3 + 2 → 5",
+    ],
+    [
+      t('Bloques sangrados', 'Indented blocks'),
+      t('Identifica la rama que se ejecuta', 'Find the branch that runs'),
+      t(
+        'En Python la sangría agrupa instrucciones. else se ejecuta si la condición es falsa.',
+        'Indentation groups statements. else runs when the condition is false.',
+      ),
+      'if 4 > 2 → print(1) → 1',
+    ],
+    [
+      t('Iteraciones', 'Iterations'),
+      t('Calcula el último valor de range', 'Find the last value of range'),
+      t(
+        'range(n) genera enteros de cero a n menos uno.',
+        'range(n) produces integers from zero to n minus one.',
+      ),
+      'range(3) → [0,1,2] → 2',
+    ],
+    [
+      t('Marcador', 'Quiz score'),
+      t('Calcula los puntos finales', 'Compute the final score'),
+      t(
+        'Cada respuesta correcta suma sus puntos al marcador con +=.',
+        'Each correct answer adds points to the score with +=.',
+      ),
+      'score=2 → score+=3 → 5',
+    ],
   ]
 }
 export function codingQuestion(topic: Coding, value: string, l: Lang): Question {
@@ -191,6 +410,13 @@ export function codingQuestion(topic: Coding, value: string, l: Lang): Question 
   const n = (c % 5) + 2,
     ineq = c % 2 ? a >= b : a > b,
     and = c % 2 === 0
+  const v = [a, b, c],
+    arr = '[' + v.join(', ') + ']',
+    sorted = [...v].sort((x, y) => x - y),
+    ix = c % 3,
+    word = 'AB'.repeat(a) + ' ' + 'a'.repeat(b),
+    p = 'A'.repeat(a) + 'b'.repeat(b) + 'A'.repeat(c),
+    swaps = Number(a > b) + Number(Math.max(a, b) > c)
   const rows: [string, string | number, string, string[]?][] = [
     [a + ' · + ' + b + ' · × ' + c, (a + b) * c, '(' + a + ' + ' + b + ') × ' + c],
     [
@@ -262,6 +488,42 @@ export function codingQuestion(topic: Coding, value: string, l: Lang): Question 
       'x ← ' + a + ' · ' + t('MIENTRAS ', 'WHILE ') + 'x < ' + (a + n) + ' · x ← x + 1 · x = ?',
       a + n,
       Array.from({ length: n + 1 }, (_, k) => a + k).join(' → '),
+    ],
+    ['def f(x): return 2*x · f(' + a + ')', 2 * a, '2 × ' + a],
+    ['def f(x,y): return x+y · f(' + a + ',' + b + ')', a + b, a + ' + ' + b],
+    ['x=' + a + ' · def f(x): return x+1 · f(' + b + ') · x = ?', a, 'x = ' + a],
+    ['inc(x)=x+1 · f(x)=x*2 · f(inc(' + a + '))', 2 * (a + 1), '2 × ' + (a + 1)],
+    [arr + '[' + ix + ']', v[ix], arr + ' → ' + ix],
+    ['v=[' + v.slice(0, ix + 1) + '] · v.append(' + b + ') · len(v)', ix + 2, ix + 1 + ' + 1'],
+    ['v=' + arr + ' · v[1]=' + a + ' · v[1]', a, 'v[1] ← ' + a],
+    ['sum(' + arr + ')', a + b + c, v.join(' + ')],
+    ["len('" + word + "')", 2 * a + 1 + b, 2 * a + ' + 1 + ' + b],
+    ["len('" + 'A'.repeat(a) + "' + '" + 'B'.repeat(b) + "')", a + b, a + ' + ' + b],
+    ["len('ABCDEFGHI'[:" + c + '])', c, 'ABCDEFGHI'.slice(0, c)],
+    ["'" + p + "'.count('A')", a + c, a + ' + ' + c],
+    [
+      arr + ' · ' + t('buscar ', 'find ') + v[ix],
+      v.indexOf(v[ix]) + 1,
+      v.slice(0, v.indexOf(v[ix]) + 1).join(' → '),
+    ],
+    ['[' + sorted + '] · v[(0+2)//2]', sorted[1], 'v[1]'],
+    ['sorted(' + arr + ')[1]', sorted[1], sorted.join(' ≤ ')],
+    [
+      arr + ' · ' + t('una pasada ascendente', 'one ascending pass'),
+      swaps,
+      Number(a > b) + ' + ' + Number(Math.max(a, b) > c),
+    ],
+    ["print(int('" + a + "') + " + b + ')', a + b, a + ' + ' + b],
+    ['if ' + a + ' > ' + b + ': print(1)\nelse: print(0)', Number(a > b), bool(a > b)],
+    [
+      'for i in range(' + (c + 1) + '): print(i)',
+      c,
+      Array.from({ length: c + 1 }, (_, k) => k).join(' → '),
+    ],
+    [
+      'score = ' + a + '\nfor i in range(' + c + '): score += ' + b + '\nprint(score)',
+      a + b * c,
+      a + ' + ' + c + ' × ' + b,
     ],
   ]
   const [shown, answer, step, choices] = rows[i]

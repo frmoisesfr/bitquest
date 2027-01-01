@@ -46,7 +46,7 @@ it('importa las marcas y mundos de 1.5', () => {
   const next = readBackup(
     JSON.stringify({ version: 2, format: 'BitQuest', profile: p, date: '2026-12-31' }),
   ).profile
-  expect(next).toMatchObject({ completed: 40, aura: 7, plays: [...p.plays, ...Array(10).fill(0)] })
+  expect(next).toMatchObject({ completed: 40, aura: 7, plays: [...p.plays, ...Array(15).fill(0)] })
 })
 it('protege el CSV y diferencia la falta de datos de una puntuación cero', () => {
   expect(csv([['-2', 'a"b', '=a']])).toContain(`"'-2";"a""b";"'=a"`)

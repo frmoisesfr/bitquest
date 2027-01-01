@@ -1,8 +1,38 @@
 import { trans, type Lang } from './engine'
-import type { Island, Pose } from '../ui/island'
+import { islands, type Island, type Pose } from './isle'
 export type Frame = Pose & { line: number; vars: Record<string, number>; output: string; note: string }
 export const starTargets = [
-  1, 2, 4, 6, 6, 6, 9, 8, 10, 10, 2, 2, 3, 5, 7, 9, 15, 16, 14, 11, 1, 4, 5, 6, 9, 11, 13, 16, 17, 21,
+  1,
+  2,
+  4,
+  6,
+  6,
+  6,
+  9,
+  8,
+  10,
+  10,
+  2,
+  2,
+  3,
+  5,
+  7,
+  9,
+  15,
+  16,
+  14,
+  11,
+  1,
+  4,
+  5,
+  6,
+  9,
+  11,
+  13,
+  16,
+  17,
+  21,
+  ...islands.map((v) => v.solution.length),
 ]
 export const instructionCount = (ops: string[]) => ops.filter((v) => v && !v.startsWith('END')).length
 const precedence: Record<string, number> = {
@@ -52,6 +82,11 @@ export function execute(source: string, l: Lang, input = '', map?: Island) {
       .replace(/^GIRAR IZQUIERDA$/, 'LEFT')
       .replace(/^RECOGER$/, 'TAKE')
       .replace(/^SALTAR$/, 'JUMP')
+      .replace(/^CAMBIAR ROBOT$/, 'SWITCH')
+      .replace(/^ESPERAR$/, 'WAIT')
+      .replace('PUERTA ABIERTA', 'OPEN')
+      .replace('HAY PUERTA', 'DOOR')
+      .replace('HAY PLATAFORMA', 'PLATFORM')
       .replace('HAY OBSTÁCULO', 'BLOCKED')
       .replace('HAY CRISTAL', 'GEM'),
   )
@@ -75,7 +110,7 @@ export function execute(source: string, l: Lang, input = '', map?: Island) {
       if (cmd === 'ELSE') stack.push(at)
       else if (cmd !== 'ENDIF') links[at] = first
     } else if (
-      !/^(?:(?:READ [A-Z][A-Z0-9_]*|PRINT .+|MOVE|LEFT|RIGHT|TAKE|JUMP)|[A-Z][A-Z0-9_]* *= *[^=].*)$/.test(
+      !/^(?:(?:READ [A-Z][A-Z0-9_]*|PRINT .+|MOVE|LEFT|RIGHT|TAKE|JUMP|SWITCH|WAIT)|[A-Z][A-Z0-9_]* *= *[^=].*)$/.test(
         code[at],
       ) &&
       code[at]
@@ -92,6 +127,11 @@ export function execute(source: string, l: Lang, input = '', map?: Island) {
     .trim()
     .split(/[ ,;\s]+/)
     .filter(Boolean)
+  let open = false,
+    raised = false,
+    secondary = false,
+    buddy = map?.helper,
+    buddyDir = 0
   let x = 0,
     y = 0,
     dir = 0,
@@ -100,7 +140,13 @@ export function execute(source: string, l: Lang, input = '', map?: Island) {
   const n = map?.size ?? 1
   const next = (k = 1) => [x + [1, 0, -1, 0][dir] * k, y + [0, 1, 0, -1][dir] * k]
   const wall = ([a, b]: number[]) =>
-    a < 0 || b < 0 || a >= n || b >= n || map!.walls.includes(b * n + a)
+    a < 0 ||
+    b < 0 ||
+    a >= n ||
+    b >= n ||
+    map!.walls.includes(b * n + a) ||
+    (!open && map!.door === b * n + a) ||
+    (!raised && map!.platform === b * n + a)
   function calc(s: string) {
     const tokens = s.match(/\d+|[A-Z][A-Z0-9_]*|==|!=|>=|<=|[()+*/%<>-]/g) ?? []
     const bad = (): never =>
@@ -115,7 +161,11 @@ export function execute(source: string, l: Lang, input = '', map?: Island) {
         if (tokens[cursor++] !== ')') bad()
       } else if (v === '-') a = -parse(6)
       else if (/^\d+$/.test(v)) a = +v
-      else if (v === 'BLOCKED' && map) a = Number(wall(next()))
+      else if (v === 'OPEN' && map) a = Number(open)
+      else if ((v === 'DOOR' || v === 'PLATFORM') && map) {
+        const [x1, y1] = next()
+        a = Number(y1 * n + x1 === (v === 'DOOR' ? map.door : map.platform))
+      } else if (v === 'BLOCKED' && map) a = Number(wall(next()))
       else if (v === 'GEM' && map)
         a = Number(map.chips.includes(x + y * n) && !taken.includes(x + y * n))
       else if (Object.hasOwn(vars, v)) a = vars[v]
@@ -151,7 +201,22 @@ export function execute(source: string, l: Lang, input = '', map?: Island) {
   }
   const frames: Frame[] = []
   function emit(line: number, note: string, jump = false) {
-    frames.push({ x, y, dir, taken, line, note, vars: { ...vars }, output, jump })
+    frames.push({
+      x,
+      y,
+      dir,
+      open,
+      raised,
+      buddy,
+      buddyDir,
+      secondary,
+      taken,
+      line,
+      note,
+      vars: { ...vars },
+      output,
+      jump,
+    })
   }
   emit(-1, t('Preparado', 'Ready'))
   for (at = 0; at < code.length;) {
@@ -206,6 +271,21 @@ export function execute(source: string, l: Lang, input = '', map?: Island) {
         vars[arg] = +value
         break
       }
+      case 'WAIT':
+        if (!map) fail('Abre BitBot', 'Open BitBot')
+        if (map.platform !== undefined && map.platform !== y * n + x && map.platform !== buddy)
+          raised = !raised
+        break
+      case 'SWITCH': {
+        if (buddy === undefined) fail('Falta el segundo robot', 'No second robot')
+        const prev = y * n + x
+        x = buddy % n
+        y = Math.floor(buddy / n)
+        buddy = prev
+        secondary = !secondary
+        ;[dir, buddyDir] = [buddyDir, dir]
+        break
+      }
       case 'LEFT':
       case 'RIGHT':
       case 'TAKE':
@@ -221,6 +301,13 @@ export function execute(source: string, l: Lang, input = '', map?: Island) {
           const dest = next(cmd === 'JUMP' ? 2 : 1)
           if (wall(dest)) fail('Destino bloqueado. Gira o salta.', 'Blocked destination. Turn or jump.')
           ;[x, y] = dest
+          const pos = y * n + x
+          if (pos === map.plate) open = true
+          if (map.portal?.length === 2 && map.portal.includes(pos)) {
+            const exit = map.portal[map.portal[0] === pos ? 1 : 0]
+            x = exit % n
+            y = Math.floor(exit / n)
+          }
         }
         break
       }
@@ -234,7 +321,12 @@ export function execute(source: string, l: Lang, input = '', map?: Island) {
     at = to
   }
   const last = frames.at(-1)!
-  last.win = !!map && x + y * n === map.target && taken.length === map.chips.length
+  last.win =
+    !!map &&
+    !secondary &&
+    x + y * n === map.target &&
+    (map.plate === undefined || open) &&
+    taken.length === map.chips.length
   return { lines, frames, links, op }
 }
 export const examplesFor = (l: Lang) =>

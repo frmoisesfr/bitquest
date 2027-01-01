@@ -8,6 +8,13 @@ import { runKey, rain, isTimed, type Checkpoint } from './round'
 import type { Prompt } from './concepts'
 export { day } from './review'
 export type Progress = {
+  projects: { name: string; source: string; input: string }[]
+  draft: number
+  room: number
+  battery: boolean
+  board: string
+  botDraft: string
+  botLevel: number
   stars: number[]
   calendar: string[]
   events: string[]
@@ -38,7 +45,14 @@ export type Progress = {
 export function initial(): Progress {
   return {
     lang: 'es',
-    stars: Array(30).fill(0),
+    projects: [],
+    draft: 0,
+    room: 0,
+    battery: false,
+    board: '',
+    botDraft: '',
+    botLevel: -1,
+    stars: Array(80).fill(0),
     calendar: [],
     events: [],
     retention: [],
@@ -56,8 +70,8 @@ export function initial(): Progress {
     bestStreak: 0,
     last: '',
     today: { xp: 0, correct: 0, lessons: 0 },
-    records: Array(20).fill(0),
-    plays: Array(20).fill(0),
+    records: Array(25).fill(0),
+    plays: Array(25).fill(0),
     recent: [],
     perfect: 0,
     journal: {},
@@ -177,9 +191,13 @@ export function ranks(l: Lang) {
     t('Arquitecto', 'Architect'),
     t('Maestro', 'Master'),
     t('Leyenda BitQuest', 'BitQuest legend'),
+    t('Diseñador', 'Designer'),
+    t('Arquitecto de código', 'Code architect'),
+    t('Maestro Python', 'Python master'),
+    t('Maestro BitQuest', 'BitQuest master'),
   ]
 }
-export const thresholds = [0, 600, 1200, 1800, 2500, 3500, 5000, 7500]
+export const thresholds = [0, 600, 1200, 1800, 2500, 3500, 5000, 7500, 9000, 11000, 13500, 16000]
 export const rankIndex = (xp: number) => thresholds.filter((n) => xp >= n).length - 1
 export const level = (p: Progress) => Math.floor(p.xp / 200) + 1
 export const accuracy = (ok: number, n: number) => (n ? Math.round((ok * 100) / n) : 0)
@@ -252,6 +270,16 @@ export function badges(p: Progress) {
       desc: t('Tres aciertos en ', 'Three correct in ') + curriculum(p.lang)[i][0],
       earned: (p.journal[coding[i]]?.correct ?? 0) >= 3,
     })),
+    ...[40, 50, 60, 70, 80].map((n) => ({
+      title: 'BitBot · ' + n,
+      desc: t('Supera el nivel ', 'Clear level ') + n,
+      earned: p.stars[n - 1] > 0,
+    })),
+    ...coding.slice(16).map((id, i) => ({
+      title: curriculum(p.lang)[16 + i][0],
+      desc: t('Tres aciertos en ', 'Three correct in ') + curriculum(p.lang)[16 + i][0],
+      earned: (p.journal[id]?.correct ?? 0) >= 3,
+    })),
     ...arcade.map((title, i) => ({
       title,
       desc: t('Consigue 4 aciertos en ', 'Score 4 in ') + title,
@@ -279,9 +307,11 @@ export function migrate(p: Partial<Progress>) {
   const aura = p.aura ?? -1
   const usable = Number.isInteger(aura) && aura >= 0 && aura < Math.floor((p.completed ?? 0) / 5)
   const next = { ...initial(), ...p, aura: usable ? aura : -1 }
+  if (Array.isArray(next.stars) && next.stars.length === 30)
+    next.stars = [...next.stars, ...Array(50).fill(0)]
   if (!p.calendar && Array.isArray(p.history)) next.calendar = p.history.map((d) => d.date)
   for (const field of ['records', 'plays'] as const)
-    if (Array.isArray(next[field]) && [5, 10, 15].includes(next[field].length))
-      next[field] = [...next[field], ...Array(20 - next[field].length).fill(0)]
+    if (Array.isArray(next[field]) && [5, 10, 15, 20].includes(next[field].length))
+      next[field] = [...next[field], ...Array(25 - next[field].length).fill(0)]
   return next
 }

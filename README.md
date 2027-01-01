@@ -1,4 +1,4 @@
-# BitQuest 1.7
+# BitQuest 1.8
 
 **Domina el lenguaje de las máquinas.**
 
@@ -8,9 +8,17 @@ Aplicación educativa para practicar sistemas de numeración, ASCII, lógica, me
 
 ![Inicio de BitQuest](docs/preview.webp)
 
+## Del primer programa al proyecto de aula
+
+Abre [Python](https://frmoisesfr.github.io/bitquest/#lab/python). Antes de ejecutar, predice el doble de 6. Pulsa **Paso**, observa cómo cambian las variables y sustituye el 6 por otro número. Al editar o ejecutar se guarda una copia en tu perfil. Puedes descargar el código como archivo .py y volver a él desde **Mi progreso**.
+
+Los mundos 16 a 20 te llevan desde las funciones y las listas hasta los textos, los algoritmos y Python. Cada uno propone un proyecto con datos nuevos y una predicción. Prueba [la calculadora del mundo 16](https://frmoisesfr.github.io/bitquest/#lab/python/16). La primera ejecución descarga unos 13 MB de Pyodide desde la propia web. Necesita WebAssembly. Para practicar sin red, ejecuta primero un programa con conexión y conserva la caché del navegador.
+
+En [Mi aula](https://frmoisesfr.github.io/bitquest/#classroom), el profesor asigna proyectos, revisa entregas y emite certificados internos. Consulta la [guía del aula](docs/AULA.md) para entender las pruebas privadas y el uso de los datos.
+
 ## Programa tu primera ruta
 
-Abre [BitBot](https://frmoisesfr.github.io/bitquest/#lab/bitbot) y pulsa **Ejecutar**. En el segundo nivel añade dos bloques AVANZAR. Prueba **Paso** para ver el efecto de una instrucción. Hay 30 islas y 90 estrellas. Puedes combinar las instrucciones por pulsación, por arrastre o escribiendo.
+Abre [BitBot](https://frmoisesfr.github.io/bitquest/#lab/bitbot) y pulsa **Ejecutar**. En el segundo nivel añade dos bloques AVANZAR. Prueba **Paso** para ver el efecto de una instrucción. Hay 80 islas y 240 estrellas. Puedes combinar las instrucciones por pulsación, por arrastre o escribiendo.
 
 En [Programar](https://frmoisesfr.github.io/bitquest/#lab/code) elige un ejemplo, cambia la entrada y predice el resultado. Sigue las variables y el diagrama. Los mundos Algorithm Island, Variable Valley, Decision Forest y Loop Dimension enseñan secuencias, datos, decisiones y repeticiones.
 
@@ -25,20 +33,20 @@ El modo de aula necesita conexión. Espera a ver **Guardado** antes de cambiar d
 
 ## Contenido
 
-- **Academia**. Recorre quince mundos, 60 lecciones con ejemplos animados y quince desafíos. Logic City introduce lógica booleana y Memory Kingdom explora almacenamiento, direcciones y complemento a dos.
-- **Juegos**. Se suman Robot Escape, Variable Factory, Logic Traffic, Loop Master y Bug Hunter. Puedes abrir cualquiera de los veinte juegos desde la primera sesión.
-- **Mi Bit**. Seis etapas de evolución y once objetos para combinar colores, accesorios y efectos. Los aciertos y los retos otorgan monedas virtuales. No hay compras con dinero real.
-- **Misiones**. Tres objetivos diarios, un reto diario de cinco preguntas, un desafío semanal y Supervivencia con tres vidas. Hay 65 insignias y una vista anual de actividad.
+- **Academia**. Recorre 20 mundos, 80 lecciones con ejemplos animados y 20 desafíos. Logic City introduce lógica booleana y Memory Kingdom explora almacenamiento, direcciones y complemento a dos.
+- **Juegos**. Se suman Sort Racer, Array Explorer, Function Builder, Code Detective y Python Challenge. Puedes abrir cualquiera de los 25 juegos desde la primera sesión.
+- **Mi Bit**. Ocho etapas de evolución y 14 objetos para combinar colores, accesorios y efectos. Los aciertos y los retos otorgan monedas virtuales. No hay compras con dinero real.
+- **Misiones**. Tres objetivos diarios, un reto diario de cinco preguntas, un desafío semanal y Supervivencia con tres vidas. Hay 100 insignias y una vista anual de actividad.
 - **Laboratorio**. En CPU 3D puedes editar programas, ver el recorrido de cada instrucción y seguir los cambios en registros y RAM. Construye un circuito combinacional y comprueba su tabla de verdad. Visualiza acarreos, desbordamiento, enteros con signo, unidades y RGB. También puedes convertir bases, reagrupar bits, buscar códigos ASCII y simular memoria.
-- **Repaso**. El plan prioriza los errores y los conceptos pendientes. Cada una de las 61 destrezas tiene dificultad e historial propios.
+- **Repaso**. El plan prioriza los errores y los conceptos pendientes. Cada una de las 81 destrezas tiene dificultad e historial propios.
 
 En CPU Core estudias los registros, la unidad de control y la ALU. En Data Highway sigues los buses y distingues una dirección del valor almacenado. En Assembly Quest predices saltos y trazas programas. Bit usa los errores y los repasos pendientes para elegir qué practicar. En **Mi progreso → Árbol de competencias** puedes consultar el nivel de cada destreza y abrir la CPU desde los mundos 9 a 11.
 
 ## Conservar tu progreso
 
-El perfil individual se almacena en el navegador. Si cambias de dispositivo, perfil o dirección web, abre la instalación anterior y entra en **Configuración → Copia de seguridad → Exportar**. Abre la nueva aplicación y pulsa **Importar**. Revisa el resumen antes de confirmar. La restauración sustituye el perfil de destino. El archivo JSON incluye el nombre opcional y se guarda sin cifrar. Mantenlo en privado y fuera del repositorio.
+El perfil individual se almacena en el navegador. Si cambias de dispositivo, perfil o dirección web, abre la instalación anterior y entra en **Configuración → Copia de seguridad → Exportar**. Abre la nueva aplicación y pulsa **Importar**. Revisa el resumen antes de confirmar. La restauración sustituye el perfil de destino. El archivo JSON incluye los programas, sus entradas y el nombre opcional y se guarda sin cifrar. Mantenlo en privado y fuera del repositorio.
 
-La versión 1.7 acepta las copias de 1.3, 1.4, 1.5 y 1.6. Si actualizas en el mismo origen, conserva los datos del sitio y vuelve a cargar la página tras la actualización del servicio sin conexión. El progreso de las versiones 1.0 y 1.2 se migra localmente. Para trasladarlo a otro origen, abre primero la nueva versión en el origen anterior y exporta la copia.
+La versión 1.8 acepta las copias de 1.3, 1.4, 1.5, 1.6 y 1.7. Si actualizas en el mismo origen, conserva los datos del sitio y vuelve a cargar la página tras la actualización del servicio sin conexión. El progreso de las versiones 1.0 y 1.2 se migra localmente. Para trasladarlo a otro origen, abre primero la nueva versión en el origen anterior y exporta la copia.
 
 ## Primera sesión
 
@@ -81,7 +89,7 @@ Playwright usa Chrome si está instalado en /Applications en macOS. En otros ent
 ## Estructura y alcance
 
 - [Informe de la versión](INFORME.md)
-- [Arquitectura y futuro modo profesor](docs/ARCHITECTURE.md)
+- [Arquitectura y aula](docs/ARCHITECTURE.md)
 - [Reglas, puntuación y desbloqueos](docs/GAME_DESIGN.md)
 - [Secuencia didáctica y criterios de conversión](docs/EDUCATIONAL_DESIGN.md)
 - [Sistema visual y recursos](docs/DESIGN_SYSTEM.md)

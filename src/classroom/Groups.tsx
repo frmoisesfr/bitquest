@@ -6,6 +6,7 @@ import { useApp } from '../ui/context'
 import { roster, logout, rpc, type Account } from './cloud'
 import { alerts, average, download, percent, score, statusOf, workspace, type Group } from './analytics'
 import type { Report } from './report'
+import { Projects, Verify } from './Projects'
 import { Assess } from './Assess'
 import { Projector } from './Projector'
 import { Charts } from './Charts'
@@ -67,6 +68,7 @@ export function StudentTasks({
         )}
       </div>
       {exams}
+      {!compact && <Projects group={group} alias={alias} l={l} key={group.id} />}
       {!tasks.length && (
         <p>{t('No hay tareas de práctica activas.', 'No active practice assignments.')}</p>
       )}
@@ -161,6 +163,7 @@ export function Teacher({ account }: { account: Account }) {
   const [l, lang] = useState<Lang>('es'),
     [project, display] = useState(false)
   const t = trans(l)
+  const [live, watch] = useState(false)
   const [data, set] = useState<Awaited<ReturnType<typeof roster>>>(),
     [groups, list] = useState<Group[]>([]),
     [active, select] = useState(''),
@@ -217,6 +220,13 @@ export function Teacher({ account }: { account: Account }) {
       return () => clearTimeout(timer)
     }
   }, [ticket])
+  useEffect(() => {
+    if (!live || project || busy) return
+    const i = setInterval(() => {
+      if (!document.hidden) void load()
+    }, 30000)
+    return () => clearInterval(i)
+  }, [live, project, busy])
   if (project) return <Projector l={l} exit={() => display(false)} />
   const inactive = data?.rows.filter((r) => !groups.some((g) => g.students.includes(r.alias))) ?? []
   return (
@@ -462,6 +472,12 @@ export function Teacher({ account }: { account: Account }) {
               ))}
             </details>
             <Assess key={group.id} group={group} l={l} />
+            <label className="classAct">
+              <input type="checkbox" checked={live} onChange={(e) => watch(e.target.checked)} />
+              {t('Seguimiento en clase · actualizar cada 30 s', 'Live class · refresh every 30 s')}
+            </label>
+            <Projects key={'py' + group.id} group={group} l={l} rows={rows} />
+            <Verify l={l} />
             {groups.length > 1 && (
               <details>
                 <summary>{t('Comparar grupos', 'Compare classes')}</summary>
